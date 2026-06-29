@@ -1,0 +1,6 @@
+{
+  "name": "New Wine School of the Spirit",
+  "description": "An elite cinematic kingdom apostolic and prophetic equipping platform coordinated by Apostle Babs Adewunmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
