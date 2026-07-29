@@ -48,9 +48,7 @@ import { CountUp } from './components/CountUp';
 import { InteractiveBible3D } from './components/InteractiveBible3D';
 import { Sermon } from './types';
 import { LetterCascade } from './components/LetterCascade';
-import { GalleryView } from './components/GalleryView';
 import { LocationMap } from './components/LocationMap';
-import { StickyScrollCards } from './components/StickyScrollCards';
 import { LandProjectShowcase } from './components/LandProjectShowcase';
 
 // Premium high-res generated visual assets
@@ -62,7 +60,6 @@ export default function App() {
   const [selectedSermon, setSelectedSermon] = useState<Sermon | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showGallery, setShowGallery] = useState(false);
 
   // Monitor scroll for capsule navigation transition
   useEffect(() => {
@@ -136,9 +133,7 @@ export default function App() {
     return true;
   });
 
-  if (showGallery) {
-    return <GalleryView onClose={() => setShowGallery(false)} />;
-  }
+
 
   return (
     <div className="min-h-screen bg-transparent text-white font-body relative overflow-x-hidden selection:bg-[#DFB15B]/20 selection:text-[#DFB15B]">
@@ -205,7 +200,6 @@ export default function App() {
             <button onClick={() => handleScrollTo('events-hub')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Calendar</button>
             <button onClick={() => handleScrollTo('declarations-portal')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Prophecies</button>
             <button onClick={() => handleScrollTo('sermons-vault')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Vault</button>
-            <button onClick={() => setShowGallery(true)} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Gallery</button>
             <button onClick={() => handleScrollTo('giving-portal')} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Giving</button>
             <button onClick={() => handleScrollTo('land-project')} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Land Project</button>
             <button onClick={() => handleScrollTo('contact-registry')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Contact</button>
@@ -246,7 +240,6 @@ export default function App() {
             <button onClick={() => handleScrollTo('events-hub')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Weekly Events</button>
             <button onClick={() => handleScrollTo('declarations-portal')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Prophecy Board</button>
             <button onClick={() => handleScrollTo('sermons-vault')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Teaching Vault</button>
-            <button onClick={() => setShowGallery(true)} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Gallery</button>
             <button onClick={() => handleScrollTo('giving-portal')} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Giving</button>
             <button onClick={() => handleScrollTo('land-project')} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Land Project</button>
             <button onClick={() => handleScrollTo('contact-registry')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Request Prayer</button>
@@ -350,23 +343,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 2.5 Gallery Scroll Feature */}
-      <section className="relative w-full z-10 bg-black pt-24 pb-12">
-        <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
-          <h2 className="text-3xl md:text-5xl font-heading font-medium text-[#DFB15B]">Visual Archive</h2>
-          <p className="text-white/60 mt-4 max-w-2xl mx-auto">Glimpses of spiritual encounters and transformative moments.</p>
-        </div>
-        <StickyScrollCards
-          cards={[
-            { title: "Prophetic Impartation", src: "/gallery/prophetic_impartation.jpg" },
-            { title: "Spiritual Encounter", src: "/src/assets/images/spiritual_encounter_1782738842581.jpg" },
-            { title: "Worship & Praise", src: "/gallery/worship_purple_intense.jpg" },
-            { title: "The Sanctuary", src: "/src/assets/images/sanctuary_aerial_1782738809507.jpg" },
-            { title: "Apostle Babs", src: "/gallery/prophetic_apostle_med.jpg" }
-          ]}
-          hint="Scroll to explore"
-        />
-      </section>
+
 
       {/* 3. Main Split Section */}
       <section id="events-hub" className="relative py-32 px-6 md:px-12 z-10">
