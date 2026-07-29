@@ -51,6 +51,7 @@ import { LetterCascade } from './components/LetterCascade';
 import { GalleryView } from './components/GalleryView';
 import { LocationMap } from './components/LocationMap';
 import { StickyScrollCards } from './components/StickyScrollCards';
+import { LandProjectShowcase } from './components/LandProjectShowcase';
 
 // Premium high-res generated visual assets
 const SanctuaryImage = "/src/assets/images/sanctuary_aerial_1782738809507.jpg";
@@ -206,6 +207,7 @@ export default function App() {
             <button onClick={() => handleScrollTo('sermons-vault')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Vault</button>
             <button onClick={() => setShowGallery(true)} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Gallery</button>
             <button onClick={() => handleScrollTo('giving-portal')} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Giving</button>
+            <button onClick={() => handleScrollTo('land-project')} className="text-[#DFB15B] hover:text-white transition-colors cursor-pointer py-1">Land Project</button>
             <button onClick={() => handleScrollTo('contact-registry')} className="text-white/60 hover:text-[#DFB15B] transition-colors cursor-pointer py-1">Contact</button>
           </div>
 
@@ -246,6 +248,7 @@ export default function App() {
             <button onClick={() => handleScrollTo('sermons-vault')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Teaching Vault</button>
             <button onClick={() => setShowGallery(true)} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Gallery</button>
             <button onClick={() => handleScrollTo('giving-portal')} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Giving</button>
+            <button onClick={() => handleScrollTo('land-project')} className="block text-3xl font-heading font-medium text-[#DFB15B] hover:text-white">Land Project</button>
             <button onClick={() => handleScrollTo('contact-registry')} className="block text-3xl font-heading font-medium text-white/90 hover:text-[#DFB15B]">Request Prayer</button>
           </div>
           
@@ -431,6 +434,11 @@ export default function App() {
         </div>
       </section>
 
+      {/* 7.5 Land Project Showcase */}
+      <section id="land-project" className="relative z-10 border-t border-white/5">
+        <LandProjectShowcase onGive={() => handleScrollTo('giving-portal')} />
+      </section>
+
       {/* 8. Contact & Location Registry */}
       <section id="contact-registry" className="relative py-32 px-6 md:px-12 z-10 bg-zinc-950/20">
         <div className="max-w-7xl mx-auto reveal space-y-24">
@@ -478,6 +486,7 @@ export default function App() {
               <button onClick={() => handleScrollTo('declarations-portal')} className="hover:text-[#DFB15B] transition-colors text-left cursor-pointer">Prophecy</button>
               <button onClick={() => handleScrollTo('sermons-vault')} className="hover:text-[#DFB15B] transition-colors text-left cursor-pointer">Teaching</button>
               <button onClick={() => handleScrollTo('giving-portal')} className="hover:text-[#DFB15B] transition-colors text-left cursor-pointer">Giving</button>
+              <button onClick={() => handleScrollTo('land-project')} className="hover:text-[#DFB15B] transition-colors text-left cursor-pointer">Land Project</button>
               <button onClick={() => handleScrollTo('contact-registry')} className="hover:text-[#DFB15B] transition-colors text-left cursor-pointer">Prayer</button>
             </div>
           </div>
