@@ -78,7 +78,8 @@ export const ContactForm: React.FC = () => {
                 <p><span className="text-white/40">General:</span> {CONTACTS.phones.enquiries}</p>
                 <p><span className="text-white/40">Intl:</span> {CONTACTS.phones.outsideJos}</p>
                 <p><span className="text-white/40">Abuja:</span> {CONTACTS.phones.abujaOffice}</p>
-                <p><span className="text-white/40">Support:</span> {CONTACTS.phones.generalHotline}</p>
+                <p><span className="text-white/40">Abuja Alt:</span> {CONTACTS.phones.abujaAlt}</p>
+                <p><span className="text-white/40">Hotline:</span> {CONTACTS.phones.generalHotline}</p>
               </div>
             </div>
           </div>

@@ -41,9 +41,9 @@ const ContactFooter = () => {
             </div>
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="grid md:grid-cols-12 gap-12 mb-20">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 mb-16 sm:mb-20">
                     {/* Brand & Info */}
-                    <div className="md:col-span-4 space-y-8">
+                    <div className="sm:col-span-2 md:col-span-4 space-y-8">
                         <div>
                             <h2 className="text-3xl font-black text-white mb-2">SPIRIT AGENCY | <span className="text-amber-500">SOTS</span></h2>
                             <p className="text-slate-500 text-sm font-medium tracking-wide">Faith • Prophecy • Miracles</p>
@@ -54,7 +54,10 @@ const ContactFooter = () => {
                             <div className="flex items-start gap-3 text-slate-400">
                                 <MapPin size={20} className="text-amber-500 mt-1 shrink-0" />
                                 <p className="text-sm leading-relaxed">
-                                    Plateau Hotel Novel Suites
+                                    Newwine Nexus Centre,<br />
+                                    Off Government House Roundabout –<br />
+                                    Bukuru New Express Road,<br />
+                                    Little Rayfield, Jos, Plateau, Nigeria.
                                 </p>
                             </div>
                             <div className="flex items-center gap-3 text-slate-400">

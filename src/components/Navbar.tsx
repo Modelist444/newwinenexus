@@ -47,10 +47,16 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection }) => {
                         </motion.div>
                         <div>
                             {/* Added padding-right/bottom to prevent clipping of the 'e' in Wine */}
-                            <h1 className="text-lg font-bold text-white leading-none pr-1 pb-0.5 whitespace-nowrap">
-                                New Wine <span className="text-amber-400">SOTS</span>
-                            </h1>
-                            <p className="text-[10px] text-slate-500 uppercase tracking-[0.2em] pt-1 whitespace-nowrap">School of the Spirit</p>
+                        <h1
+                            className="text-lg font-bold text-white leading-none pr-1 pb-0.5 whitespace-nowrap tracking-wide"
+                            style={{ fontFamily: "'Playfair Display SC', Georgia, serif" }}
+                        >
+                            New Wine <span className="text-amber-400">SOTS</span>
+                        </h1>
+                        <p
+                            className="text-[10px] text-slate-500 uppercase tracking-[0.2em] pt-1 whitespace-nowrap"
+                            style={{ fontFamily: "'EB Garamond', Garamond, serif", fontStyle: 'italic', fontSize: '11px', letterSpacing: '0.2em' }}
+                        >School of the Spirit</p>
                         </div>
                     </motion.div>
 
@@ -89,7 +95,8 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection }) => {
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: i * 0.05 }}
                                     onClick={() => scrollToSection(section)}
-                                    className="w-full text-left px-6 py-4 text-slate-300 hover:bg-slate-800 hover:text-amber-400 capitalize transition-all text-lg font-bold border border-transparent hover:border-amber-500/20 rounded-xl"
+                                    className="w-full text-left px-6 py-4 text-slate-300 hover:bg-slate-800 hover:text-amber-400 capitalize transition-all text-base font-normal border border-transparent hover:border-amber-500/20 rounded-xl"
+                                    style={{ fontFamily: "'Playfair Display SC', Georgia, serif", letterSpacing: '0.12em' }}
                                 >
                                     {section}
                                 </motion.button>

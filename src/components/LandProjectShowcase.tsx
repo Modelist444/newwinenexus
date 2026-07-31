@@ -15,9 +15,9 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
 
   const milestones = [
     { title: 'Site Selection & Acquisition', desc: '6 Plots opposite new Government House Complex, Rayfield, Jos acquired for 15M Naira.', status: 'Completed', percent: 100 },
-    { title: 'Perimeter Fencing & Land Surveying', desc: 'Securing boundaries, legal title deeds under ARTOFINSERVE LTD, and topography mapping.', status: 'In Progress', percent: 75 },
-    { title: 'Architectural Blueprint & Approvals', desc: 'Designing the multi-purpose apostolic sanctuary, prayer gardens, and media suites.', status: 'In Progress', percent: 50 },
-    { title: 'Groundbreaking & Sanctuary Foundation', desc: 'Laying the altar foundation for the 3,000-seater prophetic equipping center.', status: 'Upcoming', percent: 15 },
+    { title: 'Perimeter Fencing & Land Surveying', desc: 'Securing boundaries, legal title deeds under ARTOFINSERVE LTD, and topography mapping.', status: 'Completed', percent: 100 },
+    { title: 'Architectural Blueprint & Approvals', desc: 'Designing the multi-purpose apostolic sanctuary, prayer gardens, and media suites.', status: 'Completed', percent: 100 },
+    { title: 'Groundbreaking & Sanctuary Foundation', desc: 'Laying the altar foundation for the 3,000-seater prophetic equipping center.', status: 'Completed', percent: 100 },
   ];
 
   return (
@@ -43,14 +43,13 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
           
           <div className="lg:col-span-7 relative aspect-video lg:aspect-auto">
             <img
-              src="/src/assets/images/land_project_rayfield_1785274859308.jpg"
-              alt="Architectural Concept Rayfield Sanctuary"
-              referrerPolicy="no-referrer"
+              src="/nexuspic1.jpeg"
+              alt="Rayfield Land Site - Opposite New Government House Complex, Jos"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent lg:hidden"></div>
             <span className="absolute top-4 left-4 px-3 py-1 bg-[#0A0A0A] border border-white/20 text-[#D4AF37] text-[10px] font-bold font-mono uppercase tracking-widest">
-              Architectural Concept Render
+              Rayfield Land Site · Jos, Plateau State
             </span>
           </div>
 
@@ -152,7 +151,7 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
             <div className="bg-[#0A0A0A] p-4 border border-white/10 space-y-1">
               <div className="text-white/40 text-[10px] uppercase">Bank Name</div>
               <div className="text-base font-bold text-white font-serif">{tajBank.bankName}</div>
@@ -169,11 +168,11 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
             </div>
           </div>
 
-          <div className="text-xs text-[#D4AF37] bg-white/5 p-3 border border-white/10 flex items-center justify-between">
+          <div className="text-xs text-[#D4AF37] bg-white/5 p-3 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <span>Transfer Memo Reference required: <strong>#land property</strong></span>
             <button 
               onClick={onGive}
-              className="px-3 py-1 bg-[#D4AF37] text-black font-bold text-[11px] uppercase tracking-wider hover:bg-white transition"
+              className="px-3 py-1.5 bg-[#D4AF37] text-black font-bold text-[11px] uppercase tracking-wider hover:bg-white transition w-full sm:w-auto text-center"
             >
               Give Online Now
             </button>

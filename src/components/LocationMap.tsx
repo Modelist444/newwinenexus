@@ -5,7 +5,7 @@ export const LocationMap: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'info' | 'success' | 'error' } | null>(null);
 
-  const destinationText = "Newwine Nexus Centre, Opposite New Government House, Rayfield, Jos, Plateau, Nigeria";
+  const destinationText = "Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau, Nigeria";
   const mapsShareLink = "https://maps.app.goo.gl/zDfZkh1VrspoHJgk9";
   const destinationCoords = "9.8315183,8.8924294";
 
@@ -74,18 +74,18 @@ export const LocationMap: React.FC = () => {
   };
 
   return (
-    <div id="location-beacon-section" className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center text-left mt-20 pt-20 border-t border-white/5">
+    <div id="location-beacon-section" className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center text-left mt-12 sm:mt-20 pt-12 sm:pt-20 border-t border-white/5">
       {/* Informational Column (Left 5 Columns) */}
       <div className="lg:col-span-5 space-y-6">
         <div>
           <span className="text-[9px] font-sans tracking-[0.2em] text-[#DFB15B] uppercase bg-[#DFB15B]/5 px-3.5 py-1.5 rounded-full border border-[#DFB15B]/20 block w-max mb-6">
             Find Us
           </span>
-          <h3 className="font-heading font-medium text-white text-4xl sm:text-5xl leading-none tracking-tight mb-6">
+          <h3 className="font-heading font-medium text-white text-3xl sm:text-4xl md:text-5xl leading-none tracking-tight mb-4 sm:mb-6">
             Newwine Nexus Centre
           </h3>
           <p className="text-sm sm:text-base text-white/50 font-body font-light leading-relaxed max-w-md">
-            Our physical meeting coordinate and global headquarters is located opposite the New Government House in Rayfield, Jos.
+            Our physical meeting coordinate and global headquarters is located off the Government House Roundabout on Bukuru New Express Road, Little Rayfield, Jos.
           </p>
         </div>
 
@@ -201,7 +201,7 @@ export const LocationMap: React.FC = () => {
           </div>
 
           {/* Map bottom specs */}
-          <div className="flex items-center justify-between w-full relative z-10 text-[9px] font-sans tracking-widest text-white/30 uppercase border-t border-white/5 pt-4">
+          <div className="flex flex-wrap items-center justify-between w-full relative z-10 text-[9px] font-sans tracking-widest text-white/30 uppercase border-t border-white/5 pt-4 gap-2">
             <span>COORDINATE DESTINATION: JOS, NIGERIA</span>
             <span>MOBILE GPS ENABLED</span>
           </div>

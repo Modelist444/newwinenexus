@@ -107,7 +107,10 @@ function DockItem({
                 }}
             >
                 {/* Text */}
-                <span className="capitalize text-[10px] md:text-xs font-semibold tracking-wide select-none">
+                <span
+                    className="capitalize text-[11px] md:text-[12px] font-normal tracking-[0.18em] select-none"
+                    style={{ fontFamily: "'Playfair Display SC', 'Georgia', serif", letterSpacing: '0.15em' }}
+                >
                     {item.label}
                 </span>
 

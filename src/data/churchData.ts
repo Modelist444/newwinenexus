@@ -6,7 +6,7 @@ export const CHURCH_EVENTS: ChurchEvent[] = [
     title: 'School of the Spirit (SOTS)',
     frequency: 'Every Monday',
     timing: 'Weekly Gathering',
-    venue: 'Plateau Hotel Novel Suites, Rayfield, Jos, Plateau State, Nigeria.',
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
     type: 'weekly',
     icon: 'Flame',
     description: 'Our primary apostolic and prophetic equipping gathering for believers looking to grow deep in the things of the Spirit.'
@@ -28,7 +28,7 @@ export const CHURCH_EVENTS: ChurchEvent[] = [
     title: 'Prayer Surges',
     frequency: 'Monthly',
     timing: 'Special Gatherings',
-    venue: 'Plateau Hotel Novel Suites, Rayfield, Jos, Plateau State, Nigeria.',
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
     type: 'monthly',
     icon: 'Waves',
     description: 'An intense, focused atmosphere of prayer, prophetic song, and heavy apostolic presence.'
@@ -38,7 +38,7 @@ export const CHURCH_EVENTS: ChurchEvent[] = [
     title: 'Healing Streams',
     frequency: 'Bi-annual (February & September)',
     timing: 'Special Healing School',
-    venue: 'Plateau Hotel Novel Suites, Rayfield, Jos, Plateau State, Nigeria.',
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
     type: 'bi-annual',
     icon: 'HeartPulse',
     description: 'A dedicated season of faith, divine healing, miracle restoration, and training on healing ministries.'
@@ -48,7 +48,7 @@ export const CHURCH_EVENTS: ChurchEvent[] = [
     title: 'International New Wine Apostolic Summit (I-NWAS)',
     frequency: 'August Annually',
     timing: 'Annual Convocation',
-    venue: 'Plateau Hotel Novel Suites, Rayfield, Jos, Plateau State, Nigeria.',
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
     type: 'annual',
     icon: 'Crown',
     description: 'The annual global apostolic gathering drawing apostolic fathers, prophetic voices, and hungry believers from across the globe.'
@@ -184,8 +184,8 @@ export const CONTACTS = {
     generalHotline: '0815 765 7776'
   },
   locations: {
-    venue: 'Plateau Hotel Novel Suites, Rayfield, Jos, Plateau State, Nigeria.',
-    landProperty: '6 plots of land opposite the new Government House Complex, Rayfield, Jos (Acquired for 15 million Naira).'
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
+    landProperty: '6 plots of land at Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos (Acquired for 15 million Naira).'
   },
   socials: {
     telegram: 'https://t.me/newwinesots',

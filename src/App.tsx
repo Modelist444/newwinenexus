@@ -28,6 +28,7 @@ import {
   Users,
   ImageIcon
 } from 'lucide-react';
+import Gallery from './components/Gallery';
 
 import {
   CHURCH_EVENTS,
@@ -52,7 +53,7 @@ import { LocationMap } from './components/LocationMap';
 import { LandProjectShowcase } from './components/LandProjectShowcase';
 
 // Premium high-res generated visual assets
-const SanctuaryImage = "/src/assets/images/sanctuary_aerial_1782738809507.jpg";
+const SanctuaryImage = "/newwine-nexus1.jpeg";
 const SpiritualEncounterImage = "/src/assets/images/spiritual_encounter_1782738842581.jpg";
 
 export default function App() {
@@ -168,11 +169,11 @@ export default function App() {
       <div className="absolute top-0 right-[15%] w-[1px] h-[300vh] bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none z-0" />
 
       {/* 1. Capsule Floating Blurred Navigation */}
-      <nav id="ministry-navigation" className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-6 transition-all duration-700 flex justify-center">
-        <div className={`w-full max-w-7xl rounded-full border transition-all duration-700 flex items-center justify-between px-6 sm:px-10 ${
+      <nav id="ministry-navigation" className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-8 py-4 sm:py-6 transition-all duration-700 flex justify-center">
+        <div className={`w-full max-w-7xl rounded-full border transition-all duration-700 flex items-center justify-between px-4 sm:px-10 ${
           scrolled 
-            ? 'bg-black/75 border-white/10 py-3 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl' 
-            : 'bg-transparent border-transparent py-4'
+            ? 'bg-black/75 border-white/10 py-2.5 sm:py-3 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)] backdrop-blur-2xl' 
+            : 'bg-transparent border-transparent py-3 sm:py-4'
         }`}>
           {/* SOTS Logo */}
           <button
@@ -263,7 +264,7 @@ export default function App() {
       {/* 2. Hero Section */}
       <section
         id="hero-portal"
-        className="relative min-h-screen flex flex-col justify-center items-center pt-32 pb-24 px-6 md:px-12 text-center overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-center items-center pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 md:px-12 text-center overflow-hidden"
       >
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#DFB15B]/5 rounded-full filter blur-[140px]" />
@@ -275,7 +276,7 @@ export default function App() {
             <span>Faith · Prophecy · Miracles</span>
           </div>
 
-          <h2 className="font-heading font-medium text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.95] max-w-4xl mx-auto flex flex-col items-center justify-center">
+          <h2 className="font-heading font-medium text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.95] max-w-4xl mx-auto flex flex-col items-center justify-center">
             <LetterCascade text="New Wine School" />
             <LetterCascade text="of the Spirit" className="stroke-text transition-all duration-700 italic" />
           </h2>
@@ -297,7 +298,7 @@ export default function App() {
               Explore Calendar
             </button>
             <button
-              onClick={() => setShowGallery(true)}
+              onClick={() => handleScrollTo('gallery')}
               className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sans uppercase tracking-widest font-bold text-xs px-10 py-4.5 rounded-full transition-all duration-300 hover:scale-[1.03] cursor-pointer flex items-center justify-center gap-2"
             >
               <ImageIcon className="w-4 h-4" />
@@ -313,7 +314,7 @@ export default function App() {
       </section>
 
       {/* 3. The Mandate */}
-      <section id="ministry-mission" className="relative py-32 px-6 md:px-12 bg-black/40 backdrop-blur-sm border-y border-white/5 z-10 overflow-hidden">
+      <section id="ministry-mission" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-black/40 backdrop-blur-sm border-y border-white/5 z-10 overflow-hidden">
         <div className="absolute -right-32 top-1/4 w-[400px] h-[400px] bg-[#DFB15B]/5 rounded-full filter blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto space-y-24 reveal">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
@@ -345,8 +346,11 @@ export default function App() {
 
 
 
+      {/* Gallery Section */}
+      <Gallery />
+
       {/* 3. Main Split Section */}
-      <section id="events-hub" className="relative py-32 px-6 md:px-12 z-10">
+      <section id="events-hub" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 text-left reveal">
             <div className="space-y-4">
@@ -370,7 +374,7 @@ export default function App() {
       </section>
 
       {/* 5. Prophetic Declarations */}
-      <section id="declarations-portal" className="relative py-32 px-6 md:px-12 bg-black/40 backdrop-blur-sm border-t border-white/5 z-10 overflow-hidden">
+      <section id="declarations-portal" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-black/40 backdrop-blur-sm border-t border-white/5 z-10 overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal delay-100">
             {PROPHETIC_DECLARATIONS.map((dec) => <DeclarationCard key={dec.id} declaration={dec} />)}
@@ -379,7 +383,7 @@ export default function App() {
       </section>
 
       {/* 6. Sermons Vault */}
-      <section id="sermons-vault" className="relative py-32 px-6 md:px-12 z-10">
+      <section id="sermons-vault" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal delay-100">
             {SERMONS.map((sermon) => (
@@ -390,7 +394,7 @@ export default function App() {
       </section>
 
       {/* 7. Giving Portal */}
-      <section id="giving-portal" className="relative py-32 px-6 md:px-12 bg-black/40 backdrop-blur-sm border-y border-white/5 z-10 overflow-hidden">
+      <section id="giving-portal" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-black/40 backdrop-blur-sm border-y border-white/5 z-10 overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-5 relative reveal flex justify-center items-center">
@@ -417,7 +421,7 @@ export default function App() {
       </section>
 
       {/* 8. Contact & Location Registry */}
-      <section id="contact-registry" className="relative py-32 px-6 md:px-12 z-10 bg-zinc-950/20">
+      <section id="contact-registry" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10 bg-zinc-950/20">
         <div className="max-w-7xl mx-auto reveal space-y-24">
           <LocationMap />
           <ContactForm />
@@ -425,14 +429,14 @@ export default function App() {
       </section>
 
       {/* 9. Footer */}
-      <footer className="bg-black/60 backdrop-blur-md text-white/40 py-20 px-6 md:px-12 border-t border-white/5 relative z-10 overflow-hidden">
+      <footer className="bg-black/60 backdrop-blur-md text-white/40 py-12 sm:py-20 px-4 sm:px-6 md:px-12 border-t border-white/5 relative z-10 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-15 filter scale-105">
             <source src="https://res.cloudinary.com/dishitjng/video/upload/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black" />
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start text-left">
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start text-left">
           
           {/* Identity (4 columns) */}
           <div className="lg:col-span-4 space-y-6">
@@ -479,6 +483,13 @@ export default function App() {
                 <Compass className="w-4 h-4 text-[#DFB15B]" />
                 Telegram Channel
               </a>
+              <a href={CONTACTS.socials.zoom} target="_blank" rel="noopener noreferrer" className="hover:text-[#DFB15B] flex flex-col gap-0.5 transition-colors group">
+                <span className="flex items-center gap-2.5">
+                  <Video className="w-4 h-4 text-[#DFB15B]" />
+                  Zoom — Midnight Watch
+                </span>
+                <span className="ml-6 text-white/30 font-mono text-[10px]">ID: 449 399 7238 · Pass: WATCH</span>
+              </a>
               <a href={CONTACTS.socials.waystream} target="_blank" rel="noopener noreferrer" className="hover:text-[#DFB15B] flex items-center gap-2.5 transition-colors">
                 <Globe className="w-4 h-4 text-[#DFB15B]" />
                 Waystream Live Audio
@@ -505,14 +516,14 @@ export default function App() {
 
       {/* Sermon Embedded Video Player Modal */}
       {selectedSermon && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
           <div
             onClick={() => setSelectedSermon(null)}
             className="absolute inset-0 bg-black/95 backdrop-blur-md"
             id="modal-sermon-backdrop"
           />
 
-          <div className="relative w-full max-w-4xl bg-zinc-950 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] z-10 space-y-6">
+          <div className="relative w-full max-w-4xl bg-zinc-950 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] z-10 space-y-4 sm:space-y-6">
             <button
               onClick={() => setSelectedSermon(null)}
               className="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-[#DFB15B] text-black hover:bg-white flex items-center justify-center cursor-pointer font-bold shadow-lg transition-transform hover:scale-105"

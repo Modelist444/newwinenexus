@@ -96,19 +96,19 @@ const Events = () => {
         {
             title: "School of the Spirit (SOTS)",
             date: "EVERY MONDAY",
-            location: "Plateau Hotel Novel Suites",
+            location: "Newwine Nexus Centre, Little Rayfield, Jos",
             image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80"
         },
         {
             title: "International New Wine Apostolic Summit (I-NWAS)",
             date: "AUGUST ANNUALLY",
-            location: "Rayfield, Novel suites, Jos",
+            location: "Newwine Nexus Centre, Little Rayfield, Jos",
             image: "https://images.unsplash.com/photo-1523908511403-7fc7b25592f4?w=800&q=80"
         },
         {
             title: "Healing Streams",
             date: "FEBRUARY & SEPTEMBER",
-            location: "Rayfield, Novel suites, Jos",
+            location: "Newwine Nexus Centre, Little Rayfield, Jos",
             image: "https://images.unsplash.com/photo-1576091160550-217359f4ecf8?w=800&q=80"
         },
         {
@@ -120,7 +120,7 @@ const Events = () => {
         {
             title: "Prayer surges",
             date: "Monthly",
-            location: "Rayfield, Novel suites Jos",
+            location: "Newwine Nexus Centre, Little Rayfield, Jos",
             image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80"
         }
     ];
