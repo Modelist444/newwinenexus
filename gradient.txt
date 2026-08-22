@@ -1,0 +1,76 @@
+Create a temporary "Background Gradient Tester" for my New Wine Nexus website.
+
+I want to visually test different background gradients before choosing the final website color scheme.
+
+Create a developer-only testing section/page with:
+
+1. A large full-screen preview area that represents the website hero background.
+
+2. Color controls where I can select/change:
+   
+   - Color 1
+   - Color 2
+   - Color 3
+   - Optional accent/glow color
+
+3. Controls for:
+   
+   - Gradient type: Linear / Radial
+   - Gradient angle
+   - Color position/stops
+   - Opacity
+   - Glow intensity
+
+4. Include several preset palettes that I can click instantly.
+
+PRESETS TO INCLUDE:
+
+A. Midnight Navy + Gold
+#07111F
+#0D2340
+#C9A227
+
+B. Deep Navy + Royal Blue + Gold
+#050B18
+#102A56
+#D4AF37
+
+C. Navy + Purple + Gold
+#070B1F
+#24154F
+#D4AF37
+
+D. Midnight + Burgundy + Gold
+#080A14
+#2B1025
+#C9A227
+
+E. Deep Blue + Teal + Gold
+#06131C
+#073B4C
+#D4AF37
+
+F. Black + Navy + Champagne Gold
+#030508
+#0A1830
+#E6C77A
+
+Make the preview occupy most of the screen so I can immediately see how each gradient feels.
+
+Also add:
+
+- "Copy CSS" button
+- "Copy HEX Colors" button
+- "Save Favorite" button
+- "Reset" button
+
+When I select a gradient, show the exact CSS code being generated.
+
+IMPORTANT:
+This is a TESTING TOOL only.
+
+Do not replace my current website design.
+Do not modify the existing production theme.
+Keep the tester isolated so I can experiment safely.
+
+Make the tester responsive and visually polished.

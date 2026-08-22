@@ -1,0 +1,98 @@
+I need you to diagnose and FIX a visual loading bug on my website.
+
+IMPORTANT: Do not simply add a loading animation or hide the website for a few seconds. I want you to identify and fix the actual root cause.
+
+BUG:
+When I refresh/open the website, for approximately 1–2 seconds I briefly see an OLD version of the website — including the previous color scheme, previous images, and/or previous styling. Then the latest/current design suddenly replaces it.
+
+This happens on every page load/refresh.
+
+I want the website to display ONLY the current/final design from the very first visible frame. There must be no flash of the previous design, old colors, old images, old CSS, or unstyled HTML.
+
+Please investigate the entire project and fix the root cause.
+
+CHECK ALL OF THE FOLLOWING:
+
+1. CSS loading order
+
+- Make sure the current CSS is loaded before the page is rendered.
+- Check whether CSS is being injected dynamically through JavaScript.
+- Check for CSS loaded too late, asynchronously, or through @import.
+- Check for duplicate CSS files.
+
+2. OLD CSS / ASSETS
+
+- Search the entire project for references to the previous colors, previous images, previous logos, and previous design assets.
+- Find and remove any obsolete CSS, images, components, variables, or imports that could still be loaded during startup.
+- Make sure there is only ONE source of truth for the current theme/design.
+
+3. JAVASCRIPT RENDERING
+
+- Check whether JavaScript initially renders an old/default version and then changes it to the current design.
+- Check React/Vite/component initialization and state defaults if applicable.
+- Check whether theme variables or styles are being applied only after JavaScript executes.
+- Fix this so the initial render already uses the final design.
+
+4. IMAGE LOADING
+
+- Check whether an old image is being displayed as a fallback before the new image loads.
+- Check image src/srcset/background-image references.
+- Make sure obsolete image URLs are removed.
+- Make sure important hero/background images have appropriate loading behavior.
+
+5. BROWSER CACHE / SERVICE WORKER
+
+- Check whether the project uses a service worker, PWA, cache storage, localStorage, sessionStorage, or any custom caching.
+- If an old service worker or cache is serving previous CSS/images/assets, fix the cache/versioning strategy.
+- Do NOT simply tell me to clear my browser cache. The deployed website must work correctly for a new visitor who has never visited the site before.
+- Use proper asset versioning/cache busting where appropriate.
+
+6. HTML / ENTRY POINT
+
+- Inspect index.html and the application's entry point.
+- Make sure the correct stylesheet and current assets are referenced from the beginning.
+- Check the order of <link>, <script>, stylesheet, and font resources.
+
+7. FOUC / FLASH PREVENTION
+
+- Prevent the browser from visibly rendering an incomplete/old version of the site.
+- If a small initial visibility guard is genuinely necessary, implement it correctly without creating an artificial 1–2 second delay or hurting SEO/performance.
+- The page should become visible as soon as the CURRENT design is ready.
+
+8. BUILD/DEPLOYMENT
+
+- Check whether the development/build output could contain stale files.
+- Make sure the production build references the latest hashed CSS/JS/assets.
+- Check whether old generated assets are accidentally being referenced.
+
+IMPORTANT:
+Do NOT solve this by adding a 2-second setTimeout, artificial delay, or a generic loading screen.
+
+I want the root cause fixed.
+
+After investigating, tell me:
+A. What was causing the old design to flash.
+B. Which files you changed.
+C. Exactly what you changed.
+D. Whether there was a cache/service-worker issue.
+E. Whether there were duplicate/old CSS or image references.
+F. Confirm that the final page renders the CURRENT design from the first visible frame.
+
+Then implement the fix directly in the project.
+
+One important thing
+Don't let Antigravity immediately add a “loading screen” as the solution. That's just hiding the symptom.
+If the old color + old image are actually appearing for 2 seconds and then changing, I'd particularly suspect one of these:
+1. Old CSS/asset is still being loaded
+2. JavaScript is applying the new theme after the initial render
+3. Browser/service-worker cache is serving an old asset
+4. Your app has two versions of the component/style and the old one renders first
+5. The new image is being loaded after the old/fallback image
+Those are all common causes of this type of flicker.  
+help.bionicwp.com +1
+If you're using Vite/React
+Since your site may be using a modern frontend stack, tell Antigravity to specifically inspect index.html, src/main.*, src/App.*, your CSS files, public/, and any service-worker/PWA files.
+Also, if you have a deployed version on Netlify, don't assume that clearing your own browser cache fixes it. Proper asset/version caching matters in production; Vite's build system is designed around versioned assets, while service workers can introduce their own caching behavior.  
+vitejs +1
+Best approach: give Antigravity the prompt above, let it inspect the code, and don't make additional changes while it is diagnosing it.
+If you send me the current website link again (the one you mentioned before, newwinenexus.netlify.app, if that's still the site), I can also inspect the live site and tell you **what I think is causing the flash before you even run the Antigravity prompt.**

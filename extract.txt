@@ -1,0 +1,285 @@
+SPECIFIC REQUIREMENT — JESUS / MOTION MAN BACKGROUND IMAGE
+
+There is a specific Jesus/man image in the background of the current website that is visually important. I do not want a generic replacement or a newly generated image.
+
+I want you to identify and extract the exact Jesus/man image currently being used on the website.
+
+Inspect the current implementation and determine:
+
+- The exact image/asset being used
+- Its original source URL or file path
+- Whether it is PNG, JPG, WebP, SVG, video, canvas, or another format
+- Its original dimensions and aspect ratio
+- The DOM element using it
+- The CSS responsible for displaying it
+- Its exact position on the page
+- Width and height
+- Scale
+- Opacity
+- Blur/filter effects
+- Masking or gradients applied to it
+- Blend mode
+- Z-index/layer position
+- The animation/motion applied to it
+- Animation duration
+- Animation timing/easing
+- Transform values
+- Whether the movement is CSS-based or JavaScript-based
+- Whether the movement responds to scrolling, mouse movement, viewport size, or another interaction
+
+MOST IMPORTANT
+
+Extract the actual Jesus/man image asset itself if it is accessible.
+
+Do not replace it with:
+
+- another Jesus image
+- an AI-generated Jesus image
+- a stock image
+- a visually similar image
+- a placeholder
+
+The goal is to transfer this exact Jesus/man background visual into the new website.
+
+If the image is being loaded from a remote URL, record the complete URL.
+
+If it is embedded inside another asset or generated through CSS/canvas, identify the actual source and document the extraction method.
+
+Also create a dedicated entry in "EXTRACT.md" titled:
+
+"JESUS / MOTION MAN BACKGROUND ASSET"
+
+This section must clearly state where the asset comes from and exactly how it is being rendered and animated, so Anti Gravity can reproduce the same visual on the new website.
+
+
+NEW WINE WEBSITE — EXACT CURRENT DESIGN EXTRACTION & TRANSFER
+
+I want you to work from the current version of the New Wine website that is open on localhost. Do not redesign it and do not interpret the design differently. I want you to extract the existing visual system exactly as it currently appears and prepare it so it can be transferred into a completely new website.
+
+1. Create the Extract Folder
+
+Create a folder named:
+
+"Extract"
+
+Inside this folder, create and organize everything needed to document and reproduce the current design.
+
+The purpose of this folder is to serve as a design extraction/reference package for the new website.
+
+2. Take a Current DOM Snapshot
+
+Take a complete snapshot of the current DOM of the localhost website exactly as it is right now.
+
+Record:
+
+- Full HTML/DOM hierarchy
+- Element structure
+- IDs and classes
+- Important containers and sections
+- Background elements
+- Images
+- SVGs
+- Text elements
+- Absolute/fixed-positioned elements
+- Elements responsible for animations
+- Any overlays or decorative layers
+
+Do not reconstruct the DOM from memory. Inspect the actual currently rendered page.
+
+3. Extract the Exact Color System
+
+Identify and record the actual colors currently being used.
+
+Pay particular attention to:
+
+- Main background color
+- Secondary background colors
+- Gradient colors
+- Gradient direction
+- Gradient stops
+- Opacity/transparency
+- Text colors
+- Accent colors
+- Overlay colors
+- Glow/shadow colors
+- Any CSS variables controlling the palette
+
+Give the exact values where possible, preferably as HEX/RGB/RGBA/HSL values.
+
+4. Extract the Current Gradient
+
+The current background/gradient is important.
+
+Inspect it carefully and record:
+
+- Every gradient layer
+- Gradient type
+- Angle/direction
+- Color stops
+- Opacity
+- Multiple stacked gradients, if present
+- Any radial gradients
+- Any blur/glow effects contributing to the appearance
+
+The goal is to reproduce the same visual atmosphere, not create a similar-looking gradient.
+
+5. Extract the Moving Man Background
+
+There is a man/figure image in the background that is currently moving.
+
+Identify exactly how this element is implemented.
+
+Record:
+
+- Image/asset source
+- File or URL
+- Element containing it
+- Width and height
+- Position
+- Top/right/bottom/left values
+- Scale
+- Opacity
+- Blur/filter effects
+- Transform
+- Animation name
+- Animation duration
+- Animation timing/easing
+- Animation delay
+- Animation direction
+- Animation iteration
+- Whether JavaScript controls the movement
+- Any parallax or scroll interaction
+- Z-index/layer position
+
+If the movement comes from JavaScript rather than CSS, inspect and document the relevant JavaScript behavior too.
+
+6. Extract the New Wine / NW Backdrop
+
+There is also the New Wine / NW backdrop/logo element in the design.
+
+Inspect and document it separately.
+
+Record:
+
+- Exact asset/source
+- Whether it is an image, SVG, CSS element, or other element
+- Dimensions
+- Position
+- Scale
+- Opacity
+- Blur
+- Blend mode
+- Z-index
+- Rotation
+- Any animation
+- Any responsive behavior
+- How it interacts with the gradient and the moving man
+
+Preserve the exact relationship between the NW backdrop and the other background layers.
+
+7. Extract Layering and Composition
+
+Document the visual stacking order.
+
+I need to know exactly which layer sits above or below which.
+
+For example:
+
+1. Base background
+2. Gradient layer
+3. Atmospheric/glow layer
+4. Moving man
+5. NW/New Wine backdrop
+6. Content
+7. Text/UI
+8. Other decorative elements
+
+Do not assume this order. Determine it from the actual DOM/CSS.
+
+8. Extract Typography and Spacing
+
+Also record the current:
+
+- Font family
+- Font source
+- Font sizes
+- Font weights
+- Line heights
+- Letter spacing
+- Text shadows
+- Section spacing
+- Margins
+- Padding
+- Border radii
+- Important dimensions
+
+9. Preserve the Current Visual Identity
+
+DO NOT redesign anything during extraction.
+
+Do not:
+
+- Change the colors
+- Improve the gradient
+- Replace the man
+- Replace the NW backdrop
+- Simplify the background
+- Remove animations
+- Add a different aesthetic
+- Substitute unrelated images
+- Modernize the design
+- Make creative assumptions
+
+The purpose is to capture what already exists, exactly as it currently exists.
+
+10. Prepare It for the New Website
+
+After extracting everything, organize the information so it can be used as a reference when building a new website.
+
+Separate:
+
+- DOM structure
+- CSS styling
+- Color system
+- Gradient system
+- Background assets
+- Moving man
+- NW/New Wine backdrop
+- Animations
+- Typography
+- Layering
+- Responsive behavior
+- Asset URLs/paths
+
+Make the extraction clear enough that another AI can use it without needing to inspect the original website again.
+
+11. Final Deliverable
+
+Inside the "Extract" folder, create a clear master document called:
+
+"EXTRACT.md"
+
+This document should contain the complete visual specification of the current New Wine website.
+
+Also include any useful extracted files such as:
+
+- DOM snapshot
+- CSS/style information
+- Asset references
+- Animation information
+- Relevant JavaScript
+- Color/gradient specifications
+
+FINAL INSTRUCTION
+
+Treat the current localhost website as the source of truth.
+
+Inspect first. Extract second. Document third.
+
+Do not guess.
+
+Do not redesign.
+
+Do not approximate.
+
+Capture the exact current implementation of the colors, gradients, moving man background, NW/New Wine backdrop, animations, layering, positioning, typography and DOM structure so that I can take the "Extract" folder and use it as the authoritative visual reference when building the new website.

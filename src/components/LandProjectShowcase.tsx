@@ -14,7 +14,7 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
   const tajBank = BANK_ACCOUNTS[0]; // TAJBank details
 
   const milestones = [
-    { title: 'Site Selection & Acquisition', desc: '6 Plots opposite new Government House Complex, Rayfield, Jos acquired for 15M Naira.', status: 'Completed', percent: 100 },
+    { title: 'Site Selection & Acquisition', desc: '6 Plots opposite new Government House Complex, Rayfield, Jos acquired.', status: 'Completed', percent: 100 },
     { title: 'Perimeter Fencing & Land Surveying', desc: 'Securing boundaries, legal title deeds under ARTOFINSERVE LTD, and topography mapping.', status: 'Completed', percent: 100 },
     { title: 'Architectural Blueprint & Approvals', desc: 'Designing the multi-purpose apostolic sanctuary, prayer gardens, and media suites.', status: 'Completed', percent: 100 },
     { title: 'Groundbreaking & Sanctuary Foundation', desc: 'Laying the altar foundation for the 3,000-seater prophetic equipping center.', status: 'Completed', percent: 100 },
@@ -63,17 +63,13 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
               </h3>
 
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans">
-                Positioned strategically in the administrative heart of Plateau State, this 6-plot landed property was acquired for <strong className="text-[#D4AF37]">15 Million Naira</strong> as a covenant house of prayer for all nations.
+                Positioned strategically in the administrative heart of Plateau State, this 6-plot landed property was acquired as a covenant house of prayer for all nations.
               </p>
 
               <div className="space-y-2 pt-2 text-xs font-mono">
                 <div className="flex justify-between p-2.5 bg-[#0A0A0A] border border-white/10">
                   <span className="text-white/40 uppercase">Total Size:</span>
                   <span className="text-[#D4AF37] font-bold">6 Standard Plots</span>
-                </div>
-                <div className="flex justify-between p-2.5 bg-[#0A0A0A] border border-white/10">
-                  <span className="text-white/40 uppercase">Acquisition Cost:</span>
-                  <span className="text-emerald-400 font-bold">15,000,000 NGN</span>
                 </div>
                 <div className="flex justify-between p-2.5 bg-[#0A0A0A] border border-white/10">
                   <span className="text-white/40 uppercase">Legal Title Entity:</span>
