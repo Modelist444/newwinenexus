@@ -1,0 +1,29 @@
+I already have my website project and I want to host it using GitHub Pages for free and connect a custom domain that I will purchase from Spaceship.
+
+Do NOT redesign or unnecessarily modify my website.
+
+Guide me through the process step-by-step and help me perform the technical parts.
+
+My intended setup is:
+
+- Spaceship = domain registrar/DNS
+- GitHub = website repository
+- GitHub Pages = free website hosting
+- Spaceship DNS = connects my custom domain to GitHub Pages
+
+Follow this workflow:
+
+1. Inspect my current website project and confirm it is suitable for GitHub Pages.
+2. Check for anything that depends specifically on Netlify, such as Netlify Functions, Netlify Forms, redirects, or other Netlify-only features.
+3. Make only the changes necessary for GitHub Pages compatibility.
+4. Make sure the website's assets, images, CSS, JavaScript, fonts, navigation, and pages work correctly on GitHub Pages.
+5. Make sure the correct "index.html" entry point exists.
+6. Check that the project is connected to my GitHub repository and that all current changes are committed and pushed.
+7. Help me enable GitHub Pages using the "main" branch and root ("/") folder.
+8. Once the GitHub Pages version works, guide me through connecting my Spaceship domain.
+9. For the Spaceship DNS configuration, tell me exactly which DNS records need to be added for GitHub Pages. Do not guess values.
+10. Help me verify the custom domain and enable HTTPS.
+11. Do not delete, overwrite, or break my existing Netlify website while we are setting this up.
+12. At every stage, tell me what I should click or enter, then wait for me to confirm before moving to the next stage.
+
+Important: I want to do this NOW, step-by-step. Do not give me a long theoretical explanation. Start by inspecting my current project and tell me the first action I need to take.
