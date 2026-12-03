@@ -139,29 +139,29 @@ export default function App() {
   return (
     <div className="min-h-screen bg-transparent text-white font-body relative overflow-x-hidden selection:bg-[#F2B8C0]/20 selection:text-[#F2B8C0]">
       {/* Global Fixed Background Asset */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
+      <div className="fixed inset-0 -z-10 pointer-events-none bg-[#0D0A22]">
           {/* Base Layer: The moving Jesus video */}
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] scale-105"
+            className="absolute inset-0 w-full h-full object-cover opacity-35 filter brightness-[0.65] saturate-[0.75] scale-105"
           >
             <source src="https://res.cloudinary.com/dishitjng/video/upload/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4" type="video/mp4" />
           </video>
 
-          {/* Overlay Layer: The neon logo provides the vibrant colour via blending */}
+          {/* Overlay Layer: Subtle backdrop texture blended into midnight indigo */}
           <img
             src="/logo-backdrop.jpeg"
             alt="Global Backdrop"
-            className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay filter brightness-[0.8] scale-105"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-soft-light filter brightness-[0.7] scale-105"
           />
 
           {/* Top shade & periwinkle glass tint from colorrr */}
-          <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-[#0D0828]/70 to-[#0D0828]/0" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0D0A22]/75 via-[#0D0A22]/25 to-[#0D0A22]/90" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(190,200,255,0.08)_0%,rgba(150,160,230,0.04)_60%,rgba(120,130,210,0.07)_100%)]" />
+          <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-[#0D0828]/85 to-[#0D0828]/0" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0D0A22]/80 via-[#0D0A22]/65 to-[#0D0A22]/95" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(190,200,255,0.10)_0%,rgba(150,160,230,0.05)_60%,rgba(120,130,210,0.08)_100%)]" />
       </div>
 
       {/* Texture noise overlay for Awwwards-level expensive feel */}
