@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { MapPin, Navigation, Compass, ExternalLink } from 'lucide-react';
 
 export const LocationMap: React.FC = () => {
@@ -28,8 +28,8 @@ export const LocationMap: React.FC = () => {
     if (newTab) {
       newTab.document.write(`
         <html><head><title>Getting Directions...</title>
-        <style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#0a0a0a;color:#DFB15B;flex-direction:column;gap:12px;}
-        .spinner{width:32px;height:32px;border:3px solid #DFB15B33;border-top-color:#DFB15B;border-radius:50%;animation:spin 0.8s linear infinite;}
+        <style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#0a0a0a;color:#F2B8C0;flex-direction:column;gap:12px;}
+        .spinner{width:32px;height:32px;border:3px solid #F2B8C033;border-top-color:#F2B8C0;border-radius:50%;animation:spin 0.8s linear infinite;}
         @keyframes spin{to{transform:rotate(360deg);}}</style></head>
         <body><div class="spinner"></div><p>Getting your location...</p></body></html>
       `);
@@ -78,7 +78,7 @@ export const LocationMap: React.FC = () => {
       {/* Informational Column (Left 5 Columns) */}
       <div className="lg:col-span-5 space-y-6">
         <div>
-          <span className="text-[9px] font-sans tracking-[0.2em] text-[#DFB15B] uppercase bg-[#DFB15B]/5 px-3.5 py-1.5 rounded-full border border-[#DFB15B]/20 block w-max mb-6">
+          <span className="text-[9px] font-sans tracking-[0.2em] text-[#F2B8C0] uppercase bg-[#F2B8C0]/5 px-3.5 py-1.5 rounded-full border border-[#F2B8C0]/20 block w-max mb-6">
             Find Us
           </span>
           <h3 className="font-heading font-medium text-white text-3xl sm:text-4xl md:text-5xl leading-none tracking-tight mb-4 sm:mb-6">
@@ -93,7 +93,7 @@ export const LocationMap: React.FC = () => {
         <div className="bg-zinc-950/60 border border-white/10 rounded-2xl p-6 space-y-4">
           <div className="flex gap-4">
             <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-              <MapPin className="w-4 h-4 text-[#DFB15B]" />
+              <MapPin className="w-4 h-4 text-[#F2B8C0]" />
             </div>
             <div>
               <p className="text-white/30 text-[9px] tracking-widest font-sans uppercase mb-1">PHYSICAL ADDRESS</p>
@@ -115,14 +115,14 @@ export const LocationMap: React.FC = () => {
             id="beacon-map-link"
           >
             View Map Location
-            <ExternalLink className="w-4 h-4 text-[#DFB15B]" />
+            <ExternalLink className="w-4 h-4 text-[#F2B8C0]" />
           </a>
 
           {/* Directional GPS Map Button */}
           <button
             onClick={handleGetDirections}
             disabled={loading}
-            className="flex-1 bg-white text-black hover:bg-[#DFB15B] text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 hover:scale-[1.02]"
+            className="flex-1 bg-white text-black hover:bg-[#F2B8C0] text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 hover:scale-[1.02]"
             id="live-gps-directions-btn"
           >
             {loading ? (
@@ -146,7 +146,7 @@ export const LocationMap: React.FC = () => {
               ? 'bg-green-500/10 border border-green-500/20 text-green-400'
               : statusMsg.type === 'error'
               ? 'bg-red-500/10 border border-red-500/20 text-red-400'
-              : 'bg-[#DFB15B]/5 border border-[#DFB15B]/20 text-[#DFB15B] animate-pulse'
+              : 'bg-[#F2B8C0]/5 border border-[#F2B8C0]/20 text-[#F2B8C0] animate-pulse'
           }`}>
             <Compass className="w-4 h-4 shrink-0 mt-0.5" />
             <p className="font-body">{statusMsg.text}</p>
@@ -160,10 +160,10 @@ export const LocationMap: React.FC = () => {
           {/* Subtle Map HUD Overlays */}
           <div className="flex items-center justify-between w-full relative z-10">
             <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-[#DFB15B] animate-spin" style={{ animationDuration: '6s' }} />
+              <Compass className="w-4 h-4 text-[#F2B8C0] animate-spin" style={{ animationDuration: '6s' }} />
               <span className="text-[9px] tracking-widest font-sans font-bold text-white/40 uppercase">LIVE DIRECTIONAL PORTAL</span>
             </div>
-            <div className="text-[9px] tracking-widest font-mono text-[#DFB15B] uppercase px-3 py-1 bg-[#DFB15B]/5 border border-[#DFB15B]/15 rounded-full">
+            <div className="text-[9px] tracking-widest font-mono text-[#F2B8C0] uppercase px-3 py-1 bg-[#F2B8C0]/5 border border-[#F2B8C0]/15 rounded-full">
               GPS Navigation Active
             </div>
           </div>
@@ -176,13 +176,13 @@ export const LocationMap: React.FC = () => {
             {/* Decorative Map Coordinates & Path */}
             <svg viewBox="0 0 500 240" className="w-full h-full max-w-md select-none opacity-40">
               {/* Radar waves from Nexus Centre */}
-              <circle cx="380" cy="80" r="16" fill="none" stroke="#DFB15B" strokeWidth="1" className="animate-ping" style={{ animationDuration: '3s' }} />
-              <circle cx="380" cy="80" r="32" fill="none" stroke="#DFB15B" strokeWidth="0.5" className="opacity-50" />
-              <circle cx="380" cy="80" r="60" fill="none" stroke="#DFB15B" strokeWidth="0.5" strokeDasharray="3 3" className="opacity-30" />
+              <circle cx="380" cy="80" r="16" fill="none" stroke="#F2B8C0" strokeWidth="1" className="animate-ping" style={{ animationDuration: '3s' }} />
+              <circle cx="380" cy="80" r="32" fill="none" stroke="#F2B8C0" strokeWidth="0.5" className="opacity-50" />
+              <circle cx="380" cy="80" r="60" fill="none" stroke="#F2B8C0" strokeWidth="0.5" strokeDasharray="3 3" className="opacity-30" />
               
               {/* Fake route line */}
               <path d="M 80 180 Q 200 160 260 110 T 375 80" fill="none" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="3" />
-              <path d="M 80 180 Q 200 160 260 110 T 375 80" fill="none" stroke="#DFB15B" strokeWidth="1.5" strokeDasharray="5 5" className="animate-pulse" />
+              <path d="M 80 180 Q 200 160 260 110 T 375 80" fill="none" stroke="#F2B8C0" strokeWidth="1.5" strokeDasharray="5 5" className="animate-pulse" />
 
               {/* User location pin */}
               <g transform="translate(80, 180)">
@@ -193,9 +193,9 @@ export const LocationMap: React.FC = () => {
 
               {/* Target location pin */}
               <g transform="translate(380, 80)">
-                <path d="M0 -15 C-5 -15 -8 -11 -8 -7 C-8 0 0 10 0 10 C0 10 8 0 8 -7 C8 -11 5 -15 0 -15 Z" fill="#DFB15B" />
+                <path d="M0 -15 C-5 -15 -8 -11 -8 -7 C-8 0 0 10 0 10 C0 10 8 0 8 -7 C8 -11 5 -15 0 -15 Z" fill="#F2B8C0" />
                 <circle cx="0" cy="-7" r="3" fill="#000000" />
-                <text x="0" y="22" textAnchor="middle" fill="#DFB15B" className="text-[8px] font-sans font-bold">NEXUS CENTRE</text>
+                <text x="0" y="22" textAnchor="middle" fill="#F2B8C0" className="text-[8px] font-sans font-bold">NEXUS CENTRE</text>
               </g>
             </svg>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { BankAccount } from '../types';
 import { Copy, Check, Landmark, DollarSign, Euro, PoundSterling } from 'lucide-react';
 
@@ -16,11 +16,11 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
   };
 
   const getCurrencyIcon = (curr: string) => {
-    if (curr.includes('Naira')) return <span className="text-lg font-bold text-[#DFB15B]">₦</span>;
-    if (curr.includes('USD')) return <DollarSign className="w-4 h-4 text-[#DFB15B]" />;
-    if (curr.includes('EUR')) return <Euro className="w-4 h-4 text-[#DFB15B]" />;
-    if (curr.includes('GBP')) return <PoundSterling className="w-4 h-4 text-[#DFB15B]" />;
-    return <Landmark className="w-4 h-4 text-[#DFB15B]" />;
+    if (curr.includes('Naira')) return <span className="text-lg font-bold text-[#F2B8C0]">₦</span>;
+    if (curr.includes('USD')) return <DollarSign className="w-4 h-4 text-[#F2B8C0]" />;
+    if (curr.includes('EUR')) return <Euro className="w-4 h-4 text-[#F2B8C0]" />;
+    if (curr.includes('GBP')) return <PoundSterling className="w-4 h-4 text-[#F2B8C0]" />;
+    return <Landmark className="w-4 h-4 text-[#F2B8C0]" />;
   };
 
   return (
@@ -36,7 +36,7 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
             <div>
               {/* Header block with Currency indicator */}
               <div className="flex items-center justify-between mb-8">
-                <span className="text-[9px] font-sans tracking-[0.2em] bg-white/5 border border-white/10 text-[#DFB15B] px-4 py-1.5 rounded-full uppercase">
+                <span className="text-[9px] font-sans tracking-[0.2em] bg-white/5 border border-white/10 text-[#F2B8C0] px-4 py-1.5 rounded-full uppercase">
                   {acc.currency}
                 </span>
                 <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
@@ -55,16 +55,16 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
 
             {/* Premium Interactive Copy Block */}
             <div className="space-y-6">
-              <div className="bg-black/50 border border-white/5 rounded-2xl p-5 flex items-center justify-between group/num hover:border-white/10 transition-colors">
+              <div className="bg-[#0D0A22]/50 border border-white/5 rounded-2xl p-5 flex items-center justify-between group/num hover:border-white/10 transition-colors">
                 <div>
                   <span className="text-[9px] font-sans tracking-widest text-white/30 block mb-1 uppercase">ACCOUNT NUMBER</span>
-                  <strong className="text-2xl font-mono tracking-widest text-[#DFB15B]">
+                  <strong className="text-2xl font-mono tracking-widest text-[#F2B8C0]">
                     {acc.accountNumber}
                   </strong>
                 </div>
                 <button
                   onClick={() => handleCopy(acc.id, acc.accountNumber)}
-                  className="w-12 h-12 rounded-xl bg-white/5 hover:bg-[#DFB15B] hover:text-black flex items-center justify-center text-white/60 transition-all cursor-pointer hover:scale-105"
+                  className="w-12 h-12 rounded-xl bg-white/5 hover:bg-[#F2B8C0] hover:text-black flex items-center justify-center text-white/60 transition-all cursor-pointer hover:scale-105"
                   id={`copy-bank-num-btn-${acc.id}`}
                   title="Copy Account Number"
                 >
@@ -75,7 +75,7 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
               {/* Purpose detail */}
               {acc.note && (
                 <p className="text-xs text-white/50 font-body font-light leading-relaxed">
-                  <span className="text-[#DFB15B]/80 font-medium font-sans uppercase tracking-widest text-[9px] mr-2">PURPOSE:</span> 
+                  <span className="text-[#F2B8C0]/80 font-medium font-sans uppercase tracking-widest text-[9px] mr-2">PURPOSE:</span> 
                   {acc.note}
                 </p>
               )}
@@ -83,7 +83,7 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
               {acc.reference && (
                 <div className="bg-white/5 border border-white/5 rounded-xl p-4 text-xs">
                   <span className="text-white/30 font-sans uppercase tracking-widest text-[9px] block mb-1">TRANSFER REFERENCE</span>
-                  <code className="text-[#DFB15B] font-mono font-medium tracking-wide text-xs">
+                  <code className="text-[#F2B8C0] font-mono font-medium tracking-wide text-xs">
                     {acc.reference}
                   </code>
                 </div>

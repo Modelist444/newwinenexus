@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Sermon } from '../types';
 import { Play, ArrowUpRight } from 'lucide-react';
 
@@ -23,8 +23,8 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
         />
         
         {/* Subtle Luxury Gradient Mesh */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-        <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A22] via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-[#0D0A22]/10 mix-blend-overlay" />
 
         {/* Play Action Hub */}
         <button
@@ -38,7 +38,7 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
           </div>
         </button>
 
-        <span className="absolute top-4 right-4 text-[9px] tracking-widest font-mono bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/5 text-[#DFB15B]">
+        <span className="absolute top-4 right-4 text-[9px] tracking-widest font-mono bg-[#0D0A22]/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/5 text-[#F2B8C0]">
           ARCHIVE
         </span>
       </div>
@@ -49,12 +49,12 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
           {/* Metadata Block */}
           <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest font-sans text-white/40 mb-4">
             <span>{sermon.date}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#DFB15B]/40" />
-            <span className="text-[#DFB15B] font-medium tracking-widest">Apostolic Archive</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F2B8C0]/40" />
+            <span className="text-[#F2B8C0] font-medium tracking-widest">Apostolic Archive</span>
           </div>
 
           {/* Title */}
-          <h3 className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight leading-tight group-hover:text-[#DFB15B] transition-colors duration-500 mb-4">
+          <h3 className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight leading-tight group-hover:text-[#F2B8C0] transition-colors duration-500 mb-4">
             {sermon.title}
           </h3>
 
@@ -73,7 +73,7 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
 
           <button
             onClick={() => onPlay(sermon)}
-            className="flex items-center gap-1.5 text-xs uppercase tracking-widest font-sans text-white/50 group-hover:text-[#DFB15B] transition-all cursor-pointer font-bold"
+            className="flex items-center gap-1.5 text-xs uppercase tracking-widest font-sans text-white/50 group-hover:text-[#F2B8C0] transition-all cursor-pointer font-bold"
             id={`watch-link-${sermon.id}`}
           >
             Stream Now

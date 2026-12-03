@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { motion, useScroll, useTransform, useMotionTemplate } from "motion/react";
-import { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect } from "react";
 
 interface ScrollSplitCardItem {
   title: string;
@@ -168,7 +168,7 @@ export function ScrollSplitCard({
             y: textY,
           }}
         >
-          <p className="text-3xl font-medium tracking-tight text-[#DFB15B] font-heading italic">
+          <p className="text-3xl font-medium tracking-tight text-[#F2B8C0] font-heading italic">
             The Prophetic Voice
           </p>
         </motion.div>

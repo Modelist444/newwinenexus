@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { MapPin, CheckCircle, Landmark, TreePine, Radio, Compass, ShieldAlert, Users, Award, Hammer, Sparkles, Navigation } from 'lucide-react';
 
@@ -51,7 +51,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '1,200 SQM (Main Plot)',
       highlights: ['1,500 capacity auditorium', 'Apostolic portal altar', 'High-fidelity acoustic engineering'],
-      icon: <Hammer className="w-5 h-5 text-[#DFB15B]" />
+      icon: <Hammer className="w-5 h-5 text-[#F2B8C0]" />
     },
     {
       id: 'plot-2',
@@ -61,7 +61,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '900 SQM (HQ Plot)',
       highlights: ['Apostle Babs Adewunmi Office', 'Intercessory prayer hub room', 'Landed property archive vaults'],
-      icon: <Landmark className="w-5 h-5 text-[#DFB15B]" />
+      icon: <Landmark className="w-5 h-5 text-[#F2B8C0]" />
     },
     {
       id: 'plot-3',
@@ -71,7 +71,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '1,000 SQM',
       highlights: ['Volumetric mist fountains', '24/7 silent prayer spots', 'Native cedar landscaping'],
-      icon: <TreePine className="w-5 h-5 text-[#DFB15B]" />
+      icon: <TreePine className="w-5 h-5 text-[#F2B8C0]" />
     },
     {
       id: 'plot-4',
@@ -81,7 +81,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '950 SQM',
       highlights: ['Waystream live control deck', 'High-res recording chambers', 'Apostolic publication wing'],
-      icon: <Radio className="w-5 h-5 text-[#DFB15B]" />
+      icon: <Radio className="w-5 h-5 text-[#F2B8C0]" />
     },
     {
       id: 'plot-5',
@@ -91,7 +91,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '1,100 SQM',
       highlights: ['Executive clergy suites', 'Apostolic fellowship deck', 'Lounge & reception courtyard'],
-      icon: <Users className="w-5 h-5 text-[#DFB15B]" />
+      icon: <Users className="w-5 h-5 text-[#F2B8C0]" />
     },
     {
       id: 'plot-6',
@@ -101,7 +101,7 @@ export const LandMap: React.FC = () => {
       status: 'Acquired',
       size: '1,300 SQM',
       highlights: ['Secure car park structure', 'Emergency response units', 'Central green power generator grid'],
-      icon: <Compass className="w-5 h-5 text-[#DFB15B]" />
+      icon: <Compass className="w-5 h-5 text-[#F2B8C0]" />
     }
   ];
 
@@ -133,10 +133,10 @@ export const LandMap: React.FC = () => {
           {/* Subtle Map HUD Overlays */}
           <div className="flex items-center justify-between w-full relative z-10">
             <div className="flex items-center gap-2">
-              <Navigation className="w-4 h-4 text-[#DFB15B] animate-pulse" />
+              <Navigation className="w-4 h-4 text-[#F2B8C0] animate-pulse" />
               <span className="text-[9px] tracking-widest font-sans font-bold text-white/40 uppercase">RAYFIELD LAND INVENTORY</span>
             </div>
-            <div className="text-[9px] tracking-widest font-mono text-[#DFB15B] uppercase px-3 py-1 bg-[#DFB15B]/5 border border-[#DFB15B]/15 rounded-full">
+            <div className="text-[9px] tracking-widest font-mono text-[#F2B8C0] uppercase px-3 py-1 bg-[#F2B8C0]/5 border border-[#F2B8C0]/15 rounded-full">
               6 Plots · Secured
             </div>
           </div>
@@ -155,16 +155,16 @@ export const LandMap: React.FC = () => {
               <defs>
                 {/* Glowing Gradients */}
                 <linearGradient id="glow-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#DFB15B" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#DFB15B" stopOpacity="0.05" />
+                  <stop offset="0%" stopColor="#F2B8C0" stopOpacity="0.4" />
+                  <stop offset="100%" stopColor="#F2B8C0" stopOpacity="0.05" />
                 </linearGradient>
                 <linearGradient id="plot-dark" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#121212" />
                   <stop offset="100%" stopColor="#080808" />
                 </linearGradient>
                 <linearGradient id="plot-accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#DFB15B" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#DFB15B" stopOpacity="0.25" />
+                  <stop offset="0%" stopColor="#F2B8C0" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#F2B8C0" stopOpacity="0.25" />
                 </linearGradient>
                 <filter id="shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="8" result="blur" />
@@ -251,7 +251,7 @@ export const LandMap: React.FC = () => {
                     <polygon
                       points={`${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`}
                       fill={isActive ? "url(#plot-accent-grad)" : "url(#plot-dark)"}
-                      stroke={isActive ? "#DFB15B" : "rgba(255, 255, 255, 0.08)"}
+                      stroke={isActive ? "#F2B8C0" : "rgba(255, 255, 255, 0.08)"}
                       strokeWidth={isActive ? "1.5" : "0.75"}
                       className="transition-all duration-500 hover:brightness-110"
                     />
@@ -293,7 +293,7 @@ export const LandMap: React.FC = () => {
         {/* Dynamic header info */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-sans tracking-[0.25em] text-[#DFB15B] uppercase">PLOT {activePlot.number} DETAILS</span>
+            <span className="text-[10px] font-sans tracking-[0.25em] text-[#F2B8C0] uppercase">PLOT {activePlot.number} DETAILS</span>
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
           </div>
           
@@ -313,7 +313,7 @@ export const LandMap: React.FC = () => {
           </div>
           <div className="flex justify-between items-center text-xs pt-3 border-t border-white/5">
             <span className="text-white/40 font-sans tracking-wider uppercase text-[10px]">ESTIMATED DIMENSIONS:</span>
-            <span className="text-[#DFB15B] font-semibold">{activePlot.size}</span>
+            <span className="text-[#F2B8C0] font-semibold">{activePlot.size}</span>
           </div>
           <div className="flex justify-between items-center text-xs pt-3 border-t border-white/5">
             <span className="text-white/40 font-sans tracking-wider uppercase text-[10px]">CURRENT LEGAL STATUS:</span>
@@ -329,7 +329,7 @@ export const LandMap: React.FC = () => {
           <div className="grid grid-cols-1 gap-2">
             {activePlot.highlights.map((h, i) => (
               <div key={i} className="flex items-center gap-3 text-xs text-white/80">
-                <CheckCircle className="w-4 h-4 text-[#DFB15B] shrink-0" />
+                <CheckCircle className="w-4 h-4 text-[#F2B8C0] shrink-0" />
                 <span className="font-body font-light">{h}</span>
               </div>
             ))}
