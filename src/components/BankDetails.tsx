@@ -1,6 +1,6 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { BankAccount } from '../types';
-import { Copy, Check, Landmark, DollarSign, Euro, PoundSterling } from 'lucide-react';
+import { Copy, Check, Landmark, DollarSign, Euro, PoundSterling, Globe, Mail } from 'lucide-react';
 
 interface BankDetailsProps {
   accounts: BankAccount[];
@@ -20,6 +20,8 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
     if (curr.includes('USD')) return <DollarSign className="w-4 h-4 text-[#F2B8C0]" />;
     if (curr.includes('EUR')) return <Euro className="w-4 h-4 text-[#F2B8C0]" />;
     if (curr.includes('GBP')) return <PoundSterling className="w-4 h-4 text-[#F2B8C0]" />;
+    if (curr.includes('PayPal')) return <Globe className="w-4 h-4 text-[#F2B8C0]" />;
+    if (curr.includes('Zelle')) return <Mail className="w-4 h-4 text-[#F2B8C0]" />;
     return <Landmark className="w-4 h-4 text-[#F2B8C0]" />;
   };
 
@@ -48,23 +50,29 @@ export const BankDetails: React.FC<BankDetailsProps> = ({ accounts }) => {
               <h4 className="text-[10px] font-sans uppercase tracking-[0.2em] text-white/40 mb-2">
                 {acc.bankName}
               </h4>
-              <p className="font-heading font-medium text-white text-3xl mb-6 tracking-tight">
+              <p className="font-heading font-medium text-white text-xl sm:text-2xl mb-6 tracking-tight leading-snug">
                 {acc.accountName}
               </p>
             </div>
 
             {/* Premium Interactive Copy Block */}
             <div className="space-y-6">
-              <div className="bg-[#0D0A22]/50 border border-white/5 rounded-2xl p-5 flex items-center justify-between group/num hover:border-white/10 transition-colors">
-                <div>
-                  <span className="text-[9px] font-sans tracking-widest text-white/30 block mb-1 uppercase">ACCOUNT NUMBER</span>
-                  <strong className="text-2xl font-mono tracking-widest text-[#F2B8C0]">
+              <div className="bg-[#0D0A22]/50 border border-white/5 rounded-2xl p-5 flex items-center justify-between gap-4 group/num hover:border-white/10 transition-colors">
+                <div className="min-w-0 flex-1">
+                  <span className="text-[9px] font-sans tracking-widest text-white/30 block mb-1 uppercase">
+                    {acc.accountNumber.includes('@') ? 'PAYMENT EMAIL' : 'ACCOUNT NUMBER'}
+                  </span>
+                  <strong className={`font-mono text-[#F2B8C0] block ${
+                    acc.accountNumber.includes('@')
+                      ? 'text-sm sm:text-base break-all tracking-normal'
+                      : 'text-2xl tracking-widest'
+                  }`}>
                     {acc.accountNumber}
                   </strong>
                 </div>
                 <button
                   onClick={() => handleCopy(acc.id, acc.accountNumber)}
-                  className="w-12 h-12 rounded-xl bg-white/5 hover:bg-[#F2B8C0] hover:text-black flex items-center justify-center text-white/60 transition-all cursor-pointer hover:scale-105"
+                  className="w-12 h-12 shrink-0 rounded-xl bg-white/5 hover:bg-[#F2B8C0] hover:text-[#180F3C] flex items-center justify-center text-white/60 transition-all cursor-pointer hover:scale-105"
                   id={`copy-bank-num-btn-${acc.id}`}
                   title="Copy Account Number"
                 >
