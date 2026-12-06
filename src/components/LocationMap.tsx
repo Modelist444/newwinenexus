@@ -1,77 +1,13 @@
-﻿import React, { useState } from 'react';
+﻿import React from 'react';
 import { MapPin, Navigation, Compass, ExternalLink } from 'lucide-react';
 
 export const LocationMap: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-  const [statusMsg, setStatusMsg] = useState<{ text: string; type: 'info' | 'success' | 'error' } | null>(null);
-
   const destinationText = "Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau, Nigeria";
   const mapsShareLink = "https://maps.app.goo.gl/zDfZkh1VrspoHJgk9";
   const destinationCoords = "9.8315183,8.8924294";
-
-  const handleGetDirections = () => {
-    if (!navigator.geolocation) {
-      // No geolocation support — open fallback map directly
-      window.open(mapsShareLink, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    setLoading(true);
-    setStatusMsg({ text: "Detecting your location...", type: 'info' });
-
-    // Open a new tab immediately (while we're still in the click handler)
-    // so the browser doesn't block it as a popup. We'll redirect it once
-    // geolocation resolves.
-    const newTab = window.open('', '_blank', 'noopener,noreferrer');
-
-    // Set a loading page in the tab so user knows it's working
-    if (newTab) {
-      newTab.document.write(`
-        <html><head><title>Getting Directions...</title>
-        <style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#0a0a0a;color:#F2B8C0;flex-direction:column;gap:12px;}
-        .spinner{width:32px;height:32px;border:3px solid #F2B8C033;border-top-color:#F2B8C0;border-radius:50%;animation:spin 0.8s linear infinite;}
-        @keyframes spin{to{transform:rotate(360deg);}}</style></head>
-        <body><div class="spinner"></div><p>Getting your location...</p></body></html>
-      `);
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${destinationCoords}`;
-
-        if (newTab && !newTab.closed) {
-          newTab.location.href = directionsUrl;
-        } else {
-          // Tab was closed; fall back to same-tab redirect
-          window.location.href = directionsUrl;
-        }
-
-        setStatusMsg({ text: "Directions opened! Follow the route.", type: 'success' });
-        setLoading(false);
-        setTimeout(() => setStatusMsg(null), 4000);
-      },
-      (error) => {
-        console.error("Geolocation error:", error);
-
-        // Redirect already-open tab to the fallback map link
-        if (newTab && !newTab.closed) {
-          newTab.location.href = mapsShareLink;
-        } else {
-          window.open(mapsShareLink, '_blank', 'noopener,noreferrer');
-        }
-
-        let msg = "Location denied — opening map location instead.";
-        if (error.code === error.POSITION_UNAVAILABLE) msg = "Location unavailable — opening map location instead.";
-        if (error.code === error.TIMEOUT) msg = "Location timed out — opening map location instead.";
-
-        setStatusMsg({ text: msg, type: 'error' });
-        setLoading(false);
-        setTimeout(() => setStatusMsg(null), 5000);
-      },
-      { enableHighAccuracy: true, timeout: 10000 }
-    );
-  };
+  // No origin: Google Maps starts the route from the visitor's own location
+  // (and opens the Maps app on phones), so we never need geolocation or popups here.
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destinationCoords}`;
 
   return (
     <div id="location-beacon-section" className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center text-left mt-12 sm:mt-20 pt-12 sm:pt-20 border-t border-white/5">
@@ -119,39 +55,17 @@ export const LocationMap: React.FC = () => {
           </a>
 
           {/* Directional GPS Map Button */}
-          <button
-            onClick={handleGetDirections}
-            disabled={loading}
-            className="flex-1 bg-white text-black hover:bg-[#F2B8C0] text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 hover:scale-[1.02]"
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 bg-white text-black hover:bg-[#F2B8C0] text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
             id="live-gps-directions-btn"
           >
-            {loading ? (
-              <>
-                <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
-                Locating...
-              </>
-            ) : (
-              <>
-                Get Live GPS Directions
-                <Navigation className="w-4 h-4 fill-current" />
-              </>
-            )}
-          </button>
+            Get Live GPS Directions
+            <Navigation className="w-4 h-4 fill-current" />
+          </a>
         </div>
-
-        {/* Feedback / Alert notifications */}
-        {statusMsg && (
-          <div className={`flex items-start gap-3 p-4 rounded-xl text-xs transition-all ${
-            statusMsg.type === 'success'
-              ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-              : statusMsg.type === 'error'
-              ? 'bg-red-500/10 border border-red-500/20 text-red-400'
-              : 'bg-[#F2B8C0]/5 border border-[#F2B8C0]/20 text-[#F2B8C0] animate-pulse'
-          }`}>
-            <Compass className="w-4 h-4 shrink-0 mt-0.5" />
-            <p className="font-body">{statusMsg.text}</p>
-          </div>
-        )}
       </div>
 
       {/* Decorative Interactive Map Simulator Column (Right 7 Columns) */}

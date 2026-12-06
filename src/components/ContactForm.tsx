@@ -2,6 +2,13 @@
 import { Send, CheckCircle2, Mail, Phone, MapPin, Sparkles } from 'lucide-react';
 import { CONTACTS } from '../data/churchData';
 
+// Builds a tel: link from a displayed number. Local Nigerian numbers
+// ("0815 …") become international (+234 815 …) so they dial from abroad too.
+const toTelHref = (displayNumber: string) => {
+  const digits = displayNumber.replace(/[^\d+]/g, '');
+  return `tel:${digits.startsWith('0') ? `+234${digits.slice(1)}` : digits}`;
+};
+
 export const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -75,11 +82,20 @@ export const ContactForm: React.FC = () => {
             <div>
               <p className="text-white/30 text-[9px] tracking-widest font-sans uppercase mb-2">HOTLINES & DIRECT LINES</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-white/70">
-                <p><span className="text-white/40">General:</span> {CONTACTS.phones.enquiries}</p>
-                <p><span className="text-white/40">Intl:</span> {CONTACTS.phones.outsideJos}</p>
-                <p><span className="text-white/40">Abuja:</span> {CONTACTS.phones.abujaOffice}</p>
-                <p><span className="text-white/40">Abuja Alt:</span> {CONTACTS.phones.abujaAlt}</p>
-                <p><span className="text-white/40">Hotline:</span> {CONTACTS.phones.generalHotline}</p>
+                {[
+                  ['General', CONTACTS.phones.enquiries],
+                  ['Intl', CONTACTS.phones.outsideJos],
+                  ['Abuja', CONTACTS.phones.abujaOffice],
+                  ['Abuja Alt', CONTACTS.phones.abujaAlt],
+                  ['Hotline', CONTACTS.phones.generalHotline],
+                ].map(([label, number]) => (
+                  <p key={label}>
+                    <span className="text-white/40">{label}:</span>{' '}
+                    <a href={toTelHref(number)} className="hover:text-[#F2B8C0] transition-colors">
+                      {number}
+                    </a>
+                  </p>
+                ))}
               </div>
             </div>
           </div>
