@@ -510,7 +510,7 @@ export default function App() {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light text-white/30">
-          <p>© 2026 New Wine School of the Spirit. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} New Wine School of the Spirit. All rights reserved.</p>
           <div className="flex gap-4">
             <span className="text-[10px] font-sans tracking-widest uppercase">PLATEAU STATE, NIGERIA</span>
           </div>

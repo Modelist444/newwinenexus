@@ -1,6 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { ChurchEvent } from '../types';
-import { Flame, Moon, Waves, HeartPulse, ShieldAlert, Calendar, MapPin, ArrowUpRight, Lock, Copy, Check } from 'lucide-react';
+import { Flame, Moon, Waves, HeartPulse, Crown, ShieldAlert, Calendar, MapPin, ArrowUpRight, Lock, Copy, Check } from 'lucide-react';
 
 interface EventCardProps {
   event: ChurchEvent;
@@ -20,6 +20,8 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
         return <Waves {...iconProps} />;
       case 'HeartPulse':
         return <HeartPulse {...iconProps} />;
+      case 'Crown':
+        return <Crown {...iconProps} />;
       default:
         return <ShieldAlert {...iconProps} />;
     }

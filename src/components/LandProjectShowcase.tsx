@@ -170,7 +170,7 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
               onClick={onGive}
               className="px-3 py-1.5 bg-[#D4AF37] text-black font-bold text-[11px] uppercase tracking-wider hover:bg-white transition w-full sm:w-auto text-center"
             >
-              Give Online Now
+              View Giving Details
             </button>
           </div>
         </div>

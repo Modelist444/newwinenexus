@@ -10,7 +10,7 @@ export const DeclarationCard: React.FC<DeclarationCardProps> = ({ declaration })
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    const textToCopy = `"${declaration.content}" — 2024 Prophetic Declaration, New Wine School of the Spirit`;
+    const textToCopy = `"${declaration.content}" — ${declaration.year} Prophetic Declaration, New Wine School of the Spirit`;
     navigator.clipboard.writeText(textToCopy);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
