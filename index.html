@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0d0512" />
+    <meta name="theme-color" content="#120613" />
     <title>New Wine School of the Spirit — Jos, Plateau State, Nigeria</title>
     <meta name="description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us for Supernatural Quantum Leap on Sundays at 9:30 AM and School of the Spirit on Mondays at 4:30 PM (WAT) at the Newwine Nexus Centre, opposite New Government House, Rayfield, Jos, or watch online." />
     <link rel="canonical" href="https://newwinenexus.com/" />
@@ -37,8 +37,18 @@
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ClashDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- The background video and poster come from Cloudinary -->
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Hero photo (the largest paint): fetch it early at the right size -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/hero/worship-congregation-1024.webp"
+      imagesrcset="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-1024.webp 1024w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <!-- Structured data. Keep in step with src/data/site.ts (times, venue, links). -->
     <script type="application/ld+json">
       {

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Maximize2, MoveLeft, Download } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Maximize2, MoveLeft, Download, ArrowUpRight } from 'lucide-react';
 
 // --- Data Structure ---
 interface Image {
@@ -183,7 +183,7 @@ const albums: Album[] = [
 
 // --- Components ---
 
-const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => void, index: number }) => {
+const AlbumCard = ({ album, onClick, index, large = false }: { album: Album, onClick: () => void, index: number, large?: boolean }) => {
     // The cover is always one of the album's photos; use its real size for width/height.
     const coverImage = album.images.find((img) => img.url === album.cover);
     return (
@@ -192,27 +192,31 @@ const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => voi
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: Math.min(index, 3) * 0.08 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 3) * 0.08 }}
         onClick={onClick}
-        className="group relative block w-full text-left rounded-card"
+        className="group relative block h-full w-full overflow-hidden rounded-card bg-ink-800 text-left shadow-[var(--shadow-e2)]"
         aria-label={`Open album: ${album.title}, ${album.images.length} photos`}
     >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-night-900 border border-lilac-300/10 [@media(hover:hover)]:group-hover:border-lilac-300/40 transition-colors">
-            <img
-                src={album.cover}
-                alt=""
-                width={coverImage?.w ?? 800}
-                height={coverImage?.h ?? 1000}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/40 to-transparent flex flex-col justify-end p-6">
-                <p className="eyebrow mb-2">{album.images.length} photos</p>
-                <h3 className="font-heading text-2xl font-medium text-lilac-100 mb-1 leading-tight">{album.title}</h3>
-                <p className="text-mauve-300 text-sm line-clamp-2">{album.description}</p>
-            </div>
-        </div>
+        <img
+            src={album.cover}
+            alt=""
+            width={coverImage?.w ?? 800}
+            height={coverImage?.h ?? 1000}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
+        />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/20 to-transparent" />
+        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
+            <span>
+                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">{album.images.length} photos</span>
+                <span className={`mt-2 block font-heading font-medium leading-tight tracking-[-0.03em] text-fg-strong ${large ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>{album.title}</span>
+                <span className="mt-1.5 block max-w-sm text-sm text-fg line-clamp-2">{album.description}</span>
+            </span>
+            <span aria-hidden="true" className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-strong text-fg-strong transition-colors sm:inline-flex [@media(hover:hover)]:group-hover:bg-ivory-100 [@media(hover:hover)]:group-hover:text-ink-900">
+                <ArrowUpRight size={18} />
+            </span>
+        </span>
     </motion.button>
     );
 };
@@ -252,7 +256,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
     }, [index, images, count]);
 
     const current = images[index];
-    const iconBtn = 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-900/80 text-lilac-100 hover:bg-plum-600';
+    const iconBtn = 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink-800/90 text-fg-strong ring-1 ring-white/10 hover:bg-plum-3';
 
     return (
         <motion.div
@@ -263,7 +267,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-night-950/95 p-4"
+            className="theme-dark fixed inset-0 z-[100] flex items-center justify-center !bg-ink-950/95 p-4"
             onClick={onClose}
         >
             <div className="absolute right-4 top-4 z-[110] flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
@@ -299,8 +303,8 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
                     className="max-h-[75vh] w-auto cursor-grab touch-pan-y select-none rounded-panel object-contain active:cursor-grabbing"
                 />
                 <figcaption className="mt-5 text-center">
-                    <span className="block text-lg font-medium text-lilac-100">{current.caption}</span>
-                    <span className="mt-1 block text-sm text-mauve-300" aria-live="polite">{index + 1} of {count}</span>
+                    <span className="block text-lg font-medium text-fg-strong">{current.caption}</span>
+                    <span className="mt-1 block text-sm text-fg-muted" aria-live="polite">{index + 1} of {count}</span>
                 </figcaption>
             </figure>
 
@@ -330,16 +334,16 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
     return (
         <div className="w-full">
             {/* Sticky Header with Back Button (offset clears the fixed nav) */}
-            <div className="sticky top-16 sm:top-20 z-30 py-3 -mx-4 px-4 bg-gradient-to-b from-night-950 via-night-950/95 to-transparent mb-4">
-                <button type="button" onClick={onBack} className="btn btn-secondary bg-night-950/90">
+            <div className="sticky top-16 sm:top-20 z-30 py-3 -mx-5 px-5 bg-gradient-to-b from-ink-950 via-ink-950/95 to-transparent mb-4">
+                <button type="button" onClick={onBack} className="btn btn-secondary bg-ink-950/90">
                     <MoveLeft size={16} aria-hidden="true" />
                     Back to albums
                 </button>
             </div>
 
             <div className="mb-12">
-                <h2 id="gallery-title" className="font-heading font-medium text-3xl md:text-5xl text-lilac-100 tracking-tight mb-3">{album.title}</h2>
-                <p className="text-mauve-300 text-lg">{album.description}</p>
+                <h2 id="gallery-title" className="h-display mb-4">{album.title}</h2>
+                <p className="text-fg-muted text-lg">{album.description}</p>
             </div>
 
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
@@ -350,7 +354,7 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.3, delay: Math.min(i, 6) * 0.05 }}
-                        className="relative group block w-full break-inside-avoid cursor-zoom-in rounded-panel overflow-hidden bg-night-900"
+                        className="relative group block w-full break-inside-avoid cursor-zoom-in rounded-panel overflow-hidden bg-ink-800"
                         onClick={() => setLightboxIndex(i)}
                         aria-label={`Open photo: ${img.caption}`}
                     >
@@ -361,9 +365,9 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
                             height={img.h}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                            className="w-full h-auto object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
                         />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <div className="absolute inset-0 bg-black/0 [@media(hover:hover)]:group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
                             <Maximize2 className="text-white drop-shadow-lg" aria-hidden="true" />
                         </div>
                     </motion.button>
@@ -372,7 +376,7 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
 
             {/* Second way back at the end of the album, so long albums don't need scrolling up */}
             <div className="mt-10 flex justify-center">
-                <button type="button" onClick={onBack} className="btn btn-secondary bg-night-950/90">
+                <button type="button" onClick={onBack} className="btn btn-secondary bg-ink-950/90">
                     <MoveLeft size={16} aria-hidden="true" />
                     Back to albums
                 </button>
@@ -393,44 +397,53 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
 
 const ROW = 3;
 
+/** Bento placement for the first three albums: one big crop, two stacked beside it. */
+const BENTO = ['lg:col-span-7 lg:row-span-2', 'lg:col-span-5', 'lg:col-span-5'];
+
 const Gallery = () => {
     const [activeAlbum, setActiveAlbum] = useState<Album | null>(null);
     const [showAll, setShowAll] = useState(false);
-    const visible = showAll ? albums : albums.slice(0, ROW);
+    const featured = albums.slice(0, ROW);
+    const rest = albums.slice(ROW);
+    const open = (album: Album) => { setActiveAlbum(album); scrollToGalleryTop(); };
 
     return (
-        <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-            <div className="max-w-7xl mx-auto">
+        <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16 bg-ink-950">
+            <div className="container-x">
                 <AnimatePresence mode="wait">
                     {!activeAlbum ? (
                         <motion.div key="albums" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
-                                <div className="max-w-2xl">
+                            <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                                <div className="max-w-3xl">
                                     <p className="eyebrow">Gallery</p>
-                                    <h2 id="gallery-title" className="mt-3 font-heading font-medium text-3xl sm:text-4xl lg:text-5xl text-lilac-100 tracking-tight leading-[1.1]">
-                                        Moments from our gatherings
+                                    <h2 id="gallery-title" className="h-display mt-5">
+                                        Moments from our <em>gatherings</em>
                                     </h2>
                                 </div>
-                                {albums.length > ROW && (
-                                    <button type="button" onClick={() => setShowAll((v) => !v)} className="btn btn-secondary self-start sm:self-auto" aria-expanded={showAll}>
+                                {rest.length > 0 && (
+                                    <button type="button" onClick={() => setShowAll((v) => !v)} className="btn btn-secondary self-start lg:self-auto" aria-expanded={showAll}>
                                         {showAll ? 'Show fewer' : `See all ${albums.length} albums`}
                                     </button>
                                 )}
                             </div>
 
-                            <div className={showAll
-                                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
-                                : 'flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible'}>
-                                {visible.map((album, index) => (
-                                    <div key={album.id} className={showAll ? '' : 'w-[78%] shrink-0 snap-start sm:w-auto'}>
-                                        <AlbumCard
-                                            album={album}
-                                            index={index}
-                                            onClick={() => { setActiveAlbum(album); scrollToGalleryTop(); }}
-                                        />
-                                    </div>
+                            {/* Phones: a swipeable row. Larger screens: a bento of big crops. */}
+                            <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-12 lg:grid-rows-[17rem_17rem]">
+                                {featured.map((album, index) => (
+                                    <li key={album.id} className={`aspect-[4/5] w-[80%] shrink-0 snap-start sm:aspect-auto sm:h-80 sm:w-auto lg:h-auto ${index === 0 ? 'sm:col-span-2' : ''} ${BENTO[index]}`}>
+                                        <AlbumCard album={album} index={index} large={index === 0} onClick={() => open(album)} />
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
+                            {showAll && (
+                                <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+                                    {rest.map((album, index) => (
+                                        <li key={album.id} className="h-80 lg:h-96">
+                                            <AlbumCard album={album} index={index} onClick={() => open(album)} />
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </motion.div>
                     ) : (
                         <motion.div key="grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

@@ -18,6 +18,12 @@ export function SiteHeader() {
 
   useScrollLock(menuOpen);
 
+  // Lets other fixed UI (the mobile action bar) step aside while the menu is open
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-menu-open', menuOpen);
+    return () => document.documentElement.removeAttribute('data-menu-open');
+  }, [menuOpen]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -51,10 +57,10 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-colors duration-300 border-b ${
-          solid ? 'bg-night-950/90 backdrop-blur-md border-lilac-300/10' : 'bg-transparent border-transparent'
+          solid ? 'bg-ink-900/92 backdrop-blur-md border-white/8 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)]' : 'bg-transparent border-transparent'
         }`}
       >
-        <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20">
           <a
             href="#top"
             onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))}
@@ -62,7 +68,7 @@ export function SiteHeader() {
             aria-label={`${SITE.name}, back to top`}
           >
             <LogoMark size={40} />
-            <span className="font-heading font-semibold text-lilac-100 leading-tight text-base sm:text-lg">
+            <span className="font-heading font-semibold text-ivory-50 leading-tight text-base sm:text-lg">
               <span className="sm:hidden">{SITE.shortName}</span>
               <span className="hidden sm:inline">{SITE.name}</span>
             </span>
@@ -79,7 +85,7 @@ export function SiteHeader() {
                       onClick={onAnchorClick}
                       aria-current={isActive ? 'location' : undefined}
                       className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-medium transition-colors ${
-                        isActive ? 'bg-lilac-300/12 text-lilac-100' : 'text-mauve-300 hover:text-lilac-100'
+                        isActive ? 'bg-white/10 text-ivory-50' : 'text-mist hover:text-ivory-50'
                       }`}
                     >
                       {item.label}
@@ -91,7 +97,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-secondary hidden lg:inline-flex !min-h-11 !py-2">
+            <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn hidden !min-h-11 border border-white/25 !py-2 text-ivory-50 hover:border-white/60 lg:inline-flex">
               <Youtube className="h-4 w-4" aria-hidden="true" />
               Watch online
             </a>
@@ -99,7 +105,7 @@ export function SiteHeader() {
               ref={toggleRef}
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-lilac-300/20 bg-lilac-300/5 text-lilac-100"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-ivory-50"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -113,7 +119,7 @@ export function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 overflow-y-auto overscroll-contain bg-night-950 border-t border-lilac-300/10"
+          className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 overflow-y-auto overscroll-contain bg-ink-900 border-t border-white/8"
         >
           <nav aria-label="Main" className="px-4 sm:px-6 py-6">
             <ul className="space-y-1">
@@ -125,7 +131,7 @@ export function SiteHeader() {
                     onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))}
                     aria-current={active === item.id ? 'location' : undefined}
                     className={`flex min-h-14 items-center rounded-panel px-4 font-heading text-2xl font-medium ${
-                      active === item.id ? 'bg-lilac-300/10 text-lilac-100' : 'text-lilac-200'
+                      active === item.id ? 'bg-white/10 text-ivory-50' : 'text-lilac-200'
                     }`}
                   >
                     {item.label}
@@ -133,12 +139,12 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8 border-t border-lilac-300/10 pt-6 space-y-4">
-              <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-primary w-full">
+            <div className="mt-8 space-y-4 border-t border-white/8 pt-6">
+              <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn w-full bg-ivory-100 text-ink-900">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
                 Watch online
               </a>
-              <p className="text-sm text-mauve-300">{SITE.venue.short}</p>
+              <p className="text-sm text-mist">{SITE.venue.short}</p>
             </div>
           </nav>
         </div>

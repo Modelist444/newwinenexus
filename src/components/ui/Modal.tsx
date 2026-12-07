@@ -59,19 +59,19 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6">
-      <div className="absolute inset-0 bg-night-950/95" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-ink-950/95" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={`relative z-10 max-h-full w-full max-w-4xl overflow-y-auto rounded-card border border-lilac-300/10 bg-night-900 p-4 sm:p-6 ${className}`}
+        className={`relative z-10 max-h-full w-full max-w-4xl overflow-y-auto rounded-card theme-dark border border-white/10 p-4 sm:p-6 ${className}`}
       >
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-lilac-200 text-night-950 hover:bg-lilac-100"
+          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-ivory-100 text-ink-900 hover:bg-white"
           aria-label="Close"
         >
           <X className="h-5 w-5" aria-hidden="true" />

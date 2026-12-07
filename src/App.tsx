@@ -1,6 +1,8 @@
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { Hero } from './components/sections/Hero';
+import { PlanVisit } from './components/sections/PlanVisit';
+import { MobileActionBar } from './components/layout/MobileActionBar';
 import { Gatherings } from './components/sections/Gatherings';
 import { About } from './components/sections/About';
 import { Watch } from './components/sections/Watch';
@@ -18,6 +20,7 @@ export default function App() {
 
       <main id="main">
         <Hero />
+        <PlanVisit />
         <Gatherings />
         <About />
         <Watch />
@@ -29,6 +32,7 @@ export default function App() {
       </main>
 
       <SiteFooter />
+      <MobileActionBar />
     </div>
   );
 }

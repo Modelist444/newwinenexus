@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Headphones, Play, Search, Youtube } from 'lucide-react';
+import { BookOpen, Facebook, Headphones, Play, Search, Youtube } from 'lucide-react';
 import { SITE } from '../../data/site';
 import { SERMONS, sermonThumbnail, type Sermon } from '../../data/sermons';
 import { Modal } from '../ui/Modal';
@@ -18,8 +18,8 @@ function LatestUploads() {
   const [loaded, setLoaded] = useState(false);
   if (!UPLOADS_PLAYLIST) return null;
   return (
-    <div className="card overflow-hidden">
-      <div className="relative aspect-video bg-night-900">
+    <div className="surface-3 overflow-hidden">
+      <div className="relative aspect-video bg-ink-950">
         {loaded ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&autoplay=1`}
@@ -29,16 +29,30 @@ function LatestUploads() {
             className="absolute inset-0 h-full w-full border-0"
           />
         ) : (
-          <button
-            type="button"
-            onClick={() => setLoaded(true)}
-            className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,var(--color-plum-600),var(--color-night-900)_70%)] p-6 text-center"
-          >
-            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-lilac-200 text-night-950 transition-transform [@media(hover:hover)]:group-hover:scale-105">
-              <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+          <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0 block text-left">
+            <picture>
+              <source type="image/webp" srcSet="/images/hero/stage-640.webp 640w, /images/hero/stage-960.webp 960w" sizes="(min-width: 1024px) 60vw, 100vw" />
+              <img
+                src="/images/inwas/Day 4 edited/_MGL2824.jpg"
+                alt=""
+                width={960}
+                height={640}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
+              />
+            </picture>
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-plum-1/30" />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
+                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-4xl">Play our latest videos</span>
+                <span className="mt-1 block text-sm text-fg-muted">Loads the YouTube player</span>
+              </span>
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-ink-900 shadow-[var(--shadow-e2)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+                <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
+              </span>
             </span>
-            <span className="font-heading text-xl font-medium text-lilac-100 sm:text-2xl">Play our latest videos</span>
-            <span className="text-sm text-mauve-300">Loads the YouTube player</span>
           </button>
         )}
       </div>
@@ -46,32 +60,43 @@ function LatestUploads() {
   );
 }
 
-function ChannelCard({ empty }: { empty: boolean }) {
+/** Channel links, and while the library is empty, what will appear here. */
+function ChannelPanel({ empty }: { empty: boolean }) {
   return (
-    <div className="card flex h-full flex-col p-6 sm:p-8">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-lilac-300/10 text-lilac-200">
-        <Youtube className="h-6 w-6" aria-hidden="true" />
-      </span>
+    <div className="flex h-full flex-col">
       {empty ? (
         <>
-          <h3 className="mt-5 font-heading text-2xl font-medium text-lilac-100">New teachings are coming</h3>
-          <p className="mt-2 text-mauve-300 leading-relaxed">
+          <h3 className="text-3xl sm:text-4xl">
+            Teachings are <em>coming</em>
+          </h3>
+          <p className="mt-3 text-fg-muted">
             We are preparing a library of teachings for this page. Until then, our services and teachings are on YouTube.
           </p>
+          <ul className="mt-7 border-t border-line">
+            {[...SITE.meetings.map((m) => m.name), 'Special gatherings'].map((name) => (
+              <li key={name} className="flex items-center justify-between gap-4 border-b border-line py-4">
+                <span className="font-bold text-fg-strong">{name}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Soon</span>
+              </li>
+            ))}
+          </ul>
         </>
       ) : (
         <>
-          <h3 className="mt-5 font-heading text-2xl font-medium text-lilac-100">Our YouTube channel</h3>
-          <p className="mt-2 text-mauve-300 leading-relaxed">Services, teachings and live streams.</p>
+          <h3 className="text-3xl sm:text-4xl">
+            Our YouTube <em>channel</em>
+          </h3>
+          <p className="mt-3 text-fg-muted">Services, teachings and live streams.</p>
         </>
       )}
-      <div className="mt-auto flex flex-wrap gap-3 pt-6">
+      <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
         <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <Youtube className="h-4 w-4" aria-hidden="true" />
           Subscribe
         </a>
-        <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-          <Youtube className="h-4 w-4" aria-hidden="true" />
-          Visit channel
+        <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+          <Facebook className="h-4 w-4" aria-hidden="true" />
+          Facebook
         </a>
       </div>
     </div>
@@ -85,26 +110,26 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
   const isLink = sermon.type === 'text' && sermon.source;
   const body = (
     <>
-      <div className="relative aspect-video overflow-hidden bg-night-800">
+      <div className="relative aspect-video overflow-hidden bg-ink-800">
         {thumb && <img src={thumb} alt="" width={480} height={360} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-night-950/85 px-3 py-1 text-xs font-bold text-lilac-100">
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-3 py-1 text-xs font-bold text-fg-strong">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           {action}
         </span>
       </div>
       <div className="p-5">
-        <p className="text-sm text-mauve-300">
+        <p className="text-sm text-fg-muted">
           {formatDate(sermon.date)}
           {sermon.series && <> · {sermon.series}</>}
         </p>
-        <h3 className="mt-1 font-heading text-lg font-medium text-lilac-100 leading-snug">{sermon.title}</h3>
+        <h3 className="mt-1 text-lg text-fg-strong leading-snug">{sermon.title}</h3>
         {(sermon.speaker || sermon.scripture) && (
-          <p className="mt-1 text-sm text-mauve-300">{[sermon.speaker, sermon.scripture].filter(Boolean).join(' · ')}</p>
+          <p className="mt-1 text-sm text-fg-muted">{[sermon.speaker, sermon.scripture].filter(Boolean).join(' · ')}</p>
         )}
       </div>
     </>
   );
-  const cls = 'card block h-full w-full overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-lilac-300/30';
+  const cls = 'surface-1 block h-full w-full overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-lilac-300/30';
   return isLink ? (
     <a href={sermon.source} target="_blank" rel="noopener noreferrer" className={cls}>
       {body}
@@ -135,25 +160,25 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
     <div className="mt-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="block flex-1">
-          <span className="mb-1.5 block text-sm font-bold text-lilac-200">Search teachings</span>
+          <span className="mb-1.5 block text-sm font-bold text-fg">Search teachings</span>
           <span className="relative block">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mauve-400" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Title, speaker or scripture"
-              className="h-12 w-full rounded-full border border-lilac-300/20 bg-night-900/80 pl-11 pr-4 text-lilac-100 placeholder:text-mauve-400"
+              className="h-12 w-full rounded-full border border-lilac-300/20 bg-ink-900/80 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
         </label>
         {allSeries.length > 0 && (
           <label className="block sm:w-64">
-            <span className="mb-1.5 block text-sm font-bold text-lilac-200">Series</span>
+            <span className="mb-1.5 block text-sm font-bold text-fg">Series</span>
             <select
               value={series}
               onChange={(e) => setSeries(e.target.value)}
-              className="h-12 w-full rounded-full border border-lilac-300/20 bg-night-900/80 px-4 text-lilac-100"
+              className="h-12 w-full rounded-full border border-lilac-300/20 bg-ink-900/80 px-4 text-fg-strong"
             >
               <option value="">All series</option>
               {allSeries.map((s) => (
@@ -166,7 +191,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
         )}
       </div>
 
-      <p role="status" className="mt-4 text-sm text-mauve-300">
+      <p role="status" className="mt-4 text-sm text-fg-muted">
         {shown.length === sermons.length ? `${sermons.length} teachings` : `${shown.length} of ${sermons.length} teachings`}
       </p>
 
@@ -179,17 +204,17 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 text-mauve-300">No teachings match your search.</p>
+        <p className="mt-6 text-fg-muted">No teachings match your search.</p>
       )}
 
       <Modal open={!!open} onClose={() => setOpen(null)} labelledBy="sermon-player-title">
         {open && (
           <div className="space-y-4">
-            <h3 id="sermon-player-title" className="pr-14 font-heading text-xl font-medium text-lilac-100 sm:text-2xl">
+            <h3 id="sermon-player-title" className="pr-14 text-xl text-fg-strong sm:text-2xl">
               {open.title}
             </h3>
             {open.type === 'video' && open.youtubeId && (
-              <div className="relative aspect-video overflow-hidden rounded-panel bg-night-950">
+              <div className="relative aspect-video overflow-hidden rounded-panel bg-ink-950">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${open.youtubeId}?autoplay=1`}
                   title={open.title}
@@ -200,12 +225,12 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
               </div>
             )}
             {open.type === 'audio' && open.audioUrl && <audio controls autoPlay src={open.audioUrl} className="w-full" />}
-            <p className="text-sm text-mauve-300">
+            <p className="text-sm text-fg-muted">
               {formatDate(open.date)}
               {open.speaker && <> · {open.speaker}</>}
               {open.scripture && <> · {open.scripture}</>}
             </p>
-            {open.description && <p className="text-mauve-300 leading-relaxed">{open.description}</p>}
+            {open.description && <p className="text-fg-muted leading-relaxed">{open.description}</p>}
             {open.source && (
               <a href={open.source} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 Open original
@@ -221,19 +246,28 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 export function Watch() {
   const empty = SERMONS.length === 0;
   return (
-    <section id="watch" aria-labelledby="watch-title" className="scroll-mt-20 bg-night-950/70 px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="watch" aria-labelledby="watch-title" className="theme-plum section-y scroll-mt-16">
+      <div className="container-x">
         <Reveal>
-          <SectionHeading id="watch-title" eyebrow="Watch" title="Services and teachings online">
-            <p>Can't be with us in person? Watch on our YouTube channel.</p>
+          <SectionHeading
+            split
+            id="watch-title"
+            eyebrow="Watch"
+            title={
+              <>
+                Services and teachings <em>online</em>
+              </>
+            }
+          >
+            <p>Can't be with us in person? Watch on our YouTube channel, wherever you are.</p>
           </SectionHeading>
         </Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-5">
-          <Reveal className="lg:col-span-3">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+          <Reveal>
             <LatestUploads />
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-2">
-            <ChannelCard empty={empty} />
+          <Reveal delay={0.08}>
+            <ChannelPanel empty={empty} />
           </Reveal>
         </div>
         {!empty && <SermonLibrary sermons={SERMONS} />}

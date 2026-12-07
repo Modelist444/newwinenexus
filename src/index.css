@@ -368,6 +368,11 @@ p {
   }
 }
 
+/* Mobile action bar steps aside while the menu is open */
+html[data-menu-open] .mobile-bar {
+  display: none;
+}
+
 /* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar {
   width: 10px;

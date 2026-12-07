@@ -29,19 +29,19 @@ function mailtoHref(f: Fields): string {
 }
 
 const inputClass =
-  'mt-1.5 block w-full rounded-panel border border-lilac-300/20 bg-night-900/80 px-4 py-3 text-base text-lilac-100 placeholder:text-mauve-400 focus:border-lilac-300/60';
+  'mt-1.5 block min-h-12 w-full rounded-panel border border-ivory-300 bg-white px-4 py-3 text-base text-ink-900 shadow-[inset_0_1px_2px_rgb(18_6_19/0.06)] placeholder:text-dusk focus:border-plum-3';
 
 function Label({ htmlFor, children, required }: { htmlFor: string; children: string; required?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-bold text-lilac-200">
+    <label htmlFor={htmlFor} className="block text-sm font-bold text-fg-strong">
       {children}
       {required ? (
-        <span className="text-wine-400" aria-hidden="true">
+        <span className="text-wine-500" aria-hidden="true">
           {' '}
           *
         </span>
       ) : (
-        <span className="font-normal text-mauve-300"> (optional)</span>
+        <span className="font-normal text-fg-muted"> (optional)</span>
       )}
     </label>
   );
@@ -94,10 +94,10 @@ export function PrayerForm() {
 
   if (state === 'sent') {
     return (
-      <div role="status" className="card flex flex-col items-center p-8 text-center sm:p-12">
-        <CheckCircle2 className="h-12 w-12 text-lilac-300" aria-hidden="true" />
-        <h3 className="mt-4 font-heading text-2xl font-medium text-lilac-100">Thank you. Your message has been sent.</h3>
-        <p className="mt-2 max-w-md text-mauve-300 leading-relaxed">
+      <div role="status" className="theme-paper surface-3 flex flex-col items-center p-8 text-center sm:p-14">
+        <CheckCircle2 className="h-12 w-12 text-accent" aria-hidden="true" />
+        <h3 className="mt-4 text-3xl">Thank you. Your message has been sent.</h3>
+        <p className="mt-3 max-w-md text-fg-muted">
           It has gone to {SITE.emails.prayer}. If you asked for a reply, we will answer by email.
         </p>
         <button type="button" onClick={() => setState('idle')} className="btn btn-secondary mt-6">
@@ -108,15 +108,22 @@ export function PrayerForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-5 p-6 sm:p-8" aria-labelledby="prayer-form-title">
-      <div>
-        <h3 id="prayer-form-title" className="font-heading text-2xl font-medium text-lilac-100 sm:text-3xl">
-          Send a prayer request or message
+    <div className="theme-paper surface-3 grid overflow-hidden lg:grid-cols-[1fr_1.5fr]">
+      <div className="border-b border-line bg-ivory-100 p-6 sm:p-10 lg:border-b-0 lg:border-r">
+        <p className="eyebrow">Prayer and messages</p>
+        <h3 id="prayer-form-title" className="mt-4 text-4xl sm:text-5xl">
+          How can we <em>pray</em> for you?
         </h3>
-        <p className="mt-2 text-sm text-mauve-300">
-          Fields marked <span className="text-wine-400">*</span> are required.
+        <p className="mt-5 text-lg text-fg">
+          Whatever you are carrying, you don't have to carry it alone. Share a prayer request, ask a question or tell us
+          what God has done.
         </p>
+        <p className="mt-4 text-fg-muted">Your message goes to {SITE.emails.prayer}.</p>
       </div>
+    <form onSubmit={onSubmit} className="space-y-5 bg-ivory-50 p-6 sm:p-10" aria-labelledby="prayer-form-title">
+      <p className="text-sm text-fg-muted">
+        Fields marked <span className="text-wine-500">*</span> are required.
+      </p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -158,7 +165,7 @@ export function PrayerForm() {
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       {state === 'error' && (
-        <p role="alert" className="panel border-wine-400/40 p-4 text-lilac-100">
+        <p role="alert" className="rounded-panel border border-wine-500/40 bg-white p-4 text-fg-strong">
           Sorry, your message could not be sent. Please try again, or{' '}
           <a href={mailtoHref(fields)} className="font-bold underline underline-offset-4">
             email us at {SITE.emails.prayer}
@@ -180,10 +187,11 @@ export function PrayerForm() {
         )}
       </div>
       {!CAN_SEND && (
-        <p className="text-sm text-mauve-300">
+        <p className="text-sm text-fg-muted">
           This opens your email app with your message ready to send to {SITE.emails.prayer}.
         </p>
       )}
     </form>
+    </div>
   );
 }
