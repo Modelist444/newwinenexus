@@ -1,62 +1,20 @@
-import type { BankAccount } from '../types';
+import type { GivingAccount } from '../types';
 
-export const BANK_ACCOUNTS: BankAccount[] = [
-  {
-    id: 'gtb-naira',
-    bankName: 'Guaranty Trust Bank (GTBank)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: '3005278132',
-    currency: 'NGN (Naira)',
-    note: 'Local Naira Transfers & Tithes / Offerings'
-  },
-  {
-    id: 'ecobank-naira',
-    bankName: 'EcoBank',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: '1230222759',
-    currency: 'NGN (Naira)',
-    note: 'Local Naira Transfers & Ministry Support'
-  },
-  {
-    id: 'gtb-usd',
-    bankName: 'Guaranty Trust Bank (GTBank)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: '3005307586',
-    currency: 'USD (United States Dollar)',
-    note: 'Domiciliary Account for USD Transfers'
-  },
-  {
-    id: 'gtb-eur',
-    bankName: 'Guaranty Trust Bank (GTBank)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: '3005278235',
-    currency: 'EUR (Euro)',
-    note: 'Domiciliary Account for EUR Transfers'
-  },
-  {
-    id: 'gtb-gbp',
-    bankName: 'Guaranty Trust Bank (GTBank)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: '3005278259',
-    currency: 'GBP (British Pound)',
-    note: 'Domiciliary Account for GBP Transfers'
-  },
-  {
-    id: 'paypal-uk',
-    bankName: 'PayPal (UK)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: 'Newwinenexus44@gmail.com',
-    currency: 'PayPal (UK)',
-    note: 'International Giving via PayPal (UK)'
-  },
-  {
-    id: 'zelle-us',
-    bankName: 'Zelle (US)',
-    accountName: 'NEW WINE KINGDOM APOSTOLIC MINISTRIES',
-    accountNumber: 'newwineschoolofthespiritusa@gmail.com',
-    currency: 'Zelle (US)',
-    note: 'United States Giving via Zelle'
-  }
+/** The one account name used for every account below. */
+export const ACCOUNT_NAME = 'NEW WINE KINGDOM APOSTOLIC MINISTRIES';
+
+/**
+ * Giving accounts, exactly as on public/Giving.jpg. Only change these with values confirmed by the
+ * ministry, and check them against the giving image.
+ */
+export const BANK_ACCOUNTS: GivingAccount[] = [
+  { id: 'gtbank-ngn', group: 'naira', bankName: 'Guaranty Trust Bank', label: 'Naira (NGN)', detailLabel: 'Account number', value: '3005278132' },
+  { id: 'ecobank-ngn', group: 'naira', bankName: 'Ecobank', label: 'Naira (NGN)', detailLabel: 'Account number', value: '1230222759' },
+  { id: 'gtbank-usd', group: 'international', bankName: 'Guaranty Trust Bank', label: 'US Dollar (USD)', detailLabel: 'Account number', value: '3005307586' },
+  { id: 'gtbank-eur', group: 'international', bankName: 'Guaranty Trust Bank', label: 'Euro (EUR)', detailLabel: 'Account number', value: '3005278235' },
+  { id: 'gtbank-gbp', group: 'international', bankName: 'Guaranty Trust Bank', label: 'British Pound (GBP)', detailLabel: 'Account number', value: '3005278259' },
+  { id: 'paypal-uk', group: 'international', bankName: 'PayPal (UK)', label: 'PayPal', detailLabel: 'PayPal email', value: 'Newwinenexus44@gmail.com' },
+  { id: 'zelle-us', group: 'international', bankName: 'Zelle (US)', label: 'Zelle', detailLabel: 'Zelle email', value: 'newwineschoolofthespiritusa@gmail.com' },
 ];
 
 export const CONTACTS = {

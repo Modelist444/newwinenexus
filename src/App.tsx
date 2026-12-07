@@ -8,10 +8,9 @@ import { Watch } from './components/sections/Watch';
 import Gallery from './components/Gallery';
 import { SectionHeading } from './components/ui/SectionHeading';
 import { Reveal } from './components/ui/Reveal';
-import { BankDetails } from './components/BankDetails';
+import { Give } from './components/sections/Give';
 import { ContactForm } from './components/ContactForm';
 import { LocationMap } from './components/LocationMap';
-import { BANK_ACCOUNTS } from './data/churchData';
 
 const sectionClass = 'scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8';
 
@@ -31,14 +30,7 @@ export default function App() {
         <Watch />
         <Gallery />
 
-        <section id="give" aria-labelledby="give-title" className={`${sectionClass} bg-night-950/70`}>
-          <div className="mx-auto max-w-7xl space-y-10">
-            <Reveal>
-              <SectionHeading id="give-title" eyebrow="Give" title="Support the ministry" />
-            </Reveal>
-            <BankDetails accounts={BANK_ACCOUNTS} />
-          </div>
-        </section>
+        <Give />
 
         <section id="visit" aria-labelledby="visit-title" className={sectionClass}>
           <div className="mx-auto max-w-7xl space-y-16">
