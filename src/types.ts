@@ -1,12 +1,4 @@
-export interface Sermon {
-  id: string;
-  title: string;
-  date: string;
-  preacher: string;
-  youtubeUrl: string;
-  thumbnailUrl: string;
-  description: string;
-}
+
 
 export interface BankAccount {
   id: string;
@@ -18,9 +10,4 @@ export interface BankAccount {
   reference?: string;
 }
 
-export interface PropheticDeclaration {
-  id: string;
-  title: string;
-  content: string;
-  year: string;
-}
+

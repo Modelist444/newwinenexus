@@ -55,8 +55,8 @@ export const SITE = {
 
   social: {
     youtube: CONTACTS.socials.youtube,
-    /** Channel id for the YouTube embed and RSS import (filled in from the channel page) */
-    youtubeChannelId: '' as string,
+    /** Channel id (from the channel page) for the latest-uploads embed and the RSS import */
+    youtubeChannelId: 'UCv6NRsMslWfI-1jhFy5NF-g' as string,
     telegram: CONTACTS.socials.telegram,
     waystream: CONTACTS.socials.waystream,
     blog: CONTACTS.socials.blog,

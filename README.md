@@ -60,6 +60,28 @@ Things that switch themselves on when you fill them in (in `src/data/site.ts`):
 - `forms.web3formsAccessKey`: a free key from https://web3forms.com. Until it is set the prayer
   form offers "Email us" instead of sending.
 
+### Teachings (Watch section)
+
+Teachings live in `src/data/sermons.ts` (typed: id, title, speaker, date, series, scripture,
+type video/audio/text, youtubeId, audioUrl, thumbnail, description, source). While the list is
+empty the page shows "New teachings are coming", the YouTube channel and a click-to-load player
+for the latest uploads. As soon as there is at least one teaching, a searchable list with a
+series filter appears on its own.
+
+Two import scripts fill `src/data/sermons.imported.json`. They only run when you run them:
+
+```bash
+npm run import:youtube -- --dry-run                    # preview the latest ~15 channel uploads
+npm run import:youtube -- --limit 10 --speaker "Apostle Babs Adewunmi"
+npm run import:wordpress -- https://newineapp.wordpress.com --limit 50 --dry-run
+npm run import:wordpress -- <blog url> --category <slug> --series "<series name>"
+```
+
+Workflow: run with `--dry-run`, check the output, run again without it, review the JSON
+(fix titles, add `series` or `scripture` by hand), then `npm run build` and commit. Entries are
+merged by id, so running an import again updates rather than duplicates. To hide an imported
+entry, delete it from the JSON. Hand-written entries go in `MANUAL_SERMONS` in `sermons.ts`.
+
 Images: put new photos in `public/images/`, keep them around 1600px wide and under 300 KB,
 and reference them as `/images/...` (paths are case-sensitive on the live server).
 
