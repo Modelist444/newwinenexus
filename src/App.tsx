@@ -1,31 +1,15 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Flame,
-  Play,
-  Calendar,
-  MapPin,
   ExternalLink,
-  Lock,
-  Copy,
-  Check,
-  Mail,
-  Phone,
-  Video,
-  MessageSquare,
+
   Compass,
-  Heart,
   Info,
   Globe,
-  DollarSign,
   Youtube,
-  Send,
   Menu,
   X,
   ChevronDown,
-  Award,
-  ArrowUpRight,
-  ShieldCheck,
-  Users,
   ImageIcon
 } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
@@ -42,20 +26,15 @@ import {
 import { SermonCard } from './components/SermonCard';
 import { EventCard } from './components/EventCard';
 import { DeclarationCard } from './components/DeclarationCard';
-import { ScrollSplitCard } from './components/ui/scroll-split-card';
 import { BankDetails } from './components/BankDetails';
 import { ContactForm } from './components/ContactForm';
-import { LandMap } from './components/LandMap';
-import { CountUp } from './components/CountUp';
 import { InteractiveBible3D } from './components/InteractiveBible3D';
-import { Sermon } from './types';
+import type { Sermon } from './types';
 import { LetterCascade } from './components/LetterCascade';
 import { LocationMap } from './components/LocationMap';
 import { LandProjectShowcase } from './components/LandProjectShowcase';
 
-// Premium high-res generated visual assets
-import SpiritualEncounterImage from './assets/images/spiritual_encounter_1782738842581.jpg';
-const SanctuaryImage = "/newwine-nexus1.jpeg";
+const SanctuaryImage = "/logo-backdrop.jpeg";
 
 // Background video, resized by Cloudinary to 1280x720 (about 0.6 MB instead of the 50 MB 4K original).
 // The poster is the first frame of the same video, served by Cloudinary as a JPEG.
@@ -516,13 +495,6 @@ export default function App() {
               <a href={CONTACTS.socials.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-[#F2B8C0] flex items-center gap-2.5 transition-colors">
                 <Compass className="w-4 h-4 text-[#F2B8C0]" />
                 Telegram Channel
-              </a>
-              <a href={CONTACTS.socials.zoom} target="_blank" rel="noopener noreferrer" className="hover:text-[#F2B8C0] flex flex-col gap-0.5 transition-colors group">
-                <span className="flex items-center gap-2.5">
-                  <Video className="w-4 h-4 text-[#F2B8C0]" />
-                  Zoom — Midnight Watch
-                </span>
-                <span className="ml-6 text-white/30 font-mono text-[10px]">ID: 449 399 7238 · Pass: WATCH</span>
               </a>
               <a href={CONTACTS.socials.waystream} target="_blank" rel="noopener noreferrer" className="hover:text-[#F2B8C0] flex items-center gap-2.5 transition-colors">
                 <Globe className="w-4 h-4 text-[#F2B8C0]" />

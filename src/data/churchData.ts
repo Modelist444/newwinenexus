@@ -195,7 +195,7 @@ export const PROPHETIC_DECLARATIONS: PropheticDeclaration[] = [
 export const CONTACTS = {
   emails: {
     primary: 'newwinesots@gmail.com',
-    alternative: 'info@newwinesots.org'
+    alternative: 'newwinesots@gmail.com'
   },
   phones: {
     enquiries: '+234 806 557 0604',
@@ -205,14 +205,12 @@ export const CONTACTS = {
     generalHotline: '0815 765 7776'
   },
   locations: {
-    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.',
-    landProperty: '6 plots of land at Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos (Acquired for 15 million Naira).'
+    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.'
   },
   socials: {
     telegram: 'https://t.me/newwinesots',
     waystream: 'https://app.waystream.io/newwinesots',
-    youtube: 'https://www.youtube.com/channel/UCv6NRsMslWfI-1jhFy5NF-g/',
-    blog: 'https://newineapp.wordpress.com/',
-    zoom: 'https://us02web.zoom.us/j/4493997238?pwd=N2p2eXl3ZUFGdUpXS2k1dXUwZHNJZz09'
+    youtube: 'https://www.youtube.com/@NewWineSchooloftheSpirit',
+    blog: 'https://newineapp.wordpress.com/'
   }
 };

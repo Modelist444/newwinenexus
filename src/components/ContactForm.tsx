@@ -69,9 +69,6 @@ export const ContactForm: React.FC = () => {
               <a href={`mailto:${CONTACTS.emails.primary}`} className="text-white hover:text-[#F2B8C0] transition-colors font-medium block text-sm">
                 {CONTACTS.emails.primary}
               </a>
-              <a href={`mailto:${CONTACTS.emails.alternative}`} className="text-white/60 hover:text-[#F2B8C0] transition-colors block text-xs mt-0.5">
-                {CONTACTS.emails.alternative}
-              </a>
             </div>
           </div>
 

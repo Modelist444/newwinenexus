@@ -1,0 +1,136 @@
+/**
+ * Site-wide settings for New Wine School of the Spirit.
+ *
+ * This is the one place to change names, meeting times, links and contact details.
+ * Values marked "TO CONFIRM" or left empty are placeholders waiting for the ministry;
+ * anything empty is hidden on the page until it is filled in.
+ */
+import { CONTACTS } from './churchData';
+
+export type Weekday = 'Sunday' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
+
+export interface Meeting {
+  id: string;
+  /** Name shown on the page */
+  name: string;
+  /** Short description shown under the name */
+  description: string;
+  day: Weekday;
+  /** 24-hour local time in Jos (WAT, UTC+1), e.g. "09:30" */
+  time: string;
+  /** Length used for calendar invites, in minutes (TO CONFIRM; a sensible default) */
+  durationMinutes: number;
+}
+
+export const SITE = {
+  name: 'New Wine School of the Spirit',
+  shortName: 'New Wine SOTS',
+  tagline: 'Faith · Prophecy · Miracles',
+  leader: 'Apostle Babs Adewunmi',
+  url: 'https://newwinenexus.com',
+  timezoneLabel: 'WAT',
+  /** IANA zone for calendar files. Jos is UTC+1 all year (no daylight saving). */
+  timezone: 'Africa/Lagos',
+
+  emails: {
+    /** Main inbox; prayer requests and giving questions go here too */
+    primary: CONTACTS.emails.primary,
+    prayer: CONTACTS.emails.primary,
+  },
+
+  phones: [
+    { label: 'General enquiries', number: CONTACTS.phones.enquiries },
+    { label: 'Outside Jos', number: CONTACTS.phones.outsideJos },
+    { label: 'Abuja office', number: CONTACTS.phones.abujaOffice },
+    { label: 'Abuja office (alt.)', number: CONTACTS.phones.abujaAlt },
+    { label: 'Hotline', number: CONTACTS.phones.generalHotline },
+  ],
+
+  /**
+   * WhatsApp number in international format without "+" or spaces, e.g. "2348012345678".
+   * Empty = no WhatsApp buttons anywhere. When set, it powers the contact button,
+   * the prayer-form fallback and the footer link.
+   */
+  whatsapp: '' as string,
+
+  social: {
+    youtube: CONTACTS.socials.youtube,
+    /** Channel id for the YouTube embed and RSS import (filled in from the channel page) */
+    youtubeChannelId: '' as string,
+    telegram: CONTACTS.socials.telegram,
+    waystream: CONTACTS.socials.waystream,
+    blog: CONTACTS.socials.blog,
+  },
+
+  meetings: [
+    {
+      id: 'sunday-service',
+      // TO CONFIRM: the ministry has not confirmed the name of the Sunday meeting.
+      name: 'Sunday Service',
+      description: 'Worship, the Word and prayer together as a church family.',
+      day: 'Sunday',
+      time: '09:30',
+      durationMinutes: 120,
+    },
+    {
+      id: 'school-of-the-spirit',
+      name: 'School of the Spirit (SOTS)',
+      description:
+        'Our weekly equipping gathering for believers who want to grow deep in the things of the Spirit.',
+      day: 'Monday',
+      time: '16:30',
+      durationMinutes: 120,
+    },
+  ] satisfies Meeting[],
+
+  venue: {
+    name: 'Newwine Nexus Centre',
+    /** Short form for cards */
+    short: 'Newwine Nexus Centre, Little Rayfield, Jos',
+    address: 'Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria',
+    street: 'Off Government House Roundabout – Bukuru New Express Road',
+    locality: 'Jos',
+    region: 'Plateau State',
+    country: 'NG',
+    lat: 9.8315183,
+    lng: 8.8924294,
+    mapsLink: 'https://maps.app.goo.gl/zDfZkh1VrspoHJgk9',
+    /** No origin: Google Maps starts from the visitor's own location */
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=9.8315183,8.8924294',
+  },
+
+  forms: {
+    /**
+     * Web3Forms access key (https://web3forms.com). Empty = the prayer form does not send;
+     * it offers "Email us" (and WhatsApp when set) instead and never claims success.
+     */
+    web3formsAccessKey: '' as string,
+  },
+
+  /** Downloadable images in public/ */
+  downloads: {
+    givingDetails: '/Giving.jpg',
+    meetingsFlyer: '/Sunday and Monday Flyer.jpg',
+  },
+} as const;
+
+/** "09:30" -> "9:30 AM" */
+export function formatTime(time: string): string {
+  const [h, m] = time.split(':').map(Number);
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
+}
+
+/** WhatsApp link, or null when no number is configured */
+export function whatsappLink(text?: string): string | null {
+  if (!SITE.whatsapp) return null;
+  const query = text ? `?text=${encodeURIComponent(text)}` : '';
+  return `https://wa.me/${SITE.whatsapp}${query}`;
+}
+
+/** tel: link from a displayed number; local "0…" numbers become +234 */
+export function telHref(displayNumber: string): string {
+  const digits = displayNumber.replace(/[^\d+]/g, '');
+  return `tel:${digits.startsWith('0') ? `+234${digits.slice(1)}` : digits}`;
+}
