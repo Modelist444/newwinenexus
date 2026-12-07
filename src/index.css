@@ -1,159 +1,315 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Fonts: self-hosted from Fontshare (ITF Free Font License).
-   One heading family (Clash Display) and one body family (Satoshi).
-------------------------------------------------------------------- */
+/* ==================================================================
+   ROYAL EDITORIAL — design system
+   Colours are sampled from the official logo (public/logo-backdrop.jpeg):
+     #120613 darkest field      -> ink
+     #210829 dominant purple    -> plum-1
+     #400c3c magenta purple     -> plum-3 (plum-2 sits between, hue-shifted)
+     #dca5bc pink-lilac light   -> lilac highlight (pushed toward violet)
+     #fedab6 warm glow          -> champagne accent and the ivory paper tint
+   ================================================================== */
+
+/* ---------- Fonts (self-hosted woff2) ---------- */
 @font-face {
   font-family: "Clash Display";
   src: url("/fonts/ClashDisplay-Medium.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Clash Display";
   src: url("/fonts/ClashDisplay-Semibold.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("/fonts/Satoshi-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("/fonts/Satoshi-Medium.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("/fonts/Satoshi-Bold.woff2") format("woff2");
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
+/* Instrument Serif Italic (SIL OFL), Latin subset: only for emphasised words in headings */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
 
-/* ------------------------------------------------------------------
-   Theme tokens. Colours are taken from the official logo
-   (public/logo-backdrop.jpeg): midnight purple, plum, mauve, a light
-   lilac, and the logo's wine-rose as the single warm accent.
-------------------------------------------------------------------- */
+/* ---------- Fixed tokens ---------- */
 @theme {
   --font-heading: "Clash Display", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
-  /* Base: deep midnight purple */
-  --color-night-950: #0d0512;
-  --color-night-900: #140819;
-  --color-night-800: #1c0c26;
-  /* Surfaces: mid purples */
-  --color-plum-700: #2a1238;
-  --color-plum-600: #3a1a4c;
-  --color-plum-500: #54286b;
-  /* Muted text and borders */
-  --color-mauve-400: #a58bb3;
-  --color-mauve-300: #c3aed0;
-  /* Light lilac: primary highlights and buttons */
-  --color-lilac-300: #d6c1ec;
-  --color-lilac-200: #e6d9f5;
-  --color-lilac-100: #f4eefb;
-  /* Warm accent from the logo (use sparingly) */
-  --color-wine-500: #cf466c;
-  --color-wine-400: #e2668b;
+  /* Ink and plum: each step changes lightness AND hue so surfaces separate */
+  --color-ink-950: #0c040d;
+  --color-ink-900: #120613; /* logo darkest */
+  --color-ink-800: #1a0a1e;
+  --color-plum-1: #210829; /* logo dominant purple */
+  --color-plum-2: #2e0d36; /* toward magenta */
+  --color-plum-3: #400c3c; /* logo magenta purple */
+  --color-plum-4: #5a1a52;
 
-  /* Corners: cards, inner panels, pills */
-  --radius-card: 1.5rem;
-  --radius-panel: 1rem;
+  /* Lilac highlight */
+  --color-lilac-300: #d9bfea;
+  --color-lilac-200: #e9d8f4;
+  --color-lilac-100: #f6eefb;
+
+  /* Ivory paper (white warmed with the logo glow) */
+  --color-ivory-50: #fdfaf5;
+  --color-ivory-100: #f7f1e8;
+  --color-ivory-200: #eee4d5;
+  --color-ivory-300: #e1d3bf;
+
+  /* Champagne accent (logo glow #fedab6), used sparingly */
+  --color-champagne-300: #f3d6b0;
+  --color-champagne-400: #e6bf8f;
+  --color-champagne-700: #84552a; /* champagne for text on ivory (AA) */
+
+  /* Text tints: muted text is always tinted, never flat grey */
+  --color-mist: #bfadc9; /* cool lilac-grey for muted text on dark */
+  --color-dusk: #66506d; /* plum-grey for muted text on ivory */
+  --color-ink-text: #2c1a31; /* body text on ivory */
+
+  --color-wine-500: #a1213c; /* logo wine, for errors only */
+
+  /* One corner system */
+  --radius-card: 1.25rem;
+  --radius-panel: 0.875rem;
+
+  /* Elevation, tinted with the logo purple */
+  --shadow-e1: 0 1px 2px rgb(18 6 19 / 0.18), 0 4px 12px -4px rgb(33 8 41 / 0.22);
+  --shadow-e2: 0 2px 4px rgb(18 6 19 / 0.16), 0 16px 32px -12px rgb(33 8 41 / 0.38);
+  --shadow-e3: 0 4px 8px rgb(18 6 19 / 0.2), 0 32px 64px -20px rgb(33 8 41 / 0.55);
 }
 
-:root {
-  --bg: var(--color-night-950);
+/* Theme-aware colours: each section sets these, components read them */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-strong: var(--fg-strong);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
 }
 
+/* ---------- Section themes ---------- */
+.theme-dark,
+.theme-plum,
+.theme-photo {
+  --fg: #e9dfee;
+  --fg-strong: #fffaf2;
+  --fg-muted: var(--color-mist);
+  --accent: var(--color-champagne-300);
+  --line: rgb(233 216 244 / 0.13);
+  --line-strong: rgb(233 216 244 / 0.3);
+  --highlight: rgb(255 255 255 / 0.07);
+  --btn-bg: var(--color-ivory-100);
+  --btn-fg: var(--color-ink-900);
+  --btn-bg-hover: #ffffff;
+  color: var(--fg);
+}
+.theme-dark {
+  --surface-1: var(--color-plum-1);
+  --surface-2: var(--color-plum-2);
+  background-color: var(--color-ink-900);
+}
+.theme-plum {
+  --surface-1: var(--color-plum-2);
+  --surface-2: var(--color-plum-3);
+  background: radial-gradient(120% 80% at 85% 0%, rgb(90 26 82 / 0.55), transparent 60%), var(--color-plum-1);
+}
+.theme-photo {
+  --surface-1: rgb(33 8 41 / 0.7);
+  --surface-2: rgb(46 13 54 / 0.8);
+  background-color: var(--color-ink-950);
+}
+.theme-paper {
+  --fg: var(--color-ink-text);
+  --fg-strong: var(--color-ink-900);
+  --fg-muted: var(--color-dusk);
+  --accent: var(--color-champagne-700);
+  --line: var(--color-ivory-300);
+  --line-strong: #c9b79e;
+  --highlight: rgb(255 255 255 / 0.9);
+  --surface-1: var(--color-ivory-50);
+  --surface-2: #ffffff;
+  --btn-bg: var(--color-ink-900);
+  --btn-fg: var(--color-ivory-100);
+  --btn-bg-hover: var(--color-plum-2);
+  color: var(--fg);
+  background-color: var(--color-ivory-100);
+}
+
+/* ---------- Base ---------- */
 html {
-  background-color: var(--color-night-950);
+  background-color: var(--color-ink-900);
   /* clip (not hidden) so position: sticky keeps working */
   overflow-x: hidden;
   overflow-x: clip;
+  color-scheme: dark;
 }
-
-/* body and #root stay transparent: a background here would paint over the
-   fixed background layer (video/poster), which sits at z-index -10 */
 body {
-  color: var(--color-lilac-100);
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-lilac-100);
   overflow-x: hidden;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--fg-strong, inherit);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+/* The one serif: italic emphasis inside headings */
+:is(h1, h2, h3, .display) em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.04em;
+}
+p {
+  text-wrap: pretty;
+}
 ::selection {
-  background: color-mix(in srgb, var(--color-lilac-300) 30%, transparent);
-  color: var(--color-lilac-100);
+  background: rgb(217 191 234 / 0.35);
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-night-950);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-plum-600);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-plum-500);
-}
-
-/* ------------------------------------------------------------------
-   Shared building blocks
-------------------------------------------------------------------- */
+/* ---------- Building blocks ---------- */
 @layer components {
-  /* Solid card surface: no backdrop blur (cheap on low-end phones) */
-  .card {
-    background-color: color-mix(in srgb, var(--color-plum-700) 55%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-lilac-300) 12%, transparent);
-    border-radius: var(--radius-card);
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
-  .panel {
-    background-color: color-mix(in srgb, var(--color-night-900) 70%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-lilac-300) 10%, transparent);
-    border-radius: var(--radius-panel);
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 3rem;
+    }
   }
 
-  /* Small uppercase label above headings */
+  .section-y {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section-y {
+      padding-block: 7.5rem;
+    }
+  }
+
+  /* Small label above headings: champagne on dark, deep champagne on paper */
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--color-lilac-300);
+    color: var(--accent);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
   }
 
-  /* Buttons: pill shaped, never wrap, at least 44px tall */
+  .h-display {
+    font-size: clamp(2.5rem, 6vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--fg-muted);
+    max-width: 38rem;
+  }
+  @media (min-width: 768px) {
+    .lede {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Big numerals for times and steps */
+  .numeral {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-strong);
+  }
+
+  /* Surfaces: hairline border, soft top highlight, tinted shadow */
+  .surface-1,
+  .surface-2,
+  .surface-3 {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-e1);
+  }
+  .surface-1 {
+    background-color: var(--surface-1);
+  }
+  .surface-2 {
+    background-color: var(--surface-2);
+    box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-e2);
+  }
+  .surface-3 {
+    background-color: var(--surface-2);
+    box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-e3);
+  }
+
+  .rule {
+    border-color: var(--line);
+  }
+
+  /* Buttons: pill, never wrap, at least 44px */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
+    min-height: 2.875rem;
     padding: 0.75rem 1.5rem;
     border-radius: 9999px;
     font-family: var(--font-body);
@@ -161,35 +317,82 @@ body {
     font-weight: 700;
     line-height: 1.25rem;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
   .btn-primary {
-    background-color: var(--color-lilac-200);
-    color: var(--color-night-950);
-  }
-  .btn-primary:hover {
-    background-color: var(--color-lilac-100);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: var(--shadow-e1);
   }
   .btn-secondary {
-    background-color: color-mix(in srgb, var(--color-lilac-300) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-lilac-300) 28%, transparent);
-    color: var(--color-lilac-100);
+    border: 1px solid var(--line-strong);
+    color: var(--fg-strong);
+    background-color: transparent;
   }
-  .btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--color-lilac-300) 16%, transparent);
+  .btn-accent {
+    background-color: var(--color-champagne-300);
+    color: var(--color-ink-900);
+    box-shadow: var(--shadow-e1);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: var(--btn-bg-hover);
+    }
+    .btn-secondary:hover {
+      border-color: var(--fg-strong);
+    }
+    .btn-accent:hover {
+      background-color: var(--color-champagne-400);
+    }
+  }
+
+  .link-quiet {
+    color: var(--fg-strong);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.3em;
+  }
+  @media (hover: hover) {
+    .link-quiet:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* Static grain, hero only */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
   }
 }
 
-/* Keyboard focus ring: visible on every link, button and form field.
-   Unlayered on purpose so it wins over Tailwind's outline-none on the inputs. */
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-plum-3);
+  border-radius: 5px;
+  border: 2px solid var(--color-ink-900);
+}
+
+/* Keyboard focus ring: visible on dark and on ivory */
 :focus-visible {
   outline: 2px solid var(--color-lilac-300);
   outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(18 6 19 / 0.6);
+}
+.theme-paper :focus-visible {
+  outline-color: var(--color-plum-3);
+  box-shadow: 0 0 0 5px rgb(253 250 245 / 0.8);
 }
 
-/* Respect the visitor's "reduce motion" setting: no looping animations or slow transitions.
-   framer-motion follows the same setting through MotionConfig in main.tsx. */
+/* Respect the visitor's "reduce motion" setting. framer-motion follows it via MotionConfig. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

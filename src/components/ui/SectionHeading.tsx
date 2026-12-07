@@ -1,27 +1,49 @@
 import type { ReactNode } from 'react';
 
-/** Eyebrow + h2 + optional intro, used at the top of every section. */
+/**
+ * Eyebrow + display h2 + optional lede. Colours come from the section theme
+ * (theme-dark / theme-plum / theme-paper / theme-photo). Wrap emphasised words in <em>
+ * to set them in the italic serif.
+ */
 export function SectionHeading({
   id,
   eyebrow,
   title,
   children,
   align = 'left',
+  split = false,
+  className = '',
 }: {
   id: string;
   eyebrow: string;
   title: ReactNode;
   children?: ReactNode;
   align?: 'left' | 'center';
+  /** Large screens: heading on the left, lede on the right, aligned to the baseline */
+  split?: boolean;
+  className?: string;
 }) {
   const centered = align === 'center';
+  if (split) {
+    return (
+      <div className={`grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16 ${className}`}>
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id={id} className="h-display mt-5">
+            {title}
+          </h2>
+        </div>
+        {children && <div className="lede lg:pb-2">{children}</div>}
+      </div>
+    );
+  }
   return (
-    <div className={centered ? 'text-center max-w-2xl mx-auto' : 'max-w-2xl'}>
+    <div className={`${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="mt-3 font-heading font-medium text-3xl sm:text-4xl lg:text-5xl text-lilac-100 tracking-tight leading-[1.1] text-balance">
+      <h2 id={id} className="h-display mt-5">
         {title}
       </h2>
-      {children && <div className="mt-4 text-base sm:text-lg text-mauve-300 leading-relaxed">{children}</div>}
+      {children && <div className={`lede mt-6 ${centered ? 'mx-auto' : ''}`}>{children}</div>}
     </div>
   );
 }

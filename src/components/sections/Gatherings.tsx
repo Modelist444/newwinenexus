@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarPlus, Clock, Download, MapPin, Share2 } from 'lucide-react';
+import { CalendarPlus, Download, MapPin, Share2 } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
 import { meetingIcsHref } from '../../lib/calendar';
@@ -51,33 +51,48 @@ export function Gatherings() {
   const { share, status } = useShareFlyer();
 
   return (
-    <section id="gatherings" aria-labelledby="gatherings-title" className="scroll-mt-20 bg-night-950/70 px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="gatherings" aria-labelledby="gatherings-title" className="theme-paper section-y scroll-mt-16">
+      <div className="container-x">
         <Reveal>
-          <SectionHeading id="gatherings-title" eyebrow="Gatherings" title="Meet with us every week">
-            <p>Everyone is welcome. All times are West Africa Time ({SITE.timezoneLabel}).</p>
+          <SectionHeading
+            split
+            id="gatherings-title"
+            eyebrow="Gatherings"
+            title={
+              <>
+                Meet with us <em>every</em> week
+              </>
+            }
+          >
+            <p>Two weekly meetings at {SITE.venue.name}. Everyone is welcome. All times are West Africa Time.</p>
           </SectionHeading>
         </Reveal>
 
-        <div className="mt-10 grid gap-6">
-          {/* Weekly meetings */}
-          <ul className="grid gap-6 md:grid-cols-2">
-            {SITE.meetings.map((meeting, i) => (
-              <li key={meeting.id}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <article className="card flex h-full flex-col p-6 sm:p-8">
+        {/* Weekly meetings: giant numerals and rules instead of boxes */}
+        <ul className="mt-14 grid border-t rule md:grid-cols-2">
+          {SITE.meetings.map((meeting, i) => {
+            const [time, ampm] = formatTime(meeting.time).split(' ');
+            return (
+              <li key={meeting.id} className={`border-b rule py-10 md:py-14 ${i === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'}`}>
+                <Reveal delay={i * 0.1}>
+                  <article aria-labelledby={`${meeting.id}-title`}>
                     <p className="eyebrow">Every {meeting.day}</p>
-                    <p className="mt-3 flex items-baseline gap-2 font-heading text-4xl font-medium text-lilac-100 sm:text-5xl">
-                      {formatTime(meeting.time)}
-                      <span className="font-body text-base font-bold text-mauve-300">{SITE.timezoneLabel}</span>
+                    <p className="mt-6 flex items-start gap-3">
+                      <span className="numeral text-[clamp(4.5rem,15vw,9.5rem)]">{time}</span>
+                      <span className="mt-1 flex flex-col text-base font-bold leading-tight sm:text-lg">
+                        <span className="text-fg-strong">{ampm}</span>
+                        <span className="text-fg-muted">{SITE.timezoneLabel}</span>
+                      </span>
                     </p>
-                    <h3 className="mt-4 font-heading text-2xl font-medium text-lilac-100">{meeting.name}</h3>
-                    <p className="mt-2 text-mauve-300 leading-relaxed">{meeting.description}</p>
-                    <p className="mt-5 flex items-start gap-2 text-sm text-lilac-200">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lilac-300" aria-hidden="true" />
+                    <h3 id={`${meeting.id}-title`} className="mt-7 text-3xl sm:text-4xl">
+                      {meeting.name}
+                    </h3>
+                    <p className="mt-3 max-w-md text-fg-muted">{meeting.description}</p>
+                    <p className="mt-4 flex items-start gap-2 text-sm text-fg">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                       {SITE.venue.short}
                     </p>
-                    <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    <div className="mt-7 flex flex-wrap gap-3">
                       <a
                         href={meetingIcsHref(meeting)}
                         download={`${meeting.id}.ics`}
@@ -95,65 +110,59 @@ export function Gatherings() {
                   </article>
                 </Reveal>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+        </ul>
 
-          {/* Featured: the meetings flyer to download or share */}
-          <Reveal delay={0.16}>
-            <aside aria-labelledby="flyer-title" className="card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
-              <a href={FLYER_SRC} target="_blank" rel="noopener noreferrer" className="mx-auto block w-full max-w-60 shrink-0 overflow-hidden rounded-panel sm:mx-0 sm:w-48 lg:w-56">
-                <img
-                  src={FLYER_SRC}
-                  alt={FLYER_ALT}
-                  width={889}
-                  height={1280}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-              </a>
-              <div className="flex flex-col">
-                <p className="eyebrow">Our weekly flyer</p>
-                <h3 id="flyer-title" className="mt-2 font-heading text-2xl font-medium text-lilac-100 sm:text-3xl">Invite someone</h3>
-                <p className="mt-2 max-w-md text-mauve-300 leading-relaxed">Share our Sunday and Monday meetings flyer with a friend or family member, or save it to your phone.</p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <button type="button" onClick={share} className="btn btn-primary">
-                    <Share2 className="h-4 w-4" aria-hidden="true" />
-                    Share
-                  </button>
-                  <a href={FLYER_SRC} download="new-wine-meetings.jpg" className="btn btn-secondary">
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download
-                  </a>
-                </div>
-                <p role="status" className="mt-2 min-h-5 text-sm text-lilac-200">
-                  {status === 'copied' && 'Invitation and link copied.'}
-                  {status === 'error' && 'Sharing is not available here. Use Download instead.'}
-                </p>
+        {/* Flyer: the one elevated object in the section */}
+        <Reveal className="mt-16 md:mt-24">
+          <aside aria-labelledby="flyer-title" className="grid items-center gap-10 md:grid-cols-[minmax(0,19rem)_1fr] lg:gap-20">
+            <a
+              href={FLYER_SRC}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-auto block w-full max-w-64 overflow-hidden rounded-card shadow-[var(--shadow-e3)] transition-transform duration-500 md:mx-0 md:max-w-none md:-rotate-2 [@media(hover:hover)]:hover:rotate-0"
+            >
+              <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full" />
+            </a>
+            <div>
+              <p className="eyebrow">This week's flyer</p>
+              <h3 id="flyer-title" className="mt-4 text-4xl sm:text-5xl">
+                Bring <em>someone</em> with you
+              </h3>
+              <p className="lede mt-4">Share our Sunday and Monday flyer with a friend or family member, or save it to your phone.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <button type="button" onClick={share} className="btn btn-primary">
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                  Share the flyer
+                </button>
+                <a href={FLYER_SRC} download="new-wine-meetings.jpg" className="btn btn-secondary">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download
+                </a>
               </div>
-            </aside>
-          </Reveal>
-        </div>
+              <p role="status" className="mt-3 min-h-6 text-sm text-fg">
+                {status === 'copied' && 'Invitation and link copied.'}
+                {status === 'error' && 'Sharing is not available here. Use Download instead.'}
+              </p>
+            </div>
+          </aside>
+        </Reveal>
 
-        {/* Special gatherings */}
-        <div className="mt-16">
+        {/* Special gatherings: a ruled list instead of cards */}
+        <div className="mt-20 md:mt-28">
           <Reveal>
-            <h3 className="font-heading text-2xl font-medium text-lilac-100 sm:text-3xl">Special gatherings</h3>
-            <p className="mt-2 text-mauve-300">Held at {SITE.venue.name}.</p>
+            <h3 className="text-3xl sm:text-4xl">
+              Special <em>gatherings</em>
+            </h3>
+            <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>
           </Reveal>
-          <ul className="mt-6 grid gap-6 md:grid-cols-3">
+          <ul className="mt-8 grid border-t rule md:grid-cols-3">
             {SPECIAL_GATHERINGS.map((g, i) => (
-              <li key={g.id}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <article className="panel h-full p-6">
-                    <p className="flex items-center gap-2 text-sm font-bold text-lilac-300">
-                      <Clock className="h-4 w-4" aria-hidden="true" />
-                      {g.when}
-                    </p>
-                    <h4 className="mt-3 font-heading text-xl font-medium text-lilac-100">{g.title}</h4>
-                    <p className="mt-2 text-sm text-mauve-300 leading-relaxed">{g.description}</p>
-                  </article>
-                </Reveal>
+              <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
+                <h4 className="mt-3 text-xl sm:text-2xl">{g.title}</h4>
+                <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}
           </ul>
