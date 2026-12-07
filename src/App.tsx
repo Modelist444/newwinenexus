@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { BackgroundMedia } from './components/BackgroundMedia';
 import {
   Flame,
   ExternalLink,
@@ -35,11 +36,6 @@ import { LocationMap } from './components/LocationMap';
 import { LandProjectShowcase } from './components/LandProjectShowcase';
 
 const SanctuaryImage = "/logo-backdrop.jpeg";
-
-// Background video, resized by Cloudinary to 1280x720 (about 0.6 MB instead of the 50 MB 4K original).
-// The poster is the first frame of the same video, served by Cloudinary as a JPEG.
-const BG_VIDEO_URL = "https://res.cloudinary.com/dishitjng/video/upload/q_auto,w_1280,c_scale,vc_h264/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4";
-const BG_POSTER_URL = "https://res.cloudinary.com/dishitjng/video/upload/so_0,w_1280,c_scale,q_auto/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.jpg";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'all' | 'weekly' | 'special'>('all');
@@ -146,35 +142,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-transparent text-white font-body relative overflow-x-clip">
-      {/* Global Fixed Background Asset */}
-      <div className="fixed inset-0 -z-10 pointer-events-none bg-night-950">
-          {/* Base Layer: The moving Jesus video */}
-          <video
-            autoPlay={!prefersReducedMotion}
-            loop
-            muted
-            playsInline
-            poster={BG_POSTER_URL}
-            className="absolute inset-0 w-full h-full object-cover opacity-35 filter brightness-[0.65] saturate-[0.75] scale-105"
-          >
-            <source src={BG_VIDEO_URL} type="video/mp4" />
-          </video>
-
-          {/* Overlay Layer: Subtle backdrop texture blended into midnight indigo */}
-          <img
-            src="/logo-backdrop.jpeg"
-            alt="Global Backdrop"
-            className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-soft-light filter brightness-[0.7] scale-105"
-          />
-
-          {/* Top shade & periwinkle glass tint from colorrr */}
-          <div className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-night-950/85 to-night-950/0" />
-          <div className="absolute inset-0 bg-gradient-to-b from-night-950/80 via-night-950/65 to-night-950/95" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(190,200,255,0.10)_0%,rgba(150,160,230,0.05)_60%,rgba(120,130,210,0.08)_100%)]" />
-      </div>
-
-
-
+      <BackgroundMedia />
 
       {/* Elegant Light Rays Background decoration */}
       <div className="absolute top-0 left-[10%] w-[1px] h-[300vh] bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none z-0" />
