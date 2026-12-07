@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Facebook, Mail, MapPin, MessageCircle, Navigation, Phone, Youtube } from 'lucide-react';
 import { SITE, formatTime, telHref, whatsappLink } from '../../data/site';
 import { Reveal } from '../ui/Reveal';
@@ -5,6 +6,44 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { PrayerForm } from './PrayerForm';
 
 const MAP_EMBED = `https://www.google.com/maps?q=${SITE.venue.lat},${SITE.venue.lng}&z=16&output=embed`;
+
+/**
+ * The Google map (about 700 KB of scripts) is created only when the visitor scrolls near it.
+ * The page is prerendered, and browsers load a lazy iframe in the HTML far too early on fast screens,
+ * where it competes with the hero. Without JavaScript the "Open in Google Maps" link still works.
+ */
+function DeferredMap() {
+  const box = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="h-80 w-full bg-ink-800 lg:h-full lg:min-h-[28rem]">
+      {show && (
+        <iframe
+          src={MAP_EMBED}
+          title={`Map showing ${SITE.venue.name}, Rayfield, Jos`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="block h-full w-full border-0"
+        />
+      )}
+    </div>
+  );
+}
 
 export function Visit() {
   const whatsapp = whatsappLink();
@@ -56,13 +95,7 @@ export function Visit() {
                 </a>
               </div>
             </div>
-            <iframe
-              src={MAP_EMBED}
-              title={`Map showing ${SITE.venue.name}, Rayfield, Jos`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-80 w-full border-0 bg-ink-800 lg:h-full lg:min-h-[28rem]"
-            />
+            <DeferredMap />
           </div>
         </Reveal>
 

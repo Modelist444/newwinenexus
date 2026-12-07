@@ -1,14 +1,17 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
-import {MotionConfig} from 'framer-motion';
-import App from './App.tsx';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { Root } from './Root.tsx';
+import { renderAllSections } from './lib/scroll';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    {/* Follow the visitor's "reduce motion" setting for every framer-motion / motion animation */}
-    <MotionConfig reducedMotion="user">
-      <App />
-    </MotionConfig>
-  </StrictMode>,
-);
+const container = document.getElementById('root')!;
+
+// Arriving on a link to a section (#give): render every section so the browser keeps that section in place.
+if (window.location.hash.length > 1) renderAllSections();
+
+// The build prerenders the page into #root and loads this script after the first paint (scripts/prerender.mjs),
+// so hydrate that HTML in place. In dev #root is empty, so render from scratch.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, <Root />);
+} else {
+  createRoot(container).render(<Root />);
+}

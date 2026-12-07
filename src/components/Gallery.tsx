@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { renderAllSections } from '../lib/scroll';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, MoveLeft, Download, ArrowUpRight } from 'lucide-react';
@@ -303,7 +305,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
                     className="max-h-[75vh] w-auto cursor-grab touch-pan-y select-none rounded-panel object-contain active:cursor-grabbing"
                 />
                 <figcaption className="mt-5 text-center">
-                    <span className="block text-lg font-medium text-fg-strong">{current.caption}</span>
+                    <span className="block text-lg font-bold text-fg-strong">{current.caption}</span>
                     <span className="mt-1 block text-sm text-fg-muted" aria-live="polite">{index + 1} of {count}</span>
                 </figcaption>
             </figure>
@@ -320,6 +322,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
 const scrollToGalleryTop = () => {
     const section = document.getElementById('gallery');
     if (!section) return;
+    renderAllSections();
     const navOffset = window.innerWidth >= 640 ? 80 : 64;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
@@ -382,15 +385,20 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
                 </button>
             </div>
 
-            <AnimatePresence>
-                {lightboxIndex !== null && (
-                    <Lightbox
-                        images={album.images}
-                        initialIndex={lightboxIndex}
-                        onClose={() => setLightboxIndex(null)}
-                    />
+            {/* Rendered into <body>: the section uses content-visibility, which would otherwise confine a fixed overlay to it */}
+            {typeof document !== 'undefined' &&
+                createPortal(
+                    <AnimatePresence>
+                        {lightboxIndex !== null && (
+                            <Lightbox
+                                images={album.images}
+                                initialIndex={lightboxIndex}
+                                onClose={() => setLightboxIndex(null)}
+                            />
+                        )}
+                    </AnimatePresence>,
+                    document.body,
                 )}
-            </AnimatePresence>
         </div>
     );
 };

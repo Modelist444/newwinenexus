@@ -6,12 +6,22 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
+ * Sections below the hero use content-visibility: auto (index.css), so the browser lays them out only as they
+ * near the screen and their heights are estimates until then. Before jumping to a section, render them all
+ * (a one-off layout) so the scroll lands exactly.
+ */
+export function renderAllSections(): void {
+  document.documentElement.classList.add('cv-off');
+}
+
+/**
  * Scroll to a section by id and put it in the address bar. Section offsets for the fixed header
  * come from CSS scroll-margin, so this just calls scrollIntoView.
  */
 export function scrollToSection(id: string): void {
   const el = document.getElementById(id);
   if (!el) return;
+  renderAllSections();
   el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
 }

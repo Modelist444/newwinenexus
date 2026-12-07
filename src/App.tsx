@@ -1,14 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SiteFooter } from './components/layout/SiteFooter';
 import { Hero } from './components/sections/Hero';
-import { PlanVisit } from './components/sections/PlanVisit';
 import { MobileActionBar } from './components/layout/MobileActionBar';
-import { Gatherings } from './components/sections/Gatherings';
-import { About } from './components/sections/About';
-import { Watch } from './components/sections/Watch';
-import Gallery from './components/Gallery';
-import { Give } from './components/sections/Give';
-import { Visit } from './components/sections/Visit';
+
+// Sections below the hero: a separate chunk. The build prerenders them into the HTML,
+// so they are visible straight away and hydrate once this chunk arrives.
+const BelowFold = lazy(() => import('./BelowFold'));
 
 export default function App() {
   return (
@@ -20,15 +18,9 @@ export default function App() {
 
       <main id="main">
         <Hero />
-        <PlanVisit />
-        <Gatherings />
-        <About />
-        <Watch />
-        <Gallery />
-
-        <Give />
-
-        <Visit />
+        <Suspense fallback={null}>
+          <BelowFold />
+        </Suspense>
       </main>
 
       <SiteFooter />

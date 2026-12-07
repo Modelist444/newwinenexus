@@ -37,18 +37,19 @@
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ClashDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
-
     <!-- Hero photo (the largest paint): fetch it early at the right size -->
     <link
       rel="preload"
       as="image"
       type="image/webp"
       href="/images/hero/worship-congregation-1024.webp"
-      imagesrcset="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-1024.webp 1024w"
+      imagesrcset="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-800.webp 800w, /images/hero/worship-congregation-1024.webp 1024w"
       imagesizes="100vw"
       fetchpriority="high"
     />
+    <!-- The page is prerendered with scroll-reveal sections still at their hidden start state; without JavaScript, show them. -->
+    <noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
+
     <!-- Structured data. Keep in step with src/data/site.ts (times, venue, links). -->
     <script type="application/ld+json">
       {

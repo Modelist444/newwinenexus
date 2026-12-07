@@ -68,7 +68,7 @@ export function SiteHeader() {
             aria-label={`${SITE.name}, back to top`}
           >
             <LogoMark size={40} />
-            <span className="font-heading font-semibold text-ivory-50 leading-tight text-base sm:text-lg">
+            <span className="font-heading font-medium text-ivory-50 leading-tight tracking-[-0.01em] text-base sm:text-lg">
               <span className="sm:hidden">{SITE.shortName}</span>
               <span className="hidden sm:inline">{SITE.name}</span>
             </span>
@@ -84,7 +84,7 @@ export function SiteHeader() {
                       href={`#${item.id}`}
                       onClick={onAnchorClick}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] font-medium transition-colors ${
+                      className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] transition-colors ${
                         isActive ? 'bg-white/10 text-ivory-50' : 'text-mist hover:text-ivory-50'
                       }`}
                     >

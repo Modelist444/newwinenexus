@@ -1,39 +1,57 @@
-import { useRef, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ArrowRight, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { onAnchorClick } from '../../lib/scroll';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+/*
+ * The hero's entrance runs on CSS keyframes (.hero-rise, .hero-fade, .hero-nudge in index.css), not framer-motion,
+ * because the page is prerendered: the animation starts on the first paint of the static HTML, before any
+ * JavaScript, and hydration leaves it running. The global reduced-motion rule turns it off.
+ */
+const delay = (s: number): CSSProperties => ({ animationDelay: `${+s.toFixed(2)}s` });
 
 /** One headline line that rises out of a mask. */
 function Line({ children, i }: { children: ReactNode; i: number }) {
   return (
     <span className="block overflow-hidden pb-[0.08em]">
-      <motion.span
-        className="block"
-        initial={{ y: '105%' }}
-        animate={{ y: '0%' }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.05 + i * 0.1 }}
-      >
+      <span className="hero-rise block" style={delay(0.05 + i * 0.1)}>
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 14 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: EASE, delay },
-});
+/**
+ * Photo parallax: drifts down to 18% of its height as the hero scrolls away. Transform only, one write per frame,
+ * off for reduced motion. A few lines instead of framer-motion, so the first script stays small.
+ */
+function useHeroParallax(section: RefObject<HTMLElement | null>, layer: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const s = section.current;
+    const el = layer.current;
+    if (!s || !el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const progress = Math.min(Math.max(window.scrollY / s.offsetHeight, 0), 1);
+      el.style.transform = `translate3d(0, ${(progress * 18).toFixed(2)}%, 0)`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [section, layer]);
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  // Parallax with transform only; off for reduced motion
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '18%']);
+  const photo = useRef<HTMLDivElement>(null);
+  useHeroParallax(ref, photo);
 
   return (
     <section
@@ -43,11 +61,11 @@ export function Hero() {
       className="theme-photo relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
       {/* Photo: real congregation at worship */}
-      <motion.div style={{ y }} className="absolute inset-0 -z-20 will-change-transform">
+      <div ref={photo} className="absolute inset-0 -z-20 will-change-transform">
         <picture>
           <source
             type="image/webp"
-            srcSet="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-1024.webp 1024w"
+            srcSet="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-800.webp 800w, /images/hero/worship-congregation-1024.webp 1024w"
             sizes="100vw"
           />
           <img
@@ -60,7 +78,7 @@ export function Hero() {
             className="h-[115%] w-full object-cover object-[50%_35%] saturate-[0.8]"
           />
         </picture>
-      </motion.div>
+      </div>
 
       {/* Plum tint (multiply) so the photo reads as one colour field, then a mesh of light */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-plum-3 mix-blend-multiply opacity-80" />
@@ -73,9 +91,9 @@ export function Hero() {
       <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10" />
 
       <div className="container-x flex flex-1 flex-col justify-end pb-10 pt-28 sm:pb-16 lg:pt-40">
-        <motion.p {...fadeUp(0)} className="eyebrow">
+        <p className="hero-fade eyebrow">
           {SITE.tagline} · Jos, Nigeria
-        </motion.p>
+        </p>
 
         <h1
           id="hero-title"
@@ -91,10 +109,10 @@ export function Hero() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
-            <motion.p initial={{ y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.3 }} className="max-w-xl text-lg leading-relaxed text-fg sm:text-xl">
+            <p className="hero-nudge max-w-xl text-lg leading-relaxed text-fg sm:text-xl" style={delay(0.3)}>
               A home in Jos to worship, grow in the Word and be equipped in the things of the Spirit. Everyone is welcome.
-            </motion.p>
-            <motion.div {...fadeUp(0.4)} className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:items-center">
+            </p>
+            <div className="hero-fade mt-8 grid grid-cols-2 gap-3 sm:flex sm:items-center" style={delay(0.4)}>
               <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-40">
                 Join us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -106,11 +124,11 @@ export function Hero() {
               <a href="#give" onClick={onAnchorClick} className="link-quiet col-span-2 inline-flex min-h-11 items-center justify-center px-3 text-sm sm:justify-start">
                 Give
               </a>
-            </motion.div>
+            </div>
           </div>
 
           {/* The two weekly meetings as large numerals */}
-          <motion.dl {...fadeUp(0.5)} className="grid grid-cols-2 gap-6 border-t border-line-strong pt-6 sm:gap-12 lg:min-w-[30rem]">
+          <dl className="hero-fade grid grid-cols-2 gap-6 border-t border-line-strong pt-6 sm:gap-12 lg:min-w-[30rem]" style={delay(0.5)}>
             {SITE.meetings.map((m) => {
               const [time, ampm] = formatTime(m.time).split(' ');
               return (
@@ -126,7 +144,7 @@ export function Hero() {
                 </div>
               );
             })}
-          </motion.dl>
+          </dl>
         </div>
       </div>
     </section>

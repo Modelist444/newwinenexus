@@ -397,6 +397,48 @@ html[data-menu-open] .mobile-bar {
   box-shadow: 0 0 0 5px rgb(253 250 245 / 0.8);
 }
 
+/*
+ * Sections below the hero: the browser skips their layout and paint until they near the screen, so the first
+ * paint on a slow phone lays out only the header and hero. "auto" remembers each section's real height once
+ * it has rendered. In-page links add .cv-off first (lib/scroll.ts) so smooth scrolling lands exactly.
+ * Overlays inside these sections render into <body> (Modal, Gallery lightbox).
+ */
+#main > section:not(#top) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+html.cv-off #main > section:not(#top) {
+  content-visibility: visible;
+}
+
+/* Hero entrance: CSS so it plays on the prerendered HTML before any JavaScript (see Hero.tsx). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-nudge {
+  from {
+    transform: translateY(14px);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Transform only, no fade: the hero text is the likely LCP element and must count as painted on the first frame */
+.hero-nudge {
+  animation: hero-nudge 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Respect the visitor's "reduce motion" setting. framer-motion follows it via MotionConfig. */
 @media (prefers-reduced-motion: reduce) {
   *,

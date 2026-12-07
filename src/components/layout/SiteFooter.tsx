@@ -96,7 +96,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-line pt-6 text-sm text-fg-muted sm:flex-row sm:justify-between">
           <p>
-            © {year} {SITE.name}. Jos, Plateau State, Nigeria.
+            © <span suppressHydrationWarning>{year}</span> {SITE.name}. Jos, Plateau State, Nigeria.
           </p>
           <a href="#top" onClick={onAnchorClick} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong">
             Back to top

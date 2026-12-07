@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useScrollLock } from '../../hooks/useScrollLock';
 
@@ -57,7 +58,8 @@ export function Modal({
 
   if (!open) return null;
 
-  return (
+  // Rendered into <body>: sections use content-visibility, which would otherwise confine a fixed overlay to them
+  return createPortal(
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6">
       <div className="absolute inset-0 bg-ink-950/95" onClick={onClose} aria-hidden="true" />
       <div
@@ -78,6 +80,7 @@ export function Modal({
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

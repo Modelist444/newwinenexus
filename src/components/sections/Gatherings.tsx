@@ -7,6 +7,9 @@ import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const FLYER_SRC = encodeURI(SITE.downloads.meetingsFlyer);
+// Lighter WebP copies of that flyer for display only; Download and Share use the original above.
+// If the flyer JPG is replaced, regenerate these two (400 and 640 px wide) or the old flyer will show.
+const FLYER_WEBP = '/images/flyer/sunday-and-monday-flyer-400.webp 400w, /images/flyer/sunday-and-monday-flyer-640.webp 640w';
 const FLYER_ALT =
   "Meetings flyer: Supernatural Quantum Leap with Babs Adewunmi. New Wine Nexus Centre, Little Rayfield, opposite the new Governor's Office Complex, Jos, Plateau State. Sunday 9:30 AM, Monday 4:30 PM.";
 
@@ -123,7 +126,10 @@ export function Gatherings() {
               rel="noopener noreferrer"
               className="mx-auto block w-full max-w-64 overflow-hidden rounded-card shadow-[var(--shadow-e3)] transition-transform duration-500 md:mx-0 md:max-w-none md:-rotate-2 [@media(hover:hover)]:hover:rotate-0"
             >
-              <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full" />
+              <picture>
+                <source type="image/webp" srcSet={FLYER_WEBP} sizes="(min-width: 768px) 19rem, 16rem" />
+                <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full" />
+              </picture>
             </a>
             <div>
               <p className="eyebrow">This week's flyer</p>

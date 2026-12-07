@@ -7,3 +7,4 @@ coverage/
 .env*
 !.env.example
 AUDIT.md
+dist-ssr/

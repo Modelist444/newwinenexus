@@ -1,0 +1,43 @@
+// Runs after `vite build` (see the build script in package.json):
+// 1. Renders the page to static HTML and puts it inside <div id="root"> in dist/index.html, so the hero
+//    (headline, text, photo, buttons) paints as soon as the HTML arrives, before any JavaScript.
+//    main.tsx then hydrates this HTML instead of rendering from scratch.
+// 2. Inlines the stylesheet (about 15 KB gzipped) so the first paint does not wait for a second request.
+// 3. Requests the app script only after the first paint. The page is readable without it (in-page links work
+//    natively), so on a slow connection the fonts and the hero photo get the bandwidth first; the script then
+//    hydrates the page.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dist = path.join(root, 'dist');
+const ssrDir = path.join(root, 'dist-ssr');
+const indexPath = path.join(dist, 'index.html');
+
+const { render } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const appHtml = await render();
+
+let html = fs.readFileSync(indexPath, 'utf8');
+
+const marker = '<div id="root"></div>';
+if (!html.includes(marker)) throw new Error(`prerender: ${marker} not found in dist/index.html`);
+html = html.replace(marker, () => `<div id="root">${appHtml}</div>`);
+
+const cssLink = html.match(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/);
+if (!cssLink) throw new Error('prerender: stylesheet link not found in dist/index.html');
+const css = fs.readFileSync(path.join(dist, cssLink[1]), 'utf8');
+html = html.replace(cssLink[0], () => `<style>${css}</style>`);
+
+const entry = /<script type="module" crossorigin src="(\/assets\/[^"]+\.js)"><\/script>/;
+if (!entry.test(html)) throw new Error('prerender: app script tag not found in dist/index.html');
+html = html.replace(
+  entry,
+  (_, src) =>
+    `<script>requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='${src}';document.head.appendChild(s)},0)})</script>`,
+);
+
+fs.writeFileSync(indexPath, html);
+fs.rmSync(ssrDir, { recursive: true, force: true });
+
+console.log(`prerender: ${(appHtml.length / 1024).toFixed(1)} KB of HTML and ${(css.length / 1024).toFixed(1)} KB of CSS inlined into dist/index.html`);
