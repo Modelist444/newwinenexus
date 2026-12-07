@@ -55,6 +55,7 @@ export const SITE = {
 
   social: {
     youtube: CONTACTS.socials.youtube,
+    facebook: CONTACTS.socials.facebook,
     /** Channel id (from the channel page) for the latest-uploads embed and the RSS import */
     youtubeChannelId: 'UCv6NRsMslWfI-1jhFy5NF-g' as string,
     telegram: CONTACTS.socials.telegram,
@@ -64,9 +65,8 @@ export const SITE = {
 
   meetings: [
     {
-      id: 'sunday-service',
-      // TO CONFIRM: the ministry has not confirmed the name of the Sunday meeting.
-      name: 'Sunday Service',
+      id: 'supernatural-quantum-leap',
+      name: 'Supernatural Quantum Leap',
       description: 'Worship, the Word and prayer together as a church family.',
       day: 'Sunday',
       time: '09:30',
@@ -86,12 +86,13 @@ export const SITE = {
   venue: {
     name: 'Newwine Nexus Centre',
     /** Short form for cards */
-    short: 'Newwine Nexus Centre, Little Rayfield, Jos',
-    address: 'Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria',
-    street: 'Off Government House Roundabout – Bukuru New Express Road',
+    short: 'Newwine Nexus Centre, Rayfield, Jos',
+    address: 'Opposite New Government House, Rayfield, Jos, Nigeria',
+    street: 'Opposite New Government House, Rayfield',
     locality: 'Jos',
     region: 'Plateau State',
     country: 'NG',
+    // Map pin: set from the previous address; still to be confirmed against the new address.
     lat: 9.8315183,
     lng: 8.8924294,
     mapsLink: 'https://maps.app.goo.gl/zDfZkh1VrspoHJgk9',

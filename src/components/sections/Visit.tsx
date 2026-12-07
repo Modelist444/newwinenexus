@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { Facebook, Mail, MapPin, MessageCircle, Navigation, Phone, Youtube } from 'lucide-react';
 import { SITE, formatTime, telHref, whatsappLink } from '../../data/site';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -72,6 +72,20 @@ export function Visit() {
                   )}
                 </div>
               </div>
+
+              <div className="border-t border-lilac-300/10 pt-6">
+                <h3 className="font-heading text-xl font-medium text-lilac-100">Follow us</h3>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                    <Youtube className="h-4 w-4" aria-hidden="true" />
+                    YouTube
+                  </a>
+                  <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                    <Facebook className="h-4 w-4" aria-hidden="true" />
+                    Facebook
+                  </a>
+                </div>
+              </div>
             </div>
           </Reveal>
 
@@ -79,7 +93,7 @@ export function Visit() {
             <div className="card h-full min-h-80 overflow-hidden">
               <iframe
                 src={MAP_EMBED}
-                title={`Map showing ${SITE.venue.name}, Little Rayfield, Jos`}
+                title={`Map showing ${SITE.venue.name}, Rayfield, Jos`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full min-h-80 w-full border-0"

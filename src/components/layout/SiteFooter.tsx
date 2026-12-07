@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle, Youtube } from 'lucide-react';
+import { Facebook, Mail, MapPin, MessageCircle, Youtube } from 'lucide-react';
 import { SITE, formatTime, whatsappLink } from '../../data/site';
 import { onAnchorClick } from '../../lib/scroll';
 import { LogoMark } from '../ui/Logo';
@@ -49,6 +49,12 @@ export function SiteFooter() {
               <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-lilac-200 hover:text-lilac-100">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
                 YouTube
+              </a>
+            </li>
+            <li>
+              <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-lilac-200 hover:text-lilac-100">
+                <Facebook className="h-4 w-4" aria-hidden="true" />
+                Facebook
               </a>
             </li>
             <li>

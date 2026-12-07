@@ -147,7 +147,7 @@ export function Give() {
           <article aria-labelledby="partner-title" className="card mt-16 grid overflow-hidden lg:grid-cols-2">
             <img
               src="/nexuspic1.jpeg"
-              alt="The Newwine Nexus Centre building in Little Rayfield, Jos"
+              alt="The Newwine Nexus Centre building in Rayfield, Jos"
               width={1000}
               height={550}
               loading="lazy"

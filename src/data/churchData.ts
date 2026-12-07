@@ -30,12 +30,13 @@ export const CONTACTS = {
     generalHotline: '0815 765 7776'
   },
   locations: {
-    venue: 'Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield, Jos, Plateau State, Nigeria.'
+    venue: 'Newwine Nexus Centre, Opposite New Government House, Rayfield, Jos, Nigeria.'
   },
   socials: {
     telegram: 'https://t.me/newwinesots',
     waystream: 'https://app.waystream.io/newwinesots',
     youtube: 'https://www.youtube.com/@NewWineSchooloftheSpirit',
+    facebook: 'https://www.facebook.com/holyspiritagency/',
     blog: 'https://newineapp.wordpress.com/'
   }
 };
