@@ -60,6 +60,10 @@ Things that switch themselves on when you fill them in (in `src/data/site.ts`):
 - `forms.web3formsAccessKey`: a free key from https://web3forms.com. Until it is set the prayer
   form offers "Email us" instead of sending.
 
+If meeting times, the venue or links change, also update `index.html`: the page description, the
+share tags and the JSON-LD block repeat them so search engines and link previews see them without
+running JavaScript. The share image is `public/og-image.jpg` (1200×630).
+
 ### Teachings (Watch section)
 
 Teachings live in `src/data/sermons.ts` (typed: id, title, speaker, date, series, scripture,

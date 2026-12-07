@@ -6,6 +6,25 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0d0512" />
     <title>New Wine School of the Spirit — Jos, Plateau State, Nigeria</title>
+    <meta name="description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us Sundays 9:30 AM and Mondays 4:30 PM (WAT) at the Newwine Nexus Centre, Little Rayfield, or watch online." />
+    <link rel="canonical" href="https://newwinenexus.com/" />
+
+    <!-- Sharing (Open Graph and Twitter/X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New Wine School of the Spirit" />
+    <meta property="og:title" content="New Wine School of the Spirit — Jos, Plateau State, Nigeria" />
+    <meta property="og:description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us Sundays 9:30 AM and Mondays 4:30 PM (WAT) at the Newwine Nexus Centre, Little Rayfield, or watch online." />
+    <meta property="og:url" content="https://newwinenexus.com/" />
+    <meta property="og:image" content="https://newwinenexus.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="New Wine School of the Spirit. Sundays 9:30 AM, Mondays 4:30 PM (WAT), Newwine Nexus Centre, Little Rayfield, Jos." />
+    <meta property="og:locale" content="en_NG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="New Wine School of the Spirit — Jos, Plateau State, Nigeria" />
+    <meta name="twitter:description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us Sundays 9:30 AM and Mondays 4:30 PM (WAT) at the Newwine Nexus Centre, Little Rayfield, or watch online." />
+    <meta name="twitter:image" content="https://newwinenexus.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="New Wine School of the Spirit. Sundays 9:30 AM, Mondays 4:30 PM (WAT), Newwine Nexus Centre, Little Rayfield, Jos." />
 
     <!-- Icons -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -20,6 +39,86 @@
 
     <!-- The background video and poster come from Cloudinary -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <!-- Structured data. Keep in step with src/data/site.ts (times, venue, links). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "@id": "https://newwinenexus.com/#church",
+        "name": "New Wine School of the Spirit",
+        "alternateName": "New Wine SOTS",
+        "url": "https://newwinenexus.com/",
+        "logo": "https://newwinenexus.com/android-chrome-512x512.png",
+        "image": "https://newwinenexus.com/og-image.jpg",
+        "description": "A ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi.",
+        "email": "newwinesots@gmail.com",
+        "telephone": "+234 806 557 0604",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield",
+          "addressLocality": "Jos",
+          "addressRegion": "Plateau State",
+          "addressCountry": "NG"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 9.8315183,
+          "longitude": 8.8924294
+        },
+        "hasMap": "https://maps.app.goo.gl/zDfZkh1VrspoHJgk9",
+        "sameAs": [
+          "https://www.youtube.com/@NewWineSchooloftheSpirit"
+        ],
+        "event": [
+          {
+            "@type": "Event",
+            "name": "Sunday Service",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Newwine Nexus Centre",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield",
+                "addressLocality": "Jos",
+                "addressRegion": "Plateau State",
+                "addressCountry": "NG"
+              }
+            },
+            "eventSchedule": {
+              "@type": "Schedule",
+              "repeatFrequency": "P1W",
+              "byDay": "https://schema.org/Sunday",
+              "startTime": "09:30:00",
+              "scheduleTimezone": "Africa/Lagos"
+            }
+          },
+          {
+            "@type": "Event",
+            "name": "School of the Spirit (SOTS)",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Newwine Nexus Centre",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Newwine Nexus Centre, Off Government House Roundabout – Bukuru New Express Road, Little Rayfield",
+                "addressLocality": "Jos",
+                "addressRegion": "Plateau State",
+                "addressCountry": "NG"
+              }
+            },
+            "eventSchedule": {
+              "@type": "Schedule",
+              "repeatFrequency": "P1W",
+              "byDay": "https://schema.org/Monday",
+              "startTime": "16:30:00",
+              "scheduleTimezone": "Africa/Lagos"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
