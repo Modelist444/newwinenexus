@@ -98,7 +98,7 @@ export function SiteFooter() {
           <p>
             © {year} {SITE.name}. Jos, Plateau State, Nigeria.
           </p>
-          <a href="#top" onClick={onAnchorClick} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong sm:min-h-0">
+          <a href="#top" onClick={onAnchorClick} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong">
             Back to top
           </a>
         </div>

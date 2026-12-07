@@ -14,7 +14,7 @@ function Line({ children, i }: { children: ReactNode; i: number }) {
         className="block"
         initial={{ y: '105%' }}
         animate={{ y: '0%' }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.12 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.05 + i * 0.1 }}
       >
         {children}
       </motion.span>
@@ -90,10 +90,11 @@ export function Hero() {
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <motion.p {...fadeUp(0.55)} className="max-w-xl text-lg leading-relaxed text-fg sm:text-xl">
+            {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
+            <motion.p initial={{ y: 14 }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.3 }} className="max-w-xl text-lg leading-relaxed text-fg sm:text-xl">
               A home in Jos to worship, grow in the Word and be equipped in the things of the Spirit. Everyone is welcome.
             </motion.p>
-            <motion.div {...fadeUp(0.65)} className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:items-center">
+            <motion.div {...fadeUp(0.4)} className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:items-center">
               <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-40">
                 Join us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -109,7 +110,7 @@ export function Hero() {
           </div>
 
           {/* The two weekly meetings as large numerals */}
-          <motion.dl {...fadeUp(0.75)} className="grid grid-cols-2 gap-6 border-t border-line-strong pt-6 sm:gap-12 lg:min-w-[30rem]">
+          <motion.dl {...fadeUp(0.5)} className="grid grid-cols-2 gap-6 border-t border-line-strong pt-6 sm:gap-12 lg:min-w-[30rem]">
             {SITE.meetings.map((m) => {
               const [time, ampm] = formatTime(m.time).split(' ');
               return (
