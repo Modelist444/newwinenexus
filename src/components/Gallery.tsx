@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, MoveLeft, Download } from 'lucide-react';
 
@@ -218,118 +219,93 @@ const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => voi
 
 const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialIndex: number, onClose: () => void }) => {
     const [index, setIndex] = useState(initialIndex);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const count = images.length;
+    const next = useCallback(() => setIndex((i) => (i + 1) % count), [count]);
+    const prev = useCallback(() => setIndex((i) => (i - 1 + count) % count), [count]);
+    useScrollLock(true);
 
-    const next = (e?: React.MouseEvent) => {
-        if (e) e.stopPropagation();
-        setIndex((prev) => (prev + 1) % images.length);
-    };
+    // Keyboard: arrows move, Esc closes, Tab stays inside; focus returns to the photo that opened it.
+    useEffect(() => {
+        const opener = document.activeElement as HTMLElement | null;
+        closeRef.current?.focus();
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+            else if (e.key === 'ArrowRight') next();
+            else if (e.key === 'ArrowLeft') prev();
+            else if (e.key === 'Tab' && panelRef.current) {
+                const items = panelRef.current.querySelectorAll<HTMLElement>('button, a[href]');
+                const first = items[0], last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        return () => { document.removeEventListener('keydown', onKey); opener?.focus?.(); };
+    }, [next, prev, onClose]);
 
-    const prev = (e?: React.MouseEvent) => {
-        if (e) e.stopPropagation();
-        setIndex((prev) => (prev - 1 + images.length) % images.length);
-    };
+    // Warm the next photo so swiping feels instant
+    useEffect(() => {
+        const img = new window.Image();
+        img.src = images[(index + 1) % count].url;
+    }, [index, images, count]);
 
-    const handleDownload = async (e: React.MouseEvent) => {
-        e.stopPropagation();
-        const imageUrl = images[index].url;
-        try {
-            const response = await fetch(imageUrl);
-            const blob = await response.blob();
-            const url = window.URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `new-wine-sots-${index + 1}.jpg`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            window.URL.revokeObjectURL(url);
-        } catch (error) {
-            console.error('Download failed:', error);
-            const link = document.createElement('a');
-            link.href = imageUrl;
-            link.download = 'image.jpg';
-            link.click();
-        }
-    };
+    const current = images[index];
+    const iconBtn = 'inline-flex h-12 w-12 items-center justify-center rounded-full bg-night-900/80 text-lilac-100 hover:bg-plum-600';
 
     return (
         <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Photo ${index + 1} of ${count}: ${current.caption}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-night-950/95 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-night-950/95 p-4"
             onClick={onClose}
         >
-            <div className="absolute top-6 right-6 z-[110] flex items-center gap-4">
-                <button
-                    onClick={handleDownload}
-                    className="text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
-                    title="Download Image"
-                >
-                    <Download size={28} />
-                </button>
-                <button
-                    onClick={(e) => { e.stopPropagation(); onClose(); }}
-                    className="text-white/50 hover:text-white transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
-                >
-                    <X size={32} />
+            <div className="absolute right-4 top-4 z-[110] flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+                <a href={current.url} download={`new-wine-photo-${index + 1}.jpg`} className={iconBtn} aria-label="Download this photo">
+                    <Download size={22} aria-hidden="true" />
+                </a>
+                <button ref={closeRef} type="button" onClick={onClose} className={iconBtn} aria-label="Close photo viewer">
+                    <X size={24} aria-hidden="true" />
                 </button>
             </div>
 
-            <button
-                onClick={prev}
-                className="absolute left-4 md:left-8 z-[110] text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
-            >
-                <ChevronLeft size={48} />
+            <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className={`${iconBtn} absolute left-3 z-[110] md:left-8`} aria-label="Previous photo">
+                <ChevronLeft size={28} aria-hidden="true" />
             </button>
 
-            <div
-                className="relative max-w-5xl max-h-[85vh] w-full h-full flex flex-col items-center justify-center pointer-events-none"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="relative w-full h-full flex items-center justify-center pointer-events-auto touch-none">
-                    <motion.img
-                        key={index}
-                        initial={{ opacity: 0, x: 50, scale: 0.95 }}
-                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                        exit={{ opacity: 0, x: -50, scale: 0.95 }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 300,
-                            damping: 30
-                        }}
-                        drag="x"
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.8}
-                        onDragEnd={(_, info) => {
-                            const swipeThreshold = 50;
-                            const velocityThreshold = 500;
+            <figure className="relative flex h-full max-h-[85vh] w-full max-w-5xl flex-col items-center justify-center" onClick={(e) => e.stopPropagation()}>
+                <motion.img
+                    key={index}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.2 }}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.6}
+                    onDragEnd={(_, info) => {
+                        if (info.offset.x < -50 || info.velocity.x < -500) next();
+                        else if (info.offset.x > 50 || info.velocity.x > 500) prev();
+                    }}
+                    src={current.url}
+                    alt={current.caption}
+                    width={current.w}
+                    height={current.h}
+                    className="max-h-[75vh] w-auto cursor-grab touch-pan-y select-none rounded-panel object-contain active:cursor-grabbing"
+                />
+                <figcaption className="mt-5 text-center">
+                    <span className="block text-lg font-medium text-lilac-100">{current.caption}</span>
+                    <span className="mt-1 block text-sm text-mauve-300" aria-live="polite">{index + 1} of {count}</span>
+                </figcaption>
+            </figure>
 
-                            if (info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold) {
-                                next();
-                            } else if (info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold) {
-                                prev();
-                            }
-                        }}
-                        whileTap={{ cursor: 'grabbing' }}
-                        src={images[index].url}
-                        alt={images[index].caption}
-                        className="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl cursor-grab active:cursor-grabbing select-none"
-                    />
-                </div>
-                <p className="mt-6 text-white text-lg font-medium tracking-wide">
-                    {images[index].caption}
-                </p>
-                <p className="text-white/30 text-sm mt-2">
-                    {index + 1} / {images.length}
-                </p>
-            </div>
-
-            <button
-                onClick={next}
-                className="absolute right-4 md:right-8 z-[110] text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
-            >
-                <ChevronRight size={48} />
+            <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className={`${iconBtn} absolute right-3 z-[110] md:right-8`} aria-label="Next photo">
+                <ChevronRight size={28} aria-hidden="true" />
             </button>
         </motion.div>
     );
@@ -340,7 +316,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
 const scrollToGalleryTop = () => {
     const section = document.getElementById('gallery');
     if (!section) return;
-    const navOffset = 100;
+    const navOffset = window.innerWidth >= 640 ? 80 : 64;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
         top: section.getBoundingClientRect().top + window.scrollY - navOffset,
@@ -354,30 +330,29 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
     return (
         <div className="w-full">
             {/* Sticky Header with Back Button (offset clears the fixed nav) */}
-            <div className="sticky top-24 sm:top-28 z-30 py-4 -mx-4 px-4 bg-gradient-to-b from-night-950 via-night-950/95 to-transparent mb-4">
-                <button
-                    onClick={onBack}
-                    className="flex items-center gap-2 bg-night-900/80 border border-plum-600/50 hover:bg-lilac-300 hover:text-night-950 text-lilac-200 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-lilac-300/20 active:scale-95 group"
-                >
-                    <MoveLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-                    Back to Albums
+            <div className="sticky top-16 sm:top-20 z-30 py-3 -mx-4 px-4 bg-gradient-to-b from-night-950 via-night-950/95 to-transparent mb-4">
+                <button type="button" onClick={onBack} className="btn btn-secondary bg-night-950/90">
+                    <MoveLeft size={16} aria-hidden="true" />
+                    Back to albums
                 </button>
             </div>
 
             <div className="mb-12">
-                <h2 className="text-3xl md:text-5xl font-black text-white mb-4">{album.title}</h2>
+                <h2 id="gallery-title" className="font-heading font-medium text-3xl md:text-5xl text-lilac-100 tracking-tight mb-3">{album.title}</h2>
                 <p className="text-mauve-300 text-lg">{album.description}</p>
             </div>
 
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
                 {album.images.map((img: Image, i: number) => (
-                    <motion.div
+                    <motion.button
+                        type="button"
                         key={i}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.1 }}
-                        className="relative group break-inside-avoid cursor-zoom-in rounded-xl overflow-hidden bg-night-900"
+                        transition={{ duration: 0.3, delay: Math.min(i, 6) * 0.05 }}
+                        className="relative group block w-full break-inside-avoid cursor-zoom-in rounded-panel overflow-hidden bg-night-900"
                         onClick={() => setLightboxIndex(i)}
+                        aria-label={`Open photo: ${img.caption}`}
                     >
                         <img
                             src={img.url}
@@ -389,20 +364,17 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
                             className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                            <Maximize2 className="text-white drop-shadow-lg" />
+                            <Maximize2 className="text-white drop-shadow-lg" aria-hidden="true" />
                         </div>
-                    </motion.div>
+                    </motion.button>
                 ))}
             </div>
 
             {/* Second way back at the end of the album, so long albums don't need scrolling up */}
             <div className="mt-10 flex justify-center">
-                <button
-                    onClick={onBack}
-                    className="flex items-center gap-2 bg-night-900/80 border border-plum-600/50 hover:bg-lilac-300 hover:text-night-950 text-lilac-200 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-lilac-300/20 active:scale-95 group"
-                >
-                    <MoveLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-                    Back to Albums
+                <button type="button" onClick={onBack} className="btn btn-secondary bg-night-950/90">
+                    <MoveLeft size={16} aria-hidden="true" />
+                    Back to albums
                 </button>
             </div>
 

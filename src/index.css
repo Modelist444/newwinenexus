@@ -83,7 +83,6 @@ html {
   /* clip (not hidden) so position: sticky keeps working */
   overflow-x: hidden;
   overflow-x: clip;
-  scroll-padding-top: 6rem;
 }
 
 /* body and #root stay transparent: a background here would paint over the
@@ -182,81 +181,15 @@ body {
   }
 }
 
-/* ------------------------------------------------------------------
-   Legacy class names still used by some components, now restyled to the
-   new system (no blur, no glow). They are replaced section by section.
-------------------------------------------------------------------- */
-.liquid-glass {
-  background-color: color-mix(in srgb, var(--color-plum-700) 55%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-lilac-300) 12%, transparent);
-  position: relative;
-  overflow: hidden;
-}
-
-.luxury-glow-card {
-  transition: border-color 0.3s ease;
-}
-.luxury-glow-card:hover {
-  border-color: color-mix(in srgb, var(--color-lilac-300) 30%, transparent);
-}
-
-/* Scroll reveals */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  filter: blur(8px);
-  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
-.delay-100 {
-  transition-delay: 100ms;
-}
-
-.delay-200 {
-  transition-delay: 200ms;
-}
-
-.delay-300 {
-  transition-delay: 300ms;
-}
-
-.delay-400 {
-  transition-delay: 400ms;
-}
-
-.hover-lift {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hover-lift:hover {
-  transform: translateY(-8px) scale(1.01);
-}
-
-/* Editorial typographic utilities */
-.stroke-text {
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-lilac-300) 45%, transparent);
-  color: transparent;
-}
-
 /* Keyboard focus ring: visible on every link, button and form field.
    Unlayered on purpose so it wins over Tailwind's outline-none on the inputs. */
 :focus-visible {
   outline: 2px solid var(--color-lilac-300);
   outline-offset: 3px;
 }
-/* The sermon play button fills a clipped thumbnail, so draw its ring inside */
-[id^="play-btn-"]:focus-visible {
-  outline-offset: -4px;
-}
 
-/* Respect the visitor's "reduce motion" setting: no looping animations, no slow
-   transitions, and scroll-reveal content is simply shown. */
+/* Respect the visitor's "reduce motion" setting: no looping animations or slow transitions.
+   framer-motion follows the same setting through MotionConfig in main.tsx. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -265,10 +198,5 @@ body {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
 }
