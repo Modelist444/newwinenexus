@@ -1,50 +1,25 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BackgroundMedia } from './components/BackgroundMedia';
-import {
-  Flame,
-  ExternalLink,
-
-  Compass,
-  Info,
-  Globe,
-  Youtube,
-  Menu,
-  X,
-  ChevronDown,
-  ImageIcon
-} from 'lucide-react';
-import { useReducedMotion } from 'framer-motion';
+import { SiteHeader } from './components/layout/SiteHeader';
+import { SiteFooter } from './components/layout/SiteFooter';
+import { Hero } from './components/sections/Hero';
+import { About } from './components/sections/About';
 import Gallery from './components/Gallery';
-
-import {
-  CHURCH_EVENTS,
-  SERMONS,
-  BANK_ACCOUNTS,
-  PROPHETIC_DECLARATIONS,
-  CONTACTS
-} from './data/churchData';
-
-import { SermonCard } from './components/SermonCard';
+import { SectionHeading } from './components/ui/SectionHeading';
+import { Reveal } from './components/ui/Reveal';
 import { EventCard } from './components/EventCard';
-import { DeclarationCard } from './components/DeclarationCard';
+import { SermonCard } from './components/SermonCard';
 import { BankDetails } from './components/BankDetails';
 import { ContactForm } from './components/ContactForm';
-import { InteractiveBible3D } from './components/InteractiveBible3D';
-import type { Sermon } from './types';
-import { LetterCascade } from './components/LetterCascade';
 import { LocationMap } from './components/LocationMap';
-import { LandProjectShowcase } from './components/LandProjectShowcase';
+import { CHURCH_EVENTS, SERMONS, BANK_ACCOUNTS } from './data/churchData';
+import type { Sermon } from './types';
 
-const SanctuaryImage = "/logo-backdrop.jpeg";
+const sectionClass = 'scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'all' | 'weekly' | 'special'>('all');
   const [selectedSermon, setSelectedSermon] = useState<Sermon | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const sermonCloseRef = useRef<HTMLButtonElement>(null);
-  // Visitor's "reduce motion" setting: no autoplaying background video, no smooth scrolling.
-  const prefersReducedMotion = useReducedMotion() ?? false;
 
   // Sermon player: Esc closes it, the page behind stops scrolling, focus moves to the
   // close button and returns to the button that opened the player.
@@ -66,475 +41,102 @@ export default function App() {
     };
   }, [selectedSermon]);
 
-  // Monitor scroll for capsule navigation transition
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Initialize intersection observers for high-end reveal animations
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-
-    const elements = document.querySelectorAll('.reveal');
-    elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  const handleScrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 100;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
-    }
-    setMobileMenuOpen(false);
+  const embedUrl = (url: string) => {
+    const id = url.match(/(?:youtu\.be\/|watch\?v=|live\/)([\w-]{6,})/)?.[1];
+    return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1` : url;
   };
-
-  const getEmbedUrl = (url: string) => {
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-    }
-    if (url.includes('watch?v=')) {
-      const id = url.split('watch?v=')[1]?.split('&')[0];
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-    }
-    if (url.includes('live/')) {
-      const id = url.split('live/')[1]?.split('?')[0];
-      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
-    }
-    return url;
-  };
-
-  const filteredEvents = CHURCH_EVENTS.filter((evt) => {
-    if (activeTab === 'all') return true;
-    if (activeTab === 'weekly') return evt.type === 'weekly';
-    if (activeTab === 'special') return evt.type === 'monthly' || evt.type === 'annual' || evt.type === 'bi-annual';
-    return true;
-  });
-
-
 
   return (
-    <div className="min-h-screen bg-transparent text-white font-body relative overflow-x-clip">
+    <div className="relative min-h-screen text-lilac-100 font-body overflow-x-clip">
       <BackgroundMedia />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn btn-primary">
+        Skip to content
+      </a>
+      <SiteHeader />
 
-      {/* Elegant Light Rays Background decoration */}
-      <div className="absolute top-0 left-[10%] w-[1px] h-[300vh] bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none z-0" />
-      <div className="absolute top-0 right-[15%] w-[1px] h-[300vh] bg-gradient-to-b from-white/10 via-transparent to-transparent pointer-events-none z-0" />
+      <main id="main">
+        <Hero />
 
-      {/* 1. Capsule Floating Blurred Navigation */}
-      <nav id="ministry-navigation" className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-8 py-4 sm:py-6 transition-all duration-700 flex justify-center">
-        <div className={`w-full max-w-7xl rounded-full border transition-all duration-700 flex items-center justify-between px-4 sm:px-10 ${
-          scrolled 
-            ? 'bg-night-950/75 border-white/12 py-2.5 sm:py-3 shadow-[0_25px_50px_-12px_rgba(13,10,34,0.85)] backdrop-blur-md' 
-            : 'bg-transparent border-transparent py-3 sm:py-4'
-        }`}>
-          {/* SOTS Logo */}
-          <button
-            onClick={() => handleScrollTo('hero-portal')}
-            className="flex items-center gap-3.5 text-left group cursor-pointer"
-            id="nav-logo-btn"
-          >
-            <div className="w-10 h-10 rounded-full bg-lilac-300 text-black flex items-center justify-center font-heading font-medium text-xl shadow-2xl transition-all duration-500 group-hover:scale-105">
-              W
-            </div>
-            <div>
-              <h1 className="font-heading font-semibold text-lg tracking-tight leading-none text-white group-hover:text-lilac-300 transition-colors duration-300">
-                New Wine SOTS
-              </h1>
-              <span className="text-[8px] font-sans tracking-[0.25em] text-lilac-300 block mt-1">
-                SPIRIT AGENCY
-              </span>
-            </div>
-          </button>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8 font-sans text-xs uppercase tracking-widest font-bold">
-            <button onClick={() => handleScrollTo('hero-portal')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">Home</button>
-            <button onClick={() => handleScrollTo('ministry-mission')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">The Mandate</button>
-            <button onClick={() => handleScrollTo('events-hub')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">Calendar</button>
-            <button onClick={() => handleScrollTo('declarations-portal')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">Prophecies</button>
-            <button onClick={() => handleScrollTo('sermons-vault')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">Vault</button>
-            <button onClick={() => handleScrollTo('giving-portal')} className="text-lilac-300 hover:text-white transition-colors cursor-pointer py-1">Giving</button>
-            <button onClick={() => handleScrollTo('land-project')} className="text-lilac-300 hover:text-white transition-colors cursor-pointer py-1">Land Project</button>
-            <button onClick={() => handleScrollTo('contact-registry')} className="text-white/60 hover:text-lilac-300 transition-colors cursor-pointer py-1">Contact</button>
-          </div>
-
-          {/* Nav Actions */}
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href={CONTACTS.socials.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white/5 hover:bg-white text-white hover:text-black border border-white/10 hover:border-transparent px-5 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-sans font-bold flex items-center gap-2 transition-all duration-500 hover:scale-105"
-              id="nav-telegram-action"
-            >
-              Telegram
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {/* Mobile Menu Icon */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-white cursor-pointer hover:bg-white/10 transition-colors"
-            aria-label="Toggle menu"
-            id="mobile-menu-trigger"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Sidebar Overlay */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-night-950/95 z-40 p-8 flex flex-col justify-between lg:hidden border-b border-white/5 animate-fade-in" id="mobile-navigation-drawer">
-          <div className="space-y-8 pt-24 text-left">
-            <button onClick={() => handleScrollTo('hero-portal')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">Home</button>
-            <button onClick={() => handleScrollTo('ministry-mission')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">The Mandate</button>
-            <button onClick={() => handleScrollTo('events-hub')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">Weekly Events</button>
-            <button onClick={() => handleScrollTo('declarations-portal')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">Prophecy Board</button>
-            <button onClick={() => handleScrollTo('sermons-vault')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">Teaching Vault</button>
-            <button onClick={() => handleScrollTo('giving-portal')} className="block text-3xl font-heading font-medium text-lilac-300 hover:text-white">Giving</button>
-            <button onClick={() => handleScrollTo('land-project')} className="block text-3xl font-heading font-medium text-lilac-300 hover:text-white">Land Project</button>
-            <button onClick={() => handleScrollTo('contact-registry')} className="block text-3xl font-heading font-medium text-white/90 hover:text-lilac-300">Request Prayer</button>
-          </div>
-          
-          <div className="space-y-4 text-left">
-            <a
-              href={CONTACTS.socials.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full bg-lilac-300 text-black font-sans uppercase tracking-widest font-bold py-4 rounded-2xl flex items-center justify-center gap-2"
-            >
-              Telegram Channel
-              <ExternalLink className="w-4 h-4" />
-            </a>
-            <p className="text-[10px] text-white/30 tracking-widest font-sans uppercase">JOS, PLATEAU STATE, NIGERIA</p>
-          </div>
-        </div>
-      )}
-
-      {/* 2. Hero Section */}
-      <section
-        id="hero-portal"
-        className="relative min-h-screen flex flex-col justify-center items-center pt-24 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 md:px-12 text-center overflow-hidden"
-      >
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-lilac-300/5 rounded-full filter blur-[140px]" />
-        </div>
-
-        <div className="relative z-10 max-w-5xl mx-auto space-y-10 px-4">
-          <div className="inline-flex items-center gap-2.5 bg-lilac-300/10 border border-lilac-300/25 rounded-full px-5 py-2 text-[10px] uppercase tracking-[0.25em] text-lilac-300 font-bold">
-            <Flame className="w-3.5 h-3.5 fill-current animate-pulse text-lilac-300" />
-            <span>Faith · Prophecy · Miracles</span>
-          </div>
-
-          <h2 className="font-heading font-medium text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-white tracking-tight leading-[0.95] max-w-4xl mx-auto flex flex-col items-center justify-center">
-            <LetterCascade text="New Wine School" />
-            <LetterCascade text="of the Spirit" className="stroke-text transition-all duration-700 italic" />
-          </h2>
-
-          <div className="space-y-4 max-w-3xl mx-auto">
-            <p className="text-base sm:text-lg md:text-xl text-white/60 font-body font-light leading-relaxed max-w-2xl mx-auto">
-              An elite kingdom apostolic and prophetic equipping platform engineered for global spiritual activation.
-            </p>
-            <p className="text-[10px] font-sans uppercase tracking-[0.3em] text-lilac-300/80 font-bold">
-              COORDINATED BY APOSTLE BABS ADEWUNMI · JOS, NIGERIA
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-            <button
-              onClick={() => handleScrollTo('events-hub')}
-              className="w-full sm:w-auto bg-white hover:bg-lilac-300 text-black font-sans uppercase tracking-widest font-bold text-xs px-10 py-4.5 rounded-full transition-all duration-300 hover:scale-[1.03] cursor-pointer shadow-2xl"
-            >
-              Explore Calendar
-            </button>
-            <button
-              onClick={() => handleScrollTo('gallery')}
-              className="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-white/10 text-white font-sans uppercase tracking-widest font-bold text-xs px-10 py-4.5 rounded-full transition-all duration-300 hover:scale-[1.03] cursor-pointer flex items-center justify-center gap-2"
-            >
-              <ImageIcon className="w-4 h-4" />
-              View Gallery
-            </button>
-          </div>
-        </div>
-
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 text-[9px] tracking-[0.25em] font-sans font-bold">
-          <span>Contemplate</span>
-          <ChevronDown className="w-4 h-4 animate-bounce text-lilac-300" />
-        </div>
-      </section>
-
-      {/* 3. The Mandate */}
-      <section id="ministry-mission" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-night-950/70 border-y border-white/5 z-10 overflow-hidden">
-        <div className="absolute -right-32 top-1/4 w-[400px] h-[400px] bg-lilac-300/5 rounded-full filter blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto space-y-24 reveal">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-6 space-y-8 text-left">
-              <span className="text-[10px] font-sans tracking-[0.2em] text-lilac-300 uppercase bg-lilac-300/5 px-3.5 py-1.5 rounded-full border border-lilac-300/20 block w-max">
-                The Core Mandate
-              </span>
-              <h3 className="font-heading font-medium text-white text-4xl sm:text-5xl md:text-6xl tracking-tight leading-tight">
-                Apostolic and Prophetic Equipping.
-              </h3>
-              <p className="text-base text-white/60 font-body font-light leading-relaxed max-w-xl">
-                We are strategically stationed in Jos, Plateau State, Nigeria, operating as a spiritual incubator for profound prophetic activation, doctrinal depths, and supernatural training under Apostle Babs Adewunmi.
-              </p>
-            </div>
-            <div className="lg:col-span-6 relative">
-              <div className="aspect-[12/9] rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative group bg-night-800">
-                <img
-                  src={SanctuaryImage}
-                  alt="Minimalist Spiritual Sanctuary Exhibit"
-                  width={1080}
-                  height={1080}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover filter brightness-95 group-hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-transparent to-transparent opacity-60" />
-              </div>
+        <section id="gatherings" aria-labelledby="gatherings-title" className={`${sectionClass} bg-night-950/70`}>
+          <div className="mx-auto max-w-7xl space-y-10">
+            <Reveal>
+              <SectionHeading id="gatherings-title" eyebrow="Gatherings" title="Meet with us" />
+            </Reveal>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {CHURCH_EVENTS.map((evt) => (
+                <EventCard key={evt.id} event={evt} />
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <About />
 
-
-      {/* Gallery Section */}
-      <Gallery />
-
-      {/* 3. Main Split Section */}
-      <section id="events-hub" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 text-left reveal">
-            <div className="space-y-4">
-              <span className="text-[10px] font-sans tracking-[0.2em] text-lilac-300 uppercase bg-lilac-300/5 px-3.5 py-1.5 rounded-full border border-lilac-300/20 block w-max">
-                The Calendar
-              </span>
-              <h2 className="font-heading font-medium text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-none">
-                Equipping Streams
-              </h2>
-            </div>
-            <div className="flex items-center bg-night-900 border border-white/10 p-1.5 rounded-full shrink-0 w-full lg:w-auto">
-              <button onClick={() => setActiveTab('all')} className={`flex-1 lg:flex-none px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-sans font-bold cursor-pointer transition-all ${activeTab === 'all' ? 'bg-white text-black' : 'text-white/60'}`}>All</button>
-              <button onClick={() => setActiveTab('weekly')} className={`flex-1 lg:flex-none px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-sans font-bold cursor-pointer transition-all ${activeTab === 'weekly' ? 'bg-white text-black' : 'text-white/60'}`}>Weekly</button>
-              <button onClick={() => setActiveTab('special')} className={`flex-1 lg:flex-none px-6 py-2.5 rounded-full text-[10px] uppercase tracking-widest font-sans font-bold cursor-pointer transition-all ${activeTab === 'special' ? 'bg-white text-black' : 'text-white/60'}`}>Summits</button>
+        <section id="watch" aria-labelledby="watch-title" className={`${sectionClass} bg-night-950/70`}>
+          <div className="mx-auto max-w-7xl space-y-10">
+            <Reveal>
+              <SectionHeading id="watch-title" eyebrow="Watch" title="Teachings and services online" />
+            </Reveal>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {SERMONS.map((sermon) => (
+                <SermonCard key={sermon.id} sermon={sermon} onPlay={setSelectedSermon} />
+              ))}
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal delay-100">
-            {filteredEvents.map((evt) => <EventCard key={evt.id} event={evt} />)}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 5. Prophetic Declarations */}
-      <section id="declarations-portal" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-night-950/70 border-t border-white/5 z-10 overflow-hidden">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal delay-100">
-            {PROPHETIC_DECLARATIONS.map((dec) => <DeclarationCard key={dec.id} declaration={dec} />)}
-          </div>
-        </div>
-      </section>
+        <Gallery />
 
-      {/* 6. Sermons Vault */}
-      <section id="sermons-vault" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal delay-100">
-            {SERMONS.map((sermon) => (
-              <SermonCard key={sermon.id} sermon={sermon} onPlay={(s) => setSelectedSermon(s)} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Giving Portal */}
-      <section id="giving-portal" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 bg-night-950/70 border-y border-white/5 z-10 overflow-hidden">
-        <div className="max-w-7xl mx-auto space-y-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-5 relative reveal flex justify-center items-center">
-              <InteractiveBible3D />
-            </div>
-            <div className="lg:col-span-7 space-y-8 text-left reveal delay-100">
-              <span className="text-[10px] font-sans tracking-[0.2em] text-lilac-300 uppercase bg-lilac-300/5 px-3.5 py-1.5 rounded-full border border-lilac-300/20 block w-max">
-                The Giving Portal
-              </span>
-              <h2 className="font-heading font-medium text-white text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none">
-                Contribute and Partner with our Legacy
-              </h2>
-            </div>
-          </div>
-          <div className="reveal delay-200">
+        <section id="give" aria-labelledby="give-title" className={`${sectionClass} bg-night-950/70`}>
+          <div className="mx-auto max-w-7xl space-y-10">
+            <Reveal>
+              <SectionHeading id="give-title" eyebrow="Give" title="Support the ministry" />
+            </Reveal>
             <BankDetails accounts={BANK_ACCOUNTS} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 7.5 Land Project Showcase */}
-      <section id="land-project" className="relative z-10 border-t border-white/5">
-        <LandProjectShowcase onGive={() => handleScrollTo('giving-portal')} />
-      </section>
-
-      {/* 8. Contact & Location Registry */}
-      <section id="contact-registry" className="relative py-16 sm:py-32 px-4 sm:px-6 md:px-12 z-10 bg-night-900/20">
-        <div className="max-w-7xl mx-auto reveal space-y-24">
-          <LocationMap />
-          <ContactForm />
-        </div>
-      </section>
-
-      {/* 9. Footer */}
-      <footer className="bg-night-950/85 text-white/40 py-12 sm:py-20 px-4 sm:px-6 md:px-12 border-t border-white/5 relative z-10 overflow-hidden">
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-b from-night-950 via-night-950/30 to-night-950" />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start text-left">
-          
-          {/* Identity (4 columns) */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-lilac-300 flex items-center justify-center font-heading text-black font-semibold text-lg">
-                W
-              </div>
-              <h4 className="font-heading font-medium text-xl text-white">New Wine SOTS</h4>
-            </div>
-            <p className="text-xs font-body font-light leading-relaxed text-white/40">
-              New Wine School of the Spirit / Spirit Agency is a Kingdom apostolic equipping platform based in Jos, Plateau State, Nigeria under the coordinate leadership of Apostle Babs Adewunmi.
-            </p>
-            <p className="text-[10px] font-sans uppercase tracking-[0.2em] text-lilac-300 font-bold">
-              Faith · Prophecy · Miracles
-            </p>
+        <section id="visit" aria-labelledby="visit-title" className={sectionClass}>
+          <div className="mx-auto max-w-7xl space-y-16">
+            <Reveal>
+              <SectionHeading id="visit-title" eyebrow="Visit and contact" title="Come and see us" />
+            </Reveal>
+            <LocationMap />
+            <ContactForm />
           </div>
+        </section>
+      </main>
 
-          {/* Spacer (1 column) */}
-          <div className="hidden lg:block lg:col-span-1" />
+      <SiteFooter />
 
-          {/* Links (3 columns) */}
-          <div className="lg:col-span-3 space-y-6">
-            <h4 className="text-[10px] font-sans uppercase tracking-[0.2em] text-white font-bold">Navigation Portal</h4>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
-              <button onClick={() => handleScrollTo('hero-portal')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Home</button>
-              <button onClick={() => handleScrollTo('ministry-mission')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Mandate</button>
-              <button onClick={() => handleScrollTo('events-hub')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Calendar</button>
-              <button onClick={() => handleScrollTo('declarations-portal')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Prophecy</button>
-              <button onClick={() => handleScrollTo('sermons-vault')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Teaching</button>
-              <button onClick={() => handleScrollTo('giving-portal')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Giving</button>
-              <button onClick={() => handleScrollTo('land-project')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Land Project</button>
-              <button onClick={() => handleScrollTo('contact-registry')} className="hover:text-lilac-300 transition-colors text-left cursor-pointer">Prayer</button>
-            </div>
-          </div>
-
-          {/* Spacer (1 column) */}
-          <div className="hidden lg:block lg:col-span-1" />
-
-          {/* Digital Portals (3 columns) */}
-          <div className="lg:col-span-3 space-y-6">
-            <h4 className="text-[10px] font-sans uppercase tracking-[0.2em] text-white font-bold">Official Portals</h4>
-            <div className="flex flex-col gap-3 text-xs">
-              <a href={CONTACTS.socials.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-lilac-300 flex items-center gap-2.5 transition-colors">
-                <Compass className="w-4 h-4 text-lilac-300" />
-                Telegram Channel
-              </a>
-              <a href={CONTACTS.socials.waystream} target="_blank" rel="noopener noreferrer" className="hover:text-lilac-300 flex items-center gap-2.5 transition-colors">
-                <Globe className="w-4 h-4 text-lilac-300" />
-                Waystream Live Audio
-              </a>
-              <a href={CONTACTS.socials.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-lilac-300 flex items-center gap-2.5 transition-colors">
-                <Youtube className="w-4 h-4 text-lilac-300" />
-                YouTube Channel
-              </a>
-              <a href={CONTACTS.socials.blog} target="_blank" rel="noopener noreferrer" className="hover:text-lilac-300 flex items-center gap-2.5 transition-colors">
-                <Info className="w-4 h-4 text-lilac-300" />
-                Legacy SOTS Blog
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light text-white/30">
-          <p>© {new Date().getFullYear()} New Wine School of the Spirit. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span className="text-[10px] font-sans tracking-widest uppercase">PLATEAU STATE, NIGERIA</span>
-          </div>
-        </div>
-      </footer>
-
-      {/* Sermon Embedded Video Player Modal */}
       {selectedSermon && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
-          <div
-            onClick={() => setSelectedSermon(null)}
-            className="absolute inset-0 bg-night-950/95"
-            id="modal-sermon-backdrop"
-          />
-
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4">
+          <div onClick={() => setSelectedSermon(null)} className="absolute inset-0 bg-night-950/95" />
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="sermon-modal-title"
-            className="relative w-full max-w-4xl bg-night-900 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] z-10 space-y-4 sm:space-y-6"
+            className="relative z-10 w-full max-w-4xl space-y-4 rounded-card border border-lilac-300/10 bg-night-900 p-4 sm:p-6 md:p-8"
           >
             <button
               ref={sermonCloseRef}
               onClick={() => setSelectedSermon(null)}
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-lilac-300 text-black hover:bg-white flex items-center justify-center cursor-pointer font-bold shadow-lg transition-transform hover:scale-105"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-lilac-200 text-night-950 hover:bg-lilac-100 sm:right-4 sm:top-4"
               aria-label="Close player"
-              id="modal-sermon-close"
             >
               ✕
             </button>
-
-            <div className="text-left pr-12">
-              <span className="text-[10px] font-sans tracking-widest text-lilac-300 block uppercase mb-1">
-                Apostolic Sermon Archive · {selectedSermon.date}
-              </span>
-              <h3 id="sermon-modal-title" className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight">
-                {selectedSermon.title}
-              </h3>
-            </div>
-
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-night-950 border border-white/5">
+            <h3 id="sermon-modal-title" className="pr-14 font-heading text-2xl font-medium text-lilac-100 sm:text-3xl">
+              {selectedSermon.title}
+            </h3>
+            <div className="relative aspect-video w-full overflow-hidden rounded-panel bg-night-950">
               <iframe
-                src={getEmbedUrl(selectedSermon.youtubeUrl)}
+                src={embedUrl(selectedSermon.youtubeUrl)}
                 title={selectedSermon.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
-                className="absolute inset-0 w-full h-full border-0"
+                className="absolute inset-0 h-full w-full border-0"
               />
-            </div>
-
-            <div className="text-left text-xs sm:text-sm text-white/50 space-y-2">
-              <p className="font-body font-light leading-relaxed">{selectedSermon.description}</p>
-              <p className="text-[10px] font-sans tracking-widest uppercase text-white/30 pt-2 block">Preached by: {selectedSermon.preacher}</p>
             </div>
           </div>
         </div>

@@ -16,7 +16,6 @@ interface Album {
     title: string;
     description: string;
     cover: string;
-    count: number;
     images: Image[];
 }
 
@@ -26,7 +25,6 @@ const albums: Album[] = [
         title: "Worship & Encounter",
         description: "Deep moments of intimacy and high praise.",
         cover: "/images/gallery/worship_woman.jpg",
-        count: 15,
         images: [
             { url: "/images/gallery/worship_woman.jpg", caption: "Lost in His presence", w: 1024, h: 682 },
             { url: "/images/gallery/worship_purple_intense.jpg", caption: "Deep calls unto deep", w: 1024, h: 682 },
@@ -50,7 +48,6 @@ const albums: Album[] = [
         title: "Prophetic Ministry",
         description: "Declarations, prayer, and the move of the Spirit.",
         cover: "/images/gallery/prophetic_oil.jpg",
-        count: 9,
         images: [
             { url: "/images/gallery/prophetic_oil.jpg", caption: "The oil of gladness", w: 1024, h: 682 },
             { url: "/images/gallery/prophetic_speaker_1.jpg", caption: "Prophetic proclamation", w: 1024, h: 682 },
@@ -68,7 +65,6 @@ const albums: Album[] = [
         title: "Community Life",
         description: "Fellowship, joy, and the family of God.",
         cover: "/images/gallery/community_joy.jpg",
-        count: 4,
         images: [
             { url: "/images/gallery/community_joy.jpg", caption: "Family and fellowship", w: 1024, h: 682 },
             { url: "/images/gallery/community_crowd_blue.jpg", caption: "Gathered in one accord", w: 1024, h: 682 },
@@ -81,7 +77,6 @@ const albums: Album[] = [
         title: "Nexus Conference",
         description: "Highlights from the Nexus gathering — worship, ministry, and glory.",
         cover: "/images/nexus/nexus_2.jpg",
-        count: 59,
         images: [
             { url: "/images/nexus/nexus_2.jpg", caption: "Worship atmosphere", w: 1080, h: 720 },
             { url: "/images/nexus/nexus_3.jpg", caption: "Glory in the house", w: 1080, h: 720 },
@@ -149,7 +144,6 @@ const albums: Album[] = [
         title: "INWAS — Day 4",
         description: "Powerful moments from INWAS Day 4 — impartation and encounter.",
         cover: "/images/inwas/Day 4 edited/_MGL2760.jpg",
-        count: 31,
         images: [
             { url: "/images/inwas/Day 4 edited/_MGL2746.jpg", caption: "Opening of Day 4", w: 1600, h: 1143 },
             { url: "/images/inwas/Day 4 edited/_MGL2760.jpg", caption: "Ministry session", w: 1600, h: 1067 },
@@ -192,34 +186,33 @@ const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => voi
     // The cover is always one of the album's photos; use its real size for width/height.
     const coverImage = album.images.find((img) => img.url === album.cover);
     return (
-    <motion.div
-        initial={{ opacity: 0, y: 20 }}
+    <motion.button
+        type="button"
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: index * 0.1 }}
-        whileHover={{ y: -10 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay: Math.min(index, 3) * 0.08 }}
         onClick={onClick}
-        className="group relative cursor-pointer break-inside-avoid"
+        className="group relative block w-full text-left rounded-card"
+        aria-label={`Open album: ${album.title}, ${album.images.length} photos`}
     >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-night-900 border border-white/10 group-hover:border-lilac-300/50 transition-colors">
-            <div className="absolute inset-0 bg-night-900/20 group-hover:bg-transparent transition-colors z-10" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-night-900 border border-lilac-300/10 [@media(hover:hover)]:group-hover:border-lilac-300/40 transition-colors">
             <img
                 src={album.cover}
-                alt={album.title}
+                alt=""
                 width={coverImage?.w ?? 800}
                 height={coverImage?.h ?? 1000}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
             />
-
-            {/* Overlay Info */}
-            <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/40 to-transparent opacity-90 z-20 flex flex-col justify-end p-6">
-                <p className="text-lilac-300 text-xs font-bold uppercase tracking-widest mb-2">{album.count} Photos</p>
-                <h3 className="text-2xl font-bold text-white mb-2 leading-tight">{album.title}</h3>
+            <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/40 to-transparent flex flex-col justify-end p-6">
+                <p className="eyebrow mb-2">{album.images.length} photos</p>
+                <h3 className="font-heading text-2xl font-medium text-lilac-100 mb-1 leading-tight">{album.title}</h3>
                 <p className="text-mauve-300 text-sm line-clamp-2">{album.description}</p>
             </div>
         </div>
-    </motion.div>
+    </motion.button>
     );
 };
 
@@ -426,48 +419,49 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
     );
 };
 
+const ROW = 3;
+
 const Gallery = () => {
-    const [activeAlbum, setActiveAlbum] = useState<any | null>(null);
+    const [activeAlbum, setActiveAlbum] = useState<Album | null>(null);
+    const [showAll, setShowAll] = useState(false);
+    const visible = showAll ? albums : albums.slice(0, ROW);
 
     return (
-        <section id="gallery" className="py-24">
-            <div className="max-w-7xl mx-auto px-6">
+        <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+            <div className="max-w-7xl mx-auto">
                 <AnimatePresence mode="wait">
                     {!activeAlbum ? (
-                        <motion.div
-                            key="albums"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                        >
-                            <div className="text-center mb-20">
-                                <p className="text-lilac-300 font-medium tracking-widest uppercase text-xs mb-6">Our Visual Journey</p>
-                                <h2 className="text-5xl md:text-7xl font-black text-white mb-8 tracking-tight leading-tight pb-2">
-                                    <span>Captured</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-lilac-300 via-wine-400 to-lilac-300">Moments</span>
-                                </h2>
-                                <p className="text-mauve-400 text-xl font-light leading-relaxed italic max-w-2xl mx-auto">
-                                    "Beholding His glory as in a mirror, we are being transformed."
-                                </p>
+                        <motion.div key="albums" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
+                                <div className="max-w-2xl">
+                                    <p className="eyebrow">Gallery</p>
+                                    <h2 id="gallery-title" className="mt-3 font-heading font-medium text-3xl sm:text-4xl lg:text-5xl text-lilac-100 tracking-tight leading-[1.1]">
+                                        Moments from our gatherings
+                                    </h2>
+                                </div>
+                                {albums.length > ROW && (
+                                    <button type="button" onClick={() => setShowAll((v) => !v)} className="btn btn-secondary self-start sm:self-auto" aria-expanded={showAll}>
+                                        {showAll ? 'Show fewer' : `See all ${albums.length} albums`}
+                                    </button>
+                                )}
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                {albums.map((album, index) => (
-                                    <AlbumCard
-                                        key={album.id}
-                                        album={album}
-                                        index={index}
-                                        onClick={() => { setActiveAlbum(album); scrollToGalleryTop(); }}
-                                    />
+                            <div className={showAll
+                                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                                : 'flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible'}>
+                                {visible.map((album, index) => (
+                                    <div key={album.id} className={showAll ? '' : 'w-[78%] shrink-0 snap-start sm:w-auto'}>
+                                        <AlbumCard
+                                            album={album}
+                                            index={index}
+                                            onClick={() => { setActiveAlbum(album); scrollToGalleryTop(); }}
+                                        />
+                                    </div>
                                 ))}
                             </div>
                         </motion.div>
                     ) : (
-                        <motion.div
-                            key="grid"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                        >
+                        <motion.div key="grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                             <PhotoGrid album={activeAlbum} onBack={() => { setActiveAlbum(null); scrollToGalleryTop(); }} />
                         </motion.div>
                     )}
