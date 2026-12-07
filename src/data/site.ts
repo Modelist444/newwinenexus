@@ -39,7 +39,7 @@ export const SITE = {
   },
 
   phones: [
-    { label: 'General enquiries', number: CONTACTS.phones.enquiries },
+    { label: 'Enquiries', number: CONTACTS.phones.enquiries },
     { label: 'Outside Jos', number: CONTACTS.phones.outsideJos },
     { label: 'Abuja office', number: CONTACTS.phones.abujaOffice },
     { label: 'Abuja office (alt.)', number: CONTACTS.phones.abujaAlt },
@@ -101,7 +101,8 @@ export const SITE = {
 
   forms: {
     /**
-     * Web3Forms access key (https://web3forms.com). Empty = the prayer form does not send;
+     * Web3Forms access key (https://web3forms.com), created for newwinesots@gmail.com so messages
+     * arrive there. Empty = the prayer form does not send;
      * it offers "Email us" (and WhatsApp when set) instead and never claims success.
      */
     web3formsAccessKey: '' as string,

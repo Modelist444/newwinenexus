@@ -6,13 +6,8 @@ import { Gatherings } from './components/sections/Gatherings';
 import { About } from './components/sections/About';
 import { Watch } from './components/sections/Watch';
 import Gallery from './components/Gallery';
-import { SectionHeading } from './components/ui/SectionHeading';
-import { Reveal } from './components/ui/Reveal';
 import { Give } from './components/sections/Give';
-import { ContactForm } from './components/ContactForm';
-import { LocationMap } from './components/LocationMap';
-
-const sectionClass = 'scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8';
+import { Visit } from './components/sections/Visit';
 
 export default function App() {
   return (
@@ -32,15 +27,7 @@ export default function App() {
 
         <Give />
 
-        <section id="visit" aria-labelledby="visit-title" className={sectionClass}>
-          <div className="mx-auto max-w-7xl space-y-16">
-            <Reveal>
-              <SectionHeading id="visit-title" eyebrow="Visit and contact" title="Come and see us" />
-            </Reveal>
-            <LocationMap />
-            <ContactForm />
-          </div>
-        </section>
+        <Visit />
       </main>
 
       <SiteFooter />
