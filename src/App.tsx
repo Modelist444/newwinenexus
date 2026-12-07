@@ -7,12 +7,12 @@ import { About } from './components/sections/About';
 import Gallery from './components/Gallery';
 import { SectionHeading } from './components/ui/SectionHeading';
 import { Reveal } from './components/ui/Reveal';
-import { EventCard } from './components/EventCard';
+import { Gatherings } from './components/sections/Gatherings';
 import { SermonCard } from './components/SermonCard';
 import { BankDetails } from './components/BankDetails';
 import { ContactForm } from './components/ContactForm';
 import { LocationMap } from './components/LocationMap';
-import { CHURCH_EVENTS, SERMONS, BANK_ACCOUNTS } from './data/churchData';
+import { SERMONS, BANK_ACCOUNTS } from './data/churchData';
 import type { Sermon } from './types';
 
 const sectionClass = 'scroll-mt-20 px-4 py-20 sm:px-6 sm:py-28 lg:px-8';
@@ -57,18 +57,7 @@ export default function App() {
       <main id="main">
         <Hero />
 
-        <section id="gatherings" aria-labelledby="gatherings-title" className={`${sectionClass} bg-night-950/70`}>
-          <div className="mx-auto max-w-7xl space-y-10">
-            <Reveal>
-              <SectionHeading id="gatherings-title" eyebrow="Gatherings" title="Meet with us" />
-            </Reveal>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {CHURCH_EVENTS.map((evt) => (
-                <EventCard key={evt.id} event={evt} />
-              ))}
-            </div>
-          </div>
-        </section>
+        <Gatherings />
 
         <About />
 

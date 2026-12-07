@@ -1,16 +1,3 @@
-export interface ChurchEvent {
-  id: string;
-  title: string;
-  frequency: string;
-  timing: string;
-  venue: string;
-  type: 'weekly' | 'monthly' | 'annual' | 'bi-annual';
-  icon: string;
-  description: string;
-  link?: string;
-  passcode?: string;
-}
-
 export interface Sermon {
   id: string;
   title: string;
