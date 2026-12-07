@@ -11,10 +11,10 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
   return (
     <div
       id={`sermon-card-${sermon.id}`}
-      className="liquid-glass rounded-3xl overflow-hidden flex flex-col h-full hover-lift border border-white/5 group luxury-glow-card transition-all duration-700 bg-zinc-950/20"
+      className="liquid-glass rounded-3xl overflow-hidden flex flex-col h-full hover-lift border border-white/5 group luxury-glow-card transition-all duration-700 bg-night-900/20"
     >
       {/* Cinematic Cover Image */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-night-800">
         <img
           src={sermon.thumbnailUrl}
           alt={sermon.title}
@@ -27,8 +27,8 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
         />
         
         {/* Subtle Luxury Gradient Mesh */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A22] via-transparent to-transparent opacity-80" />
-        <div className="absolute inset-0 bg-[#0D0A22]/10 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-night-950/10 mix-blend-overlay" />
 
         {/* Play Action Hub */}
         <button
@@ -37,12 +37,12 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
           aria-label={`Play ${sermon.title}`}
           id={`play-btn-${sermon.id}`}
         >
-          <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white flex items-center justify-center shadow-2xl transition-all duration-500 group-hover/btn:scale-110 group-hover/btn:bg-white group-hover/btn:text-black group-hover/btn:border-transparent">
+          <div className="w-16 h-16 rounded-full bg-night-950/60 border border-white/25 text-white flex items-center justify-center shadow-2xl transition-all duration-500 group-hover/btn:scale-110 group-hover/btn:bg-white group-hover/btn:text-black group-hover/btn:border-transparent">
             <Play className="w-5 h-5 fill-current ml-0.5 transition-transform duration-300" />
           </div>
         </button>
 
-        <span className="absolute top-4 right-4 text-[9px] tracking-widest font-mono bg-[#0D0A22]/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/5 text-[#F2B8C0]">
+        <span className="absolute top-4 right-4 text-[9px] tracking-widest font-mono bg-night-950/60 px-3 py-1 rounded-full border border-white/5 text-lilac-300">
           ARCHIVE
         </span>
       </div>
@@ -53,12 +53,12 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
           {/* Metadata Block */}
           <div className="flex items-center gap-4 text-[10px] uppercase tracking-widest font-sans text-white/40 mb-4">
             <span>{sermon.date}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F2B8C0]/40" />
-            <span className="text-[#F2B8C0] font-medium tracking-widest">Apostolic Archive</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-lilac-300/40" />
+            <span className="text-lilac-300 font-medium tracking-widest">Apostolic Archive</span>
           </div>
 
           {/* Title */}
-          <h3 className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight leading-tight group-hover:text-[#F2B8C0] transition-colors duration-500 mb-4">
+          <h3 className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight leading-tight group-hover:text-lilac-300 transition-colors duration-500 mb-4">
             {sermon.title}
           </h3>
 
@@ -77,7 +77,7 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
 
           <button
             onClick={() => onPlay(sermon)}
-            className="flex items-center gap-1.5 text-xs uppercase tracking-widest font-sans text-white/50 group-hover:text-[#F2B8C0] transition-all cursor-pointer font-bold"
+            className="flex items-center gap-1.5 text-xs uppercase tracking-widest font-sans text-white/50 group-hover:text-lilac-300 transition-all cursor-pointer font-bold"
             id={`watch-link-${sermon.id}`}
           >
             Stream Now

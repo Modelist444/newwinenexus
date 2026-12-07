@@ -200,8 +200,8 @@ const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => voi
         onClick={onClick}
         className="group relative cursor-pointer break-inside-avoid"
     >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-900 border border-white/10 group-hover:border-amber-500/50 transition-colors">
-            <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-night-900 border border-white/10 group-hover:border-lilac-300/50 transition-colors">
+            <div className="absolute inset-0 bg-night-900/20 group-hover:bg-transparent transition-colors z-10" />
             <img
                 src={album.cover}
                 alt={album.title}
@@ -213,10 +213,10 @@ const AlbumCard = ({ album, onClick, index }: { album: Album, onClick: () => voi
             />
 
             {/* Overlay Info */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-90 z-20 flex flex-col justify-end p-6">
-                <p className="text-amber-500 text-xs font-bold uppercase tracking-widest mb-2">{album.count} Photos</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/40 to-transparent opacity-90 z-20 flex flex-col justify-end p-6">
+                <p className="text-lilac-300 text-xs font-bold uppercase tracking-widest mb-2">{album.count} Photos</p>
                 <h3 className="text-2xl font-bold text-white mb-2 leading-tight">{album.title}</h3>
-                <p className="text-slate-400 text-sm line-clamp-2">{album.description}</p>
+                <p className="text-mauve-300 text-sm line-clamp-2">{album.description}</p>
             </div>
         </div>
     </motion.div>
@@ -264,13 +264,13 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-night-950/95 flex items-center justify-center p-4"
             onClick={onClose}
         >
             <div className="absolute top-6 right-6 z-[110] flex items-center gap-4">
                 <button
                     onClick={handleDownload}
-                    className="text-white/50 hover:text-amber-500 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
+                    className="text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
                     title="Download Image"
                 >
                     <Download size={28} />
@@ -285,7 +285,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
 
             <button
                 onClick={prev}
-                className="absolute left-4 md:left-8 z-[110] text-white/50 hover:text-amber-500 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
+                className="absolute left-4 md:left-8 z-[110] text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
             >
                 <ChevronLeft size={48} />
             </button>
@@ -334,7 +334,7 @@ const Lightbox = ({ images, initialIndex, onClose }: { images: Image[], initialI
 
             <button
                 onClick={next}
-                className="absolute right-4 md:right-8 z-[110] text-white/50 hover:text-amber-500 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
+                className="absolute right-4 md:right-8 z-[110] text-white/50 hover:text-lilac-300 transition-colors p-2 bg-black/20 rounded-full hover:bg-white/10"
             >
                 <ChevronRight size={48} />
             </button>
@@ -361,10 +361,10 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
     return (
         <div className="w-full">
             {/* Sticky Header with Back Button (offset clears the fixed nav) */}
-            <div className="sticky top-24 sm:top-28 z-30 py-4 -mx-4 px-4 bg-gradient-to-b from-slate-950/90 via-slate-950/80 to-transparent backdrop-blur-sm mb-4">
+            <div className="sticky top-24 sm:top-28 z-30 py-4 -mx-4 px-4 bg-gradient-to-b from-night-950 via-night-950/95 to-transparent mb-4">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 bg-slate-900/80 border border-slate-700/50 hover:bg-amber-500 hover:text-slate-950 text-slate-300 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-amber-500/20 active:scale-95 group"
+                    className="flex items-center gap-2 bg-night-900/80 border border-plum-600/50 hover:bg-lilac-300 hover:text-night-950 text-lilac-200 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-lilac-300/20 active:scale-95 group"
                 >
                     <MoveLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
                     Back to Albums
@@ -373,7 +373,7 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
 
             <div className="mb-12">
                 <h2 className="text-3xl md:text-5xl font-black text-white mb-4">{album.title}</h2>
-                <p className="text-slate-400 text-lg">{album.description}</p>
+                <p className="text-mauve-300 text-lg">{album.description}</p>
             </div>
 
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
@@ -383,7 +383,7 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
-                        className="relative group break-inside-avoid cursor-zoom-in rounded-xl overflow-hidden bg-slate-900"
+                        className="relative group break-inside-avoid cursor-zoom-in rounded-xl overflow-hidden bg-night-900"
                         onClick={() => setLightboxIndex(i)}
                     >
                         <img
@@ -406,7 +406,7 @@ const PhotoGrid = ({ album, onBack }: { album: Album, onBack: () => void }) => {
             <div className="mt-10 flex justify-center">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 bg-slate-900/80 border border-slate-700/50 hover:bg-amber-500 hover:text-slate-950 text-slate-300 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-amber-500/20 active:scale-95 group"
+                    className="flex items-center gap-2 bg-night-900/80 border border-plum-600/50 hover:bg-lilac-300 hover:text-night-950 text-lilac-200 px-4 py-2 rounded-full transition-all duration-300 uppercase text-xs font-black tracking-widest shadow-lg hover:shadow-lilac-300/20 active:scale-95 group"
                 >
                     <MoveLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
                     Back to Albums
@@ -441,11 +441,11 @@ const Gallery = () => {
                             exit={{ opacity: 0 }}
                         >
                             <div className="text-center mb-20">
-                                <p className="text-amber-500 font-medium tracking-widest uppercase text-xs mb-6">Our Visual Journey</p>
+                                <p className="text-lilac-300 font-medium tracking-widest uppercase text-xs mb-6">Our Visual Journey</p>
                                 <h2 className="text-5xl md:text-7xl font-black text-white mb-8 tracking-tight leading-tight pb-2">
-                                    <span>Captured</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-600 to-amber-500">Moments</span>
+                                    <span>Captured</span> <span className="text-transparent bg-clip-text bg-gradient-to-r from-lilac-300 via-wine-400 to-lilac-300">Moments</span>
                                 </h2>
-                                <p className="text-slate-500 text-xl font-light leading-relaxed italic max-w-2xl mx-auto">
+                                <p className="text-mauve-400 text-xl font-light leading-relaxed italic max-w-2xl mx-auto">
                                     "Beholding His glory as in a mirror, we are being transformed."
                                 </p>
                             </div>

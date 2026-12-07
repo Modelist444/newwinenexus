@@ -113,7 +113,7 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
                     m.status === 'Completed' 
                       ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800'
                       : m.status === 'In Progress'
-                      ? 'bg-amber-950/80 text-amber-300 border border-amber-800'
+                      ? 'bg-amber-950/80 text-lilac-200 border border-amber-800'
                       : 'bg-white/5 text-white/40 border border-white/10'
                   }`}>
                     {m.status}

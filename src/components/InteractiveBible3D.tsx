@@ -54,8 +54,8 @@ export const InteractiveBible3D: React.FC = () => {
       id="3d-interactive-anchor"
     >
       {/* Interactive Ambient Aura */}
-      <div className={`absolute w-72 h-72 rounded-full bg-[#F2B8C0]/5 filter blur-[60px] transition-all duration-1000 pointer-events-none ${
-        isHovered ? 'scale-125 opacity-100 bg-[#F2B8C0]/10' : 'scale-100 opacity-60'
+      <div className={`absolute w-72 h-72 rounded-full bg-lilac-300/5 filter blur-[60px] transition-all duration-1000 pointer-events-none ${
+        isHovered ? 'scale-125 opacity-100 bg-lilac-300/10' : 'scale-100 opacity-60'
       }`} />
 
       {/* 3D Perspective Box */}
@@ -73,7 +73,7 @@ export const InteractiveBible3D: React.FC = () => {
         >
           {/* FRONT COVER (facing viewer at Z = 15px) */}
           <div 
-            className="absolute inset-0 rounded-r-2xl border border-[#F2B8C0]/20 bg-gradient-to-br from-[#121212] via-[#0c0c0c] to-[#050505] shadow-[0_25px_50px_rgba(0,0,0,0.8)] p-6 flex flex-col justify-between"
+            className="absolute inset-0 rounded-r-2xl border border-lilac-300/20 bg-gradient-to-br from-[#121212] via-[#0c0c0c] to-[#050505] shadow-[0_25px_50px_rgba(0,0,0,0.8)] p-6 flex flex-col justify-between"
             style={{
               transform: 'translateZ(15px)',
               backfaceVisibility: 'hidden',
@@ -81,15 +81,15 @@ export const InteractiveBible3D: React.FC = () => {
             }}
           >
             {/* Elegant Double Border (Classical Style) */}
-            <div className="absolute inset-2 border border-[#F2B8C0]/10 rounded-xl pointer-events-none" />
-            <div className="absolute inset-3 border border-[#F2B8C0]/5 rounded-lg pointer-events-none" />
+            <div className="absolute inset-2 border border-lilac-300/10 rounded-xl pointer-events-none" />
+            <div className="absolute inset-3 border border-lilac-300/5 rounded-lg pointer-events-none" />
 
             {/* Top Logo Badge */}
             <div className="flex justify-between items-center relative z-10">
-              <span className="text-[7px] tracking-[0.3em] font-sans text-[#F2B8C0] uppercase font-bold">
+              <span className="text-[7px] tracking-[0.3em] font-sans text-lilac-300 uppercase font-bold">
                 SPIRIT AGENCY
               </span>
-              <Sparkles className="w-4 h-4 text-[#F2B8C0]/40 animate-pulse" />
+              <Sparkles className="w-4 h-4 text-lilac-300/40 animate-pulse" />
             </div>
 
             {/* Central Holy Cross Embossing (Gold Foil) */}
@@ -121,7 +121,7 @@ export const InteractiveBible3D: React.FC = () => {
                   </linearGradient>
                 </defs>
               </svg>
-              <h4 className="font-heading font-medium text-[#F2B8C0] uppercase tracking-[0.2em] text-sm mt-3">
+              <h4 className="font-heading font-medium text-lilac-300 uppercase tracking-[0.2em] text-sm mt-3">
                 SOTS
               </h4>
             </div>
@@ -135,7 +135,7 @@ export const InteractiveBible3D: React.FC = () => {
 
           {/* BACK COVER (facing away from viewer at Z = -15px) */}
           <div 
-            className="absolute inset-0 rounded-l-2xl border border-[#F2B8C0]/10 bg-[#080808]"
+            className="absolute inset-0 rounded-l-2xl border border-lilac-300/10 bg-[#080808]"
             style={{
               transform: 'translateZ(-15px) rotateY(180deg)',
               backfaceVisibility: 'hidden',
@@ -146,7 +146,7 @@ export const InteractiveBible3D: React.FC = () => {
 
           {/* SPINAL SPINE (Z connecting left edge of front and back) */}
           <div 
-            className="absolute bg-gradient-to-r from-[#0a0a0a] via-[#1c1c1c] to-[#050505] border-y border-l border-[#F2B8C0]/15"
+            className="absolute bg-gradient-to-r from-[#0a0a0a] via-[#1c1c1c] to-[#050505] border-y border-l border-lilac-300/15"
             style={{
               width: '30px',
               height: '100%',
@@ -160,14 +160,14 @@ export const InteractiveBible3D: React.FC = () => {
             {/* Spinal Horizontal Gold Bands */}
             <div className="h-full flex flex-col justify-around py-6 px-1">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-[2px] bg-gradient-to-r from-[#F2B8C0]/50 to-transparent w-full" />
+                <div key={i} className="h-[2px] bg-gradient-to-r from-lilac-300/50 to-transparent w-full" />
               ))}
             </div>
           </div>
 
           {/* RIGHT PAGES BLOCK (gilded leaf edge connecting right edge at Z coords) */}
           <div 
-            className="absolute bg-gradient-to-r from-[#e6ce9e] via-[#c2ab7c] to-[#F2B8C0]"
+            className="absolute bg-gradient-to-r from-[#e6ce9e] via-[#c2ab7c] to-lilac-300"
             style={{
               width: '30px',
               height: '97%',
@@ -180,14 +180,14 @@ export const InteractiveBible3D: React.FC = () => {
             {/* Page texture layers */}
             <div className="w-full h-full opacity-60 flex flex-col justify-between py-1">
               {[...Array(60)].map((_, i) => (
-                <div key={i} className="h-[1px] bg-[#0D0A22]/10 w-full" />
+                <div key={i} className="h-[1px] bg-night-950/10 w-full" />
               ))}
             </div>
           </div>
 
           {/* TOP PAGES BLOCK (gilded leaf edge connecting top edge at Z coords) */}
           <div 
-            className="absolute bg-gradient-to-b from-[#e6ce9e] via-[#c2ab7c] to-[#F2B8C0]"
+            className="absolute bg-gradient-to-b from-[#e6ce9e] via-[#c2ab7c] to-lilac-300"
             style={{
               width: '97%',
               height: '30px',
@@ -200,14 +200,14 @@ export const InteractiveBible3D: React.FC = () => {
             {/* Page lines */}
             <div className="w-full h-full opacity-60 flex justify-between px-1">
               {[...Array(40)].map((_, i) => (
-                <div key={i} className="w-[1px] bg-[#0D0A22]/10 h-full" />
+                <div key={i} className="w-[1px] bg-night-950/10 h-full" />
               ))}
             </div>
           </div>
 
           {/* BOTTOM PAGES BLOCK (gilded leaf edge connecting bottom edge at Z coords) */}
           <div 
-            className="absolute bg-gradient-to-t from-[#e6ce9e] via-[#c2ab7c] to-[#F2B8C0]"
+            className="absolute bg-gradient-to-t from-[#e6ce9e] via-[#c2ab7c] to-lilac-300"
             style={{
               width: '97%',
               height: '30px',
@@ -220,7 +220,7 @@ export const InteractiveBible3D: React.FC = () => {
             {/* Page lines */}
             <div className="w-full h-full opacity-60 flex justify-between px-1">
               {[...Array(40)].map((_, i) => (
-                <div key={i} className="w-[1px] bg-[#0D0A22]/10 h-full" />
+                <div key={i} className="w-[1px] bg-night-950/10 h-full" />
               ))}
             </div>
           </div>
@@ -230,7 +230,7 @@ export const InteractiveBible3D: React.FC = () => {
 
       {/* Floating Instructions Tooltip below the interactive item */}
       <div className="mt-8 flex items-center gap-2 text-[9px] font-sans tracking-[0.25em] text-white/30 uppercase">
-        <BookOpen className="w-3.5 h-3.5 text-[#F2B8C0]/60" />
+        <BookOpen className="w-3.5 h-3.5 text-lilac-300/60" />
         <span>Gently slide cursor over scripture</span>
       </div>
     </div>
