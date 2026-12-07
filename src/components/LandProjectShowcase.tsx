@@ -45,6 +45,10 @@ export const LandProjectShowcase: React.FC<LandProjectProps> = ({ onGive }) => {
             <img
               src="/nexuspic1.jpeg"
               alt="Rayfield Land Site - Opposite New Government House Complex, Jos"
+              width={1000}
+              height={550}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent lg:hidden"></div>

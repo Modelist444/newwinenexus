@@ -166,3 +166,32 @@ body {
   pointer-events: none;
 }
 
+/* Keyboard focus ring: visible on every link, button and form field.
+   Unlayered on purpose so it wins over Tailwind's outline-none on the inputs. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+/* The sermon play button fills a clipped thumbnail, so draw its ring inside */
+[id^="play-btn-"]:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Respect the visitor's "reduce motion" setting: no looping animations, no slow
+   transitions, and scroll-reveal content is simply shown. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+

@@ -18,6 +18,10 @@ export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPlay }) => {
         <img
           src={sermon.thumbnailUrl}
           alt={sermon.title}
+          width={320}
+          height={180}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
         />

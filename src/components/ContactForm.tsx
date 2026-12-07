@@ -219,10 +219,10 @@ export const ContactForm: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full bg-white text-black text-xs uppercase tracking-[0.2em] font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-[#F2B8C0] cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all duration-300"
+                className="w-full bg-white text-black text-xs uppercase tracking-[0.12em] whitespace-nowrap font-bold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-[#F2B8C0] cursor-pointer hover:shadow-lg active:scale-[0.98] transition-all duration-300"
                 id="contact-submit-button"
               >
-                Send Secure Transmission
+                Send Message
                 <Send className="w-4 h-4" />
               </button>
             </form>

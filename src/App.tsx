@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Flame,
   Play,
@@ -28,6 +28,7 @@ import {
   Users,
   ImageIcon
 } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
 import Gallery from './components/Gallery';
 
 import {
@@ -56,11 +57,39 @@ import { LandProjectShowcase } from './components/LandProjectShowcase';
 import SpiritualEncounterImage from './assets/images/spiritual_encounter_1782738842581.jpg';
 const SanctuaryImage = "/newwine-nexus1.jpeg";
 
+// Background video, resized by Cloudinary to 1280x720 (about 0.6 MB instead of the 50 MB 4K original).
+// The poster is the first frame of the same video, served by Cloudinary as a JPEG.
+const BG_VIDEO_URL = "https://res.cloudinary.com/dishitjng/video/upload/q_auto,w_1280,c_scale,vc_h264/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4";
+const BG_POSTER_URL = "https://res.cloudinary.com/dishitjng/video/upload/so_0,w_1280,c_scale,q_auto/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.jpg";
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<'all' | 'weekly' | 'special'>('all');
   const [selectedSermon, setSelectedSermon] = useState<Sermon | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const sermonCloseRef = useRef<HTMLButtonElement>(null);
+  // Visitor's "reduce motion" setting: no autoplaying background video, no smooth scrolling.
+  const prefersReducedMotion = useReducedMotion() ?? false;
+
+  // Sermon player: Esc closes it, the page behind stops scrolling, focus moves to the
+  // close button and returns to the button that opened the player.
+  useEffect(() => {
+    if (!selectedSermon) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    sermonCloseRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedSermon(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      root.style.overflow = previousOverflow;
+      opener?.focus?.();
+    };
+  }, [selectedSermon]);
 
   // Monitor scroll for capsule navigation transition
   useEffect(() => {
@@ -105,7 +134,7 @@ export default function App() {
       
       window.scrollTo({
         top: offsetPosition,
-        behavior: 'smooth'
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
       });
     }
     setMobileMenuOpen(false);
@@ -114,15 +143,15 @@ export default function App() {
   const getEmbedUrl = (url: string) => {
     if (url.includes('youtu.be/')) {
       const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}?autoplay=1`;
+      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
     }
     if (url.includes('watch?v=')) {
       const id = url.split('watch?v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${id}?autoplay=1`;
+      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
     }
     if (url.includes('live/')) {
       const id = url.split('live/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}?autoplay=1`;
+      return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
     }
     return url;
   };
@@ -142,13 +171,14 @@ export default function App() {
       <div className="fixed inset-0 -z-10 pointer-events-none bg-[#0D0A22]">
           {/* Base Layer: The moving Jesus video */}
           <video
-            autoPlay
+            autoPlay={!prefersReducedMotion}
             loop
             muted
             playsInline
+            poster={BG_POSTER_URL}
             className="absolute inset-0 w-full h-full object-cover opacity-35 filter brightness-[0.65] saturate-[0.75] scale-105"
           >
-            <source src="https://res.cloudinary.com/dishitjng/video/upload/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4" type="video/mp4" />
+            <source src={BG_VIDEO_URL} type="video/mp4" />
           </video>
 
           {/* Overlay Layer: Subtle backdrop texture blended into midnight indigo */}
@@ -279,7 +309,7 @@ export default function App() {
             <span>Faith · Prophecy · Miracles</span>
           </div>
 
-          <h2 className="font-heading font-medium text-4xl sm:text-6xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.95] max-w-4xl mx-auto flex flex-col items-center justify-center">
+          <h2 className="font-heading font-medium text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl text-white tracking-tight leading-[0.95] max-w-4xl mx-auto flex flex-col items-center justify-center">
             <LetterCascade text="New Wine School" />
             <LetterCascade text="of the Spirit" className="stroke-text transition-all duration-700 italic" />
           </h2>
@@ -337,6 +367,10 @@ export default function App() {
                 <img
                   src={SanctuaryImage}
                   alt="Minimalist Spiritual Sanctuary Exhibit"
+                  width={1080}
+                  height={1080}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover filter brightness-95 group-hover:scale-105 transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)]"
                 />
@@ -434,9 +468,6 @@ export default function App() {
       {/* 9. Footer */}
       <footer className="bg-[#0D0A22]/60 backdrop-blur-md text-white/40 py-12 sm:py-20 px-4 sm:px-6 md:px-12 border-t border-white/5 relative z-10 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-15 filter scale-105">
-            <source src="https://res.cloudinary.com/dishitjng/video/upload/v1782736449/2413852_Christ_Jesus_3840x2160_lblbvn.mp4" type="video/mp4" />
-          </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#0D0A22] via-[#0D0A22]/30 to-[#0D0A22]" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start text-left">
@@ -526,21 +557,27 @@ export default function App() {
             id="modal-sermon-backdrop"
           />
 
-          <div className="relative w-full max-w-4xl bg-zinc-950 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] z-10 space-y-4 sm:space-y-6">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sermon-modal-title"
+            className="relative w-full max-w-4xl bg-zinc-950 border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_35px_60px_-15px_rgba(0,0,0,0.9)] z-10 space-y-4 sm:space-y-6"
+          >
             <button
+              ref={sermonCloseRef}
               onClick={() => setSelectedSermon(null)}
-              className="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-[#F2B8C0] text-black hover:bg-white flex items-center justify-center cursor-pointer font-bold shadow-lg transition-transform hover:scale-105"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 w-10 h-10 rounded-full bg-[#F2B8C0] text-black hover:bg-white flex items-center justify-center cursor-pointer font-bold shadow-lg transition-transform hover:scale-105"
               aria-label="Close player"
               id="modal-sermon-close"
             >
               ✕
             </button>
 
-            <div className="text-left">
+            <div className="text-left pr-12">
               <span className="text-[10px] font-sans tracking-widest text-[#F2B8C0] block uppercase mb-1">
                 Apostolic Sermon Archive · {selectedSermon.date}
               </span>
-              <h3 className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight">
+              <h3 id="sermon-modal-title" className="font-heading font-medium text-white text-2xl sm:text-3xl tracking-tight">
                 {selectedSermon.title}
               </h3>
             </div>

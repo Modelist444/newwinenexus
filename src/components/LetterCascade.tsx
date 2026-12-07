@@ -6,6 +6,7 @@ import {
     motion,
     stagger,
     useAnimate,
+    useReducedMotion,
 } from "framer-motion";
 import { useCallback, useState } from "react";
 
@@ -43,9 +44,11 @@ export function LetterCascade({
 }: LetterCascadeProps) {
     const [scope, animate] = useAnimate();
     const [blocked, setBlocked] = useState(false);
+    const prefersReducedMotion = useReducedMotion();
 
     const trigger = useCallback(() => {
-        if (blocked) return;
+        // Visitors who ask for reduced motion keep the letters still.
+        if (blocked || prefersReducedMotion) return;
         setBlocked(true);
 
         const merge = (base: AnimationOptions): AnimationOptions => ({
@@ -107,6 +110,7 @@ export function LetterCascade({
         });
     }, [
         blocked,
+        prefersReducedMotion,
         animate,
         staggerDuration,
         staggerFrom,

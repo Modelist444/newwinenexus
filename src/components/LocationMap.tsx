@@ -47,7 +47,7 @@ export const LocationMap: React.FC = () => {
             href={mapsShareLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
+            className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs uppercase tracking-[0.12em] whitespace-nowrap font-sans font-bold py-4 px-5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
             id="beacon-map-link"
           >
             View Map Location
@@ -59,10 +59,10 @@ export const LocationMap: React.FC = () => {
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-white text-black hover:bg-[#F2B8C0] text-xs uppercase tracking-[0.15em] font-sans font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
+            className="flex-1 bg-white text-black hover:bg-[#F2B8C0] text-xs uppercase tracking-[0.12em] whitespace-nowrap font-sans font-bold py-4 px-5 rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
             id="live-gps-directions-btn"
           >
-            Get Live GPS Directions
+            Get Directions
             <Navigation className="w-4 h-4 fill-current" />
           </a>
         </div>
@@ -75,10 +75,10 @@ export const LocationMap: React.FC = () => {
           <div className="flex items-center justify-between w-full relative z-10">
             <div className="flex items-center gap-2">
               <Compass className="w-4 h-4 text-[#F2B8C0] animate-spin" style={{ animationDuration: '6s' }} />
-              <span className="text-[9px] tracking-widest font-sans font-bold text-white/40 uppercase">LIVE DIRECTIONAL PORTAL</span>
+              <span className="text-[9px] tracking-widest font-sans font-bold text-white/40 uppercase">Nexus Centre · Little Rayfield, Jos</span>
             </div>
             <div className="text-[9px] tracking-widest font-mono text-[#F2B8C0] uppercase px-3 py-1 bg-[#F2B8C0]/5 border border-[#F2B8C0]/15 rounded-full">
-              GPS Navigation Active
+              Illustration
             </div>
           </div>
 
@@ -102,7 +102,7 @@ export const LocationMap: React.FC = () => {
               <g transform="translate(80, 180)">
                 <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
                 <circle cx="0" cy="0" r="12" fill="none" stroke="#FFFFFF" strokeWidth="1.5" className="animate-ping" style={{ animationDuration: '2s' }} />
-                <text x="0" y="22" textAnchor="middle" fill="rgba(255, 255, 255, 0.5)" className="text-[8px] font-sans font-bold">YOUR LOCATION</text>
+                <text x="0" y="22" textAnchor="middle" fill="rgba(255, 255, 255, 0.5)" className="text-[8px] font-sans font-bold">START</text>
               </g>
 
               {/* Target location pin */}
@@ -116,8 +116,8 @@ export const LocationMap: React.FC = () => {
 
           {/* Map bottom specs */}
           <div className="flex flex-wrap items-center justify-between w-full relative z-10 text-[9px] font-sans tracking-widest text-white/30 uppercase border-t border-white/5 pt-4 gap-2">
-            <span>COORDINATE DESTINATION: JOS, NIGERIA</span>
-            <span>MOBILE GPS ENABLED</span>
+            <span>9.8315° N, 8.8924° E</span>
+            <span>Tap Get Directions for your route</span>
           </div>
         </div>
       </div>
