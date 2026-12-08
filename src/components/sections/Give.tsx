@@ -3,6 +3,7 @@ import { Check, Copy, Download, Mail, ShieldCheck } from 'lucide-react';
 import { ACCOUNT_NAME, BANK_ACCOUNTS } from '../../data/churchData';
 import { hallFromGallery } from '../../data/photos';
 import { SITE } from '../../data/site';
+import { track } from '../../lib/analytics';
 import { REGIONS, guessRegion, type Region } from '../../lib/region';
 import type { GivingAccount } from '../../types';
 import { Photo } from '../ui/Photo';
@@ -41,13 +42,14 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /** Copy, with two moments: the light pours across the row (1.2 s), the button says Copied a little longer. */
-function useCopy(value: string) {
+function useCopy(value: string, what: string) {
   const [copied, setCopied] = useState(false);
   const [pour, setPour] = useState(false);
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
   const copy = async () => {
     if (!(await copyText(value))) return;
+    track('give_copy', { account: what });
     timers.current.forEach(window.clearTimeout);
     setCopied(true);
     setPour(true);
@@ -101,7 +103,7 @@ function Pour({ on }: { on: boolean }) {
 
 /** A featured account: bank as heading, the number large and grouped, Copy beside it. */
 function FeaturedRow({ account }: { account: GivingAccount }) {
-  const { copied, pour, copy } = useCopy(account.value);
+  const { copied, pour, copy } = useCopy(account.value, account.id);
   const label = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
   const isEmail = account.value.includes('@');
   return (
@@ -140,7 +142,7 @@ function FeaturedRow({ account }: { account: GivingAccount }) {
 
 /** A compact reference row for "All accounts". */
 function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove: boolean }) {
-  const { copied, pour, copy } = useCopy(account.value);
+  const { copied, pour, copy } = useCopy(account.value, account.id);
   const label = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
   const isEmail = account.value.includes('@');
   return (
@@ -164,7 +166,7 @@ function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove
 
 /** The account name, with its own Copy: the field people most often get wrong. */
 function AccountName() {
-  const { copied, pour, copy } = useCopy(ACCOUNT_NAME);
+  const { copied, pour, copy } = useCopy(ACCOUNT_NAME, 'account-name');
   return (
     <div className="relative overflow-hidden px-5 pb-6 sm:px-8">
       <Pour on={pour} />

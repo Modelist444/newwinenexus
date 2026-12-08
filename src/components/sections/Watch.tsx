@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { BookOpen, Facebook, Headphones, Play, Search, Youtube } from 'lucide-react';
 import { SITE } from '../../data/site';
+import { track } from '../../lib/analytics';
 import { SERMONS, sermonThumbnail, type Sermon } from '../../data/sermons';
 import { band } from '../../data/photos';
 import { Modal } from '../ui/Modal';
@@ -31,7 +32,14 @@ function LatestUploads() {
             className="absolute inset-0 h-full w-full border-0"
           />
         ) : (
-          <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0 block text-left">
+          <button
+            type="button"
+            onClick={() => {
+              track('video_play', { video: 'latest' });
+              setLoaded(true);
+            }}
+            className="group absolute inset-0 block text-left"
+          >
             <Photo
               photo={band}
               variant="duo"

@@ -1,12 +1,17 @@
 {
+  "id": "/",
   "name": "New Wine School of the Spirit",
   "short_name": "New Wine SOTS",
+  "description": "New Wine School of the Spirit, Jos, Plateau State, Nigeria: meeting times, directions, giving and teachings.",
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
-    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ],
   "theme_color": "#0d0512",
   "background_color": "#0d0512",
   "display": "standalone",
+  "scope": "/",
   "start_url": "/"
 }

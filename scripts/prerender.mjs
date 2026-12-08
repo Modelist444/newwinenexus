@@ -8,6 +8,9 @@
 //    The page is readable without it (in-page links work natively), so on a slow connection the fonts and the
 //    hero photo get the bandwidth first; the script then hydrates the page. Fallbacks: a 3 s timer (a tab
 //    opened in the background never paints) and, without Paint Timing, the next frame.
+// 5. Writes dist/sw.js: the offline worker, or, with SITE.offline off, the worker that removes itself (the kill
+//    switch; see src/lib/serviceWorker.ts). Its version is a hash of the finished page, so each deploy replaces it.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +20,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
 // 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
@@ -44,6 +47,10 @@ html = html.replace(
 );
 
 fs.writeFileSync(indexPath, html);
+
+// 5. The service worker
+const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(dist, 'sw.js'), serviceWorker(version));
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
 

@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import { Play } from 'lucide-react';
 import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
+import { track } from '../../lib/analytics';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -66,7 +67,11 @@ function StoryRing({ count }: { count: number }) {
  * on hover); a story opens full screen in true colour (StoryViewer). Below them, a film when SITE.film is set.
  */
 export function Gallery() {
-  const [open, setOpen] = useState<{ story: Story; start: number } | null>(null);
+  const [open, setOpenState] = useState<{ story: Story; start: number } | null>(null);
+  const setOpen = (next: { story: Story; start: number } | null) => {
+    if (next) track('story_open', { story: next.story.id, photo: next.start + 1 });
+    setOpenState(next);
+  };
 
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16 bg-ink-950">
@@ -181,7 +186,13 @@ function Film() {
               className="absolute inset-0 h-full w-full"
             />
           ) : (
-            <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play the film: ${label}`}>
+            <button
+              type="button"
+              onClick={() => {
+                track('video_play', { video: 'film' });
+                setPlaying(true);
+              }}
+              className="group absolute inset-0" aria-label={`Play the film: ${label}`}>
               <img
                 src={`https://i.ytimg.com/vi/${encodeURIComponent(youtubeId)}/hqdefault.jpg`}
                 alt=""

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
 import { prayerHandsPurple } from '../../data/photos';
 import { SITE, whatsappLink } from '../../data/site';
+import { track } from '../../lib/analytics';
 import { Photo } from '../ui/Photo';
 
 const TOPICS = ['Prayer request', 'Question', 'Testimony', 'Planning a visit', 'Something else'] as const;
@@ -59,6 +60,7 @@ export function PrayerForm() {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    track('message_send', { via: CAN_SEND ? 'form' : 'email', topic: fields.topic });
     if (!CAN_SEND) {
       // No form service yet: hand the message to the visitor's email app instead. Never claim it was sent.
       window.location.href = mailtoHref(fields);
@@ -194,7 +196,13 @@ export function PrayerForm() {
           {state === 'sending' ? 'Sending…' : CAN_SEND ? (isPrayer ? 'Send prayer request' : 'Send message') : 'Email us'}
         </button>
         {whatsapp && (
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track('message_send', { via: 'whatsapp', topic: fields.topic })}
+            className="btn btn-secondary"
+          >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Send on WhatsApp
           </a>

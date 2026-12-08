@@ -139,6 +139,20 @@ export const SITE = {
     youtubeId: '' as string,
     title: '' as string,
   },
+
+  /**
+   * Offline support and "Add to Home Screen" (a service worker, public path /sw.js, written by the build).
+   * The kill switch: set to false and deploy. Every visitor's browser then removes the worker and its saved
+   * files on their next visit, and the site behaves exactly as if it had never been installed.
+   */
+  offline: true as boolean,
+
+  /**
+   * Visit statistics: off. To turn on, set the address of a collector that accepts a small JSON POST
+   * ({ event, props, path }). Nothing is sent, loaded or stored while this is empty, and nothing is ever sent
+   * for a visitor whose browser asks not to be tracked (Do Not Track or Global Privacy Control).
+   */
+  analyticsEndpoint: '' as string,
 } as const;
 
 /** "09:30" -> "9:30 AM" */

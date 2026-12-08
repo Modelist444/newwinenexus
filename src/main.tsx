@@ -2,6 +2,8 @@ import { startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Root } from './Root.tsx';
 import { renderAllSections } from './lib/scroll';
+import { startAnalytics } from './lib/analytics';
+import { setUpOffline } from './lib/pwa';
 import './index.css';
 
 const container = document.getElementById('root')!;
@@ -20,3 +22,7 @@ if (container.hasChildNodes()) {
 } else {
   createRoot(container).render(<Root />);
 }
+
+// Extras that wait for an idle moment, and analytics, which stays off until SITE.analyticsEndpoint is set
+setUpOffline();
+startAnalytics();
