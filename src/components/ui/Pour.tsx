@@ -60,6 +60,7 @@ function CursorLight() {
     let frame = 0;
     let shown = false;
     let paper = false;
+    let overPhoto = false;
     const step = () => {
       // Ease towards the pointer so the light trails it a little, like something poured
       x += (tx - x) * 0.2;
@@ -71,6 +72,12 @@ function CursorLight() {
       if (onPaper !== paper) {
         paper = onPaper;
         el.classList.toggle('on-paper', paper);
+      }
+      // ...and steps aside over photos, so it never washes a face
+      const onPhoto = !!under?.closest('picture, [data-photo]');
+      if (onPhoto !== overPhoto) {
+        overPhoto = onPhoto;
+        el.classList.toggle('over-photo', overPhoto);
       }
       frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
     };

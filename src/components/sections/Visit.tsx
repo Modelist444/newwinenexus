@@ -72,7 +72,7 @@ function DeferredMap() {
 export function Visit() {
   const whatsapp = whatsappLink();
   return (
-    <section id="visit" aria-labelledby="visit-title" className="theme-plum section-y scroll-mt-16">
+    <section id="visit" aria-labelledby="visit-title" className="theme-dark section-y scroll-mt-16">
       <div className="container-x">
         <Reveal>
           <SectionHeading

@@ -256,10 +256,9 @@ export function Gatherings() {
               <li key={meeting.id} className={`group border-b rule py-10 md:py-14 ${i === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'}`}>
                 <Reveal delay={i * 0.1} className="h-full">
                   <article aria-labelledby={`${meeting.id}-title`} className="flex h-full flex-col">
-                    <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-card">
+                    <div className="frame mb-8 aspect-[16/10] overflow-hidden rounded-card">
                       <Photo
                         photo={MEETING_PHOTO[meeting.id as keyof typeof MEETING_PHOTO]}
-                        variant="duo"
                         sizes="(min-width: 768px) 45vw, 100vw"
                         className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"
                       />

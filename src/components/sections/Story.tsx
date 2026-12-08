@@ -143,7 +143,7 @@ function useDrift(section: RefObject<HTMLElement | null>, layer: RefObject<HTMLD
  * The story in three chapters: who we are, what we do, why it matters.
  * Large screens: the photo is pinned beside the words and changes as each chapter reaches the middle of the screen,
  * with a rail of light filling chapter by chapter. Small screens: each chapter carries its own photo, joined by a
- * thread of light down the left edge. Photos are graded to the logo in the files (the "duo" exports).
+ * thread of light down the left edge. Photos are shown in their true colour.
  */
 export function Story() {
   const { refs, active } = useActiveChapter(CHAPTERS.length);
@@ -156,8 +156,7 @@ export function Story() {
       ref={section}
       id="about"
       aria-labelledby="about-title"
-      className="theme-photo light relative scroll-mt-16 max-lg:[--light-strength:0]"
-      style={{ '--lx': '12%', '--ly': '8%' } as CSSProperties}
+      className="theme-photo relative scroll-mt-16"
     >
       <h2 id="about-title" className="sr-only">
         About us
@@ -169,12 +168,13 @@ export function Story() {
             <div ref={drift} className="absolute inset-0 scale-110 will-change-transform">
               {CHAPTERS.map((c, i) => (
                 <div key={c.n} aria-hidden="true" className={`story-photo absolute inset-0 ${i === active ? 'is-active' : ''}`}>
-                  <Photo photo={c.photo} variant="duo" sizes="50vw" decorative focal={c.pinFocal} className="h-full w-full object-cover" />
+                  <Photo photo={c.photo} sizes="165vh" decorative focal={c.pinFocal} className="h-full w-full object-cover" />
                 </div>
               ))}
             </div>
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-ink-950" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/40" />
+            {/* Only edges: a short fade into the words' column, and a low scrim under the chapter rail */}
+            <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/5 bg-gradient-to-r from-transparent to-ink-950" />
+            <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-1/3" />
 
             {/* The chapter's numeral in outline, cross-fading with the photo */}
             {CHAPTERS.map((c, i) => (
@@ -234,8 +234,8 @@ export function Story() {
               </span>
               {/* Small screens: the chapter's own photo */}
               <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:hidden">
-                <Photo photo={c.photo} variant="duo" sizes="100vw" className="h-full w-full object-cover" />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent" />
+                <Photo photo={c.photo} sizes="100vw" className="h-full w-full object-cover" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink-950 to-transparent" />
               </div>
 
               <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-24 xl:px-24">

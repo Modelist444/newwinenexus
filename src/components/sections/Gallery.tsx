@@ -99,17 +99,16 @@ export function Gallery() {
                   type="button"
                   {...preload}
                   onClick={() => setOpen({ story: s, start: 0 })}
-                  className="group relative block aspect-[4/5] w-full overflow-hidden rounded-card text-left shadow-[var(--shadow-e3)] sm:aspect-[5/6] lg:aspect-[5/4]"
+                  className="frame group block aspect-[4/5] w-full overflow-hidden rounded-card text-left sm:aspect-[5/6] lg:aspect-[5/4]"
                   aria-label={`Open the story: ${s.title}, ${s.photos.length} photos`}
                 >
                   <Photo
                     photo={s.cover}
-                    sizes="(min-width: 768px) 46vw, 100vw"
+                    sizes="(min-width: 1024px) 56vw, (min-width: 768px) 84vw, 190vw"
                     decorative
                     className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
-                  <span aria-hidden="true" className="grade absolute inset-0 opacity-50" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/25 to-ink-950/10" />
+                  <span aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
                   <StoryRing count={s.photos.length} />
                   <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                     <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">
@@ -135,11 +134,7 @@ export function Gallery() {
                         className="group relative block aspect-square w-full overflow-hidden rounded-panel"
                         aria-label={`Open ${s.title} at photo ${i + 2}: ${p.alt}`}
                       >
-                        <Photo photo={p} sizes="(min-width: 768px) 9vw, 20vw" decorative className="h-full w-full object-cover" />
-                        <span
-                          aria-hidden="true"
-                          className="grade absolute inset-0 opacity-50 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0"
-                        />
+                        <Photo photo={p} sizes="(min-width: 768px) 14vw, 30vw" decorative className="h-full w-full object-cover" />
                       </button>
                     </li>
                   ))}
@@ -198,7 +193,7 @@ function Film() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover opacity-80 transition-opacity duration-500 group-hover:opacity-100"
+                className="h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.02]"
               />
               <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
                 <span className="grid h-24 w-24 place-items-center rounded-full border border-champagne-300/80 shadow-[0_0_40px_rgb(254_218_182/0.35)] transition-transform duration-500 group-hover:scale-110 sm:h-32 sm:w-32">

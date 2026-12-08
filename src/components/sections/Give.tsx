@@ -324,7 +324,6 @@ export function Give() {
             <div className="relative min-h-60">
               <Photo
                 photo={hallFromGallery}
-                variant="duo"
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 className="absolute inset-0 h-full w-full object-cover"
               />

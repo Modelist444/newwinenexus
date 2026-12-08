@@ -18,21 +18,47 @@ Every colour comes from the official logo: a white mark lit by a warm glow on de
 
 | Role | Token | Hex | Use |
 |---|---|---|---|
-| Ink | `ink-900` | `#120613` | The darkest field; page base, footer |
-| Ink deep | `ink-950` | `#0c040d` | Photo sections, overlays |
-| Plum 1 | `plum-1` | `#210829` | The logo's dominant purple; dark surfaces |
-| Plum 2 | `plum-2` | `#2e0d36` | Raised surfaces on plum |
-| Plum 3 | `plum-3` | `#400c3c` | The logo's magenta purple; duotone shadows |
-| Plum 4 | `plum-4` | `#5a1a52` | Light in plum gradients |
+| Ink | `ink-900` | `#120613` | The darkest field; deep ink sections, footer |
+| Ink deep | `ink-950` | `#0c040d` | Photo sections |
+| Raised ink | `ink-750` / `ink-700` | `#18121b` / `#211a25` | Cards and panels on deep ink (near neutral) |
+| Plum 1 | `plum-1` | `#210829` | The logo's dominant purple; the one plum panel (Partner with us) |
+| Plum 2 | `plum-2` | `#2e0d36` | Raised surfaces inside that panel |
+| Plum 3 | `plum-3` | `#400c3c` | The logo's magenta purple; key buttons on ivory, focus rings on ivory |
+| Plum 4 | `plum-4` | `#5a1a52` | Hover of key buttons; link underlines on ivory |
 | Lilac | `lilac-100` to `lilac-300` | `#f6eefb` to `#d9bfea` | Text on dark, the cool rim light |
 | Champagne | `champagne-300` / `400` | `#f3d6b0` / `#e6bf8f` | The accent: one light, used sparingly |
 | Champagne text | `champagne-700` | `#84552a` | Accent text on ivory (meets AA) |
 | Ivory | `ivory-50` to `ivory-300` | `#fdfaf5` to `#e1d3bf` | Paper sections: gatherings, giving, prayer |
 | Wine | `wine-500` | `#a1213c` | Errors only |
 
+### What purple is for, and what it is not for
+
+Purple is the ministry's signature, so it is kept rare enough to mean something.
+
+Purple is for:
+
+- the logo;
+- key buttons on ivory (`btn-primary` inside `theme-paper`) and their hover;
+- link underlines (plum on ivory, lilac on ink) and focus rings (plum on ivory, lilac on ink);
+- one signature panel: Partner with us in Give (`theme-plum`);
+- the plum glow behind framed photos (`.frame`), and small details: the cursor light's rim, rules.
+
+Purple is not for:
+
+- section backgrounds (no section is plum; sections are ivory, sand, deep ink or a photo);
+- cards and panels on dark (they are raised ink, `ink-750` / `ink-700`);
+- anything laid over a photo: no duotone, no colour blend, no tinted gradient, no opacity on a photo.
+
+### Section rhythm
+
+From the top: photo (hero), deep ink with photos (about), the full-bleed statement photo, ivory (gatherings),
+deep ink with a full-bleed photo (plan your visit), sand (watch), deep ink (gallery), ivory (give, with the one plum
+panel), deep ink (visit and contact), ink (footer). Two sections of the same field never sit side by side unless a
+photo separates them.
+
 Rules:
 
-- Purple is the ministry's colour. Plum carries the page; ivory gives it air; champagne is the light.
+- Ivory gives the page air, deep ink gives it depth, photos carry it; champagne is the light and purple the signature.
 - Champagne is an accent, never a fill for large areas. One champagne thing per view.
 - Muted text is always tinted (`mist` on dark, `dusk` on ivory), never flat grey.
 - Contrast: body text AA on every surface (checked in the acceptance pass).
@@ -80,10 +106,10 @@ Content sits in `.container-x` (max 80 rem, 20 to 48 px gutters).
 
 ## Light
 
-The logo is lit, so the site is lit. Sections take a champagne pool from one corner and a cooler lilac rim
-from the opposite one (`.light`, move it with `--lx` and `--ly`). A hairline of the same light marks edges
-(`.light-rule`). On capable devices a slow light leak drifts over photos (`.light-leak`, transform only).
-No full-page noise, no blur on every card.
+The logo is lit, so the site is lit, but never through a photo. Dark cards take a champagne pool from one corner
+and a cooler lilac rim from the opposite one (`.light`, move it with `--lx` and `--ly`). A hairline of the same
+light marks edges (`.light-rule`), and framed photos get a champagne hairline at the edge and a plum glow behind
+(`.frame`). The cursor light steps aside over photos. No grain, no light leaks, no full-page noise.
 
 ## Motion
 
@@ -92,13 +118,17 @@ No full-page noise, no blur on every card.
   accessible).
 - Transform and opacity only. Nothing animates layout.
 - Reduced motion: every animation stops; content is simply there.
-- Tiers: `tier-full` gets the opening, the cursor light and the drifting light; `tier-lite` (slow connection,
+- Tiers: `tier-full` gets the opening and the cursor light; `tier-lite` (slow connection,
   Save-Data, low memory, reduced motion) gets a calm, fast page with the same content.
 
 ## Photography
 
 - Real people from the ministry's own gatherings only (`src/data/photos.ts`). No stock.
-- Graded toward the palette: plum shadows, champagne highlights (duotone in the hero).
+- True colour, always: natural skin tones, sharp, full contrast. Exported from the originals in sRGB with a light,
+  halo-free sharpen (see docs/notes/photo-pipeline.md). No duotone, grade, tint, blend mode, filter or opacity on a
+  photo, in the files or in CSS.
+- Where words sit on a photo, use a scrim of neutral deep ink (`.scrim-b`, `.hero-scrim`) only under the words,
+  as low and soft as they allow. Better still, set the words over a clean dark area of the photo.
 - Never name anyone in alt text or captions. Describe what is happening.
 - No event stamps or burned-in text. No identifiable children without the ministry's approval.
 

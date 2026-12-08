@@ -117,7 +117,6 @@ export function PrayerForm() {
         <div className="relative -mx-6 -mt-6 mb-8 aspect-[16/9] overflow-hidden sm:-mx-10 sm:-mt-10 sm:mb-10">
           <Photo
             photo={prayerHandsPurple}
-            variant="duo"
             sizes="(min-width: 1024px) 34vw, 100vw"
             decorative
             className="absolute inset-0 h-full w-full object-cover"

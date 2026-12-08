@@ -7,7 +7,8 @@ const srcset = (id: string, format: 'avif' | 'webp') =>
 /**
  * A ministry photo from src/data/photos.ts: AVIF first (400 to 2400 px), WebP fallback (400 to 1600 px),
  * width and height for layout, the focal point as object-position, and the tiny blurred preview behind it
- * while it loads. `priority` is for the one photo that is part of the first paint (the hero).
+ * while it loads. `priority` is for the one photo that is part of the first paint (the hero). Photos are always
+ * shown in their true colour: no tint, blend or opacity is ever put on them (see docs/brand.md).
  */
 export function Photo({
   photo,
@@ -17,7 +18,6 @@ export function Photo({
   priority = false,
   decorative = false,
   focal,
-  variant,
 }: {
   photo: PhotoData;
   /** The sizes attribute: how wide the photo is shown, e.g. "(min-width: 1024px) 50vw, 100vw" */
@@ -29,11 +29,9 @@ export function Photo({
   decorative?: boolean;
   /** Override the stored focal point, in percent */
   focal?: readonly [number, number];
-  /** A graded version exported beside the original, e.g. "duo" for <id>-duo-<width> (the hero's brand duotone) */
-  variant?: 'duo';
 }) {
   const [x, y] = focal ?? photo.focal;
-  const id = variant ? `${photo.id}-${variant}` : photo.id;
+  const id = photo.id;
   return (
     <picture>
       <source type="image/avif" srcSet={srcset(id, 'avif')} sizes={sizes} />

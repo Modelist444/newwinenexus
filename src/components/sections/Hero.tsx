@@ -63,13 +63,12 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="theme-photo relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
-      {/* The photo, graded to the logo in the files themselves (ink shadows, plum midtones, champagne highlights) */}
+      {/* The photo in its true colour: nothing is laid over it but the small scrims the words need */}
       <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden bg-ink-950">
         <div ref={photo} className="absolute inset-0 will-change-transform">
           <Photo
             photo={handsRaised}
-            variant="duo"
-            sizes="100vw"
+            sizes="(orientation: portrait) 175vh, 100vw"
             priority
             decorative
             style={{ objectPosition: undefined }}
@@ -78,22 +77,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Depth: ink from the lower left for the words, ink at the top for the header, a champagne pool over the hands.
-          Phones get a lighter top so the photo still reads above the words. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(110%_58%_at_0%_100%,rgb(12_4_13/0.9)_24%,transparent_72%),linear-gradient(180deg,rgb(12_4_13/0.35)_0%,rgb(12_4_13/0.08)_30%,rgb(12_4_13/0.35)_60%,rgb(12_4_13/0.9)_100%)] sm:hidden"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden sm:block bg-[radial-gradient(110%_80%_at_0%_100%,rgb(12_4_13/0.95)_20%,transparent_70%),linear-gradient(180deg,rgb(12_4_13/0.6)_0%,rgb(12_4_13/0.05)_34%,rgb(12_4_13/0.88)_100%)]"
-      />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(38%_34%_at_70%_22%,rgb(254_218_182/0.16),transparent_70%)]" />
-      {/* One drifting light over the hands (capable devices only) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <span className="light-leak left-[50%] top-[2%] h-[44vmax] w-[44vmax]" />
-      </div>
-      <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 -z-10" />
+      {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
+          headline in the lower left. The faces and hands stay clean. */}
+      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
 
       <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-24 sm:pt-28 lg:pb-12 lg:pt-32">
         <p className="hero-fade eyebrow is-lit" style={delay(0)}>

@@ -38,16 +38,15 @@ function LatestUploads() {
               track('video_play', { video: 'latest' });
               setLoaded(true);
             }}
-            className="group absolute inset-0 block text-left"
+            className="theme-dark group absolute inset-0 block text-left"
           >
             <Photo
               photo={band}
-              variant="duo"
               sizes="(min-width: 1024px) 60vw, 100vw"
               decorative
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-plum-1/30" />
+            <span aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
@@ -134,7 +133,7 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
       </div>
     </>
   );
-  const cls = 'surface-1 block h-full w-full overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-lilac-300/30';
+  const cls = 'surface-1 block h-full w-full overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-line-strong';
   return isLink ? (
     <a href={sermon.source} target="_blank" rel="noopener noreferrer" className={cls}>
       {body}
@@ -173,7 +172,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Title, speaker or scripture"
-              className="h-12 w-full rounded-full border border-lilac-300/20 bg-ink-900/80 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
+              className="h-12 w-full rounded-full border border-line-strong bg-surface-1 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
         </label>
@@ -183,7 +182,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
             <select
               value={series}
               onChange={(e) => setSeries(e.target.value)}
-              className="h-12 w-full rounded-full border border-lilac-300/20 bg-ink-900/80 px-4 text-fg-strong"
+              className="h-12 w-full rounded-full border border-line-strong bg-surface-1 px-4 text-fg-strong"
             >
               <option value="">All series</option>
               {allSeries.map((s) => (
@@ -251,7 +250,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 export function Watch() {
   const empty = SERMONS.length === 0;
   return (
-    <section id="watch" aria-labelledby="watch-title" className="theme-plum section-y scroll-mt-16">
+    <section id="watch" aria-labelledby="watch-title" className="theme-paper section-y scroll-mt-16 !bg-ivory-200">
       <div className="container-x">
         <Reveal>
           <SectionHeading

@@ -23,7 +23,7 @@ function Step({ n, title, children, delay = 0 }: { n: string; title: string; chi
 export function PlanVisit() {
   const enquiries = SITE.phones[0];
   return (
-    <section id="plan-visit" aria-labelledby="plan-visit-title" className="theme-plum section-y scroll-mt-16">
+    <section id="plan-visit" aria-labelledby="plan-visit-title" className="theme-dark section-y scroll-mt-16">
       <div className="container-x">
         <Reveal>
           <SectionHeading
@@ -45,16 +45,14 @@ export function PlanVisit() {
 
         {/* A full hall in worship: what a first visit looks like */}
         <Reveal className="mt-12 lg:mt-16">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-card shadow-[var(--shadow-e3)] sm:aspect-[21/9]">
+          <div className="frame aspect-[16/9] overflow-hidden rounded-card sm:aspect-[21/9]">
             <Photo
               photo={fullHall}
-              variant="duo"
               sizes="(min-width: 1280px) 1200px, 100vw"
               decorative
               className="absolute inset-0 h-full w-full object-cover"
               focal={[50, 60]}
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-plum-1/50 to-transparent" />
           </div>
         </Reveal>
 
