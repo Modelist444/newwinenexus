@@ -43,19 +43,22 @@ export function PlanVisit() {
           </SectionHeading>
         </Reveal>
 
-        {/* A full hall in worship: what a first visit looks like */}
-        <Reveal className="mt-12 lg:mt-16">
-          <div className="frame aspect-[16/9] overflow-hidden rounded-card sm:aspect-[21/9]">
-            <Photo
-              photo={fullHall}
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              decorative
-              className="absolute inset-0 h-full w-full object-cover"
-              focal={[50, 60]}
-            />
-          </div>
-        </Reveal>
+      </div>
 
+      {/* A full hall in worship, edge to edge: what a first visit looks like. Nothing on it but a hairline of light. */}
+      <div className="relative mt-12 aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:mt-16 lg:aspect-[21/9]">
+        <Photo
+          photo={fullHall}
+          sizes="100vw"
+          decorative
+          className="absolute inset-0 h-full w-full object-cover"
+          focal={[46, 58]}
+        />
+        <div aria-hidden="true" className="light-rule absolute inset-x-0 top-0" />
+        <div aria-hidden="true" className="light-rule absolute inset-x-0 bottom-0" />
+      </div>
+
+      <div className="container-x">
         <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           <Step n="01" title="What to expect">
               <p>

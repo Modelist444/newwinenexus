@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
-import { prayerHandsPurple } from '../../data/photos';
+import { eyesClosed } from '../../data/photos';
 import { SITE, whatsappLink } from '../../data/site';
 import { track } from '../../lib/analytics';
 import { Photo } from '../ui/Photo';
@@ -116,13 +116,13 @@ export function PrayerForm() {
       <div className="border-b border-line bg-ivory-100 p-6 sm:p-10 lg:border-b-0 lg:border-r">
         <div className="relative -mx-6 -mt-6 mb-8 aspect-[16/9] overflow-hidden sm:-mx-10 sm:-mt-10 sm:mb-10">
           <Photo
-            photo={prayerHandsPurple}
+            photo={eyesClosed}
             sizes="(min-width: 1024px) 34vw, 100vw"
             decorative
             className="absolute inset-0 h-full w-full object-cover"
-            focal={[50, 0]}
+            focal={[50, 35]}
           />
-          {/* The raised hands reach up to the thread of light along the top edge */}
+          {/* A worshipper in prayer, under the thread of light along the top edge */}
           <div aria-hidden="true" className="light-rule absolute inset-x-0 top-0" />
         </div>
         <p className="eyebrow">Prayer and messages</p>

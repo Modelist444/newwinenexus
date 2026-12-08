@@ -556,6 +556,23 @@ html.cv-off #main > section:not(#top) {
   transform: none;
 }
 /* The serif word sits slightly larger so it matches Clash's x-height */
+/* The slogan, full bleed: the largest words on the page after the hero */
+.statement-words {
+  font-size: clamp(3.25rem, 15vw, 6rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+.statement-words em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .statement-words {
+    font-size: clamp(5rem, 7.2vw, 8.5rem);
+  }
+}
 .story-title em {
   font-size: 1.08em;
 }
