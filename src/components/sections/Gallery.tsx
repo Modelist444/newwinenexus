@@ -3,14 +3,13 @@ import { Play } from 'lucide-react';
 import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
 import { track } from '../../lib/analytics';
-import { Photo } from '../ui/Photo';
+import { Prints } from '../ui/Prints';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 // The full-screen viewer is its own chunk: fetched when a visitor points at, focuses or taps a story, not with the page
 const loadViewer = () => import('../ui/StoryViewer');
 const StoryViewer = lazy(() => loadViewer().then((m) => ({ default: m.StoryViewer })));
-const preload = { onPointerEnter: loadViewer, onPointerDown: loadViewer, onFocus: loadViewer };
 
 type Story = { id: string; title: string; when: string; cover: PhotoData; photos: readonly PhotoData[] };
 
@@ -26,9 +25,6 @@ const STORIES: Story[] = [
   story('inwas', EVENTS.inwas, purpleBanner, GALLERY_INWAS),
   story('graduation', EVENTS.graduation, rowsOfGraduates, GALLERY_GRADUATION),
 ];
-
-/** How many photos the strip under each cover shows (after the cover); each opens the story at that photo. */
-const STRIP = 5;
 
 /** The story mark: the logo's ring, broken into one segment per photo, round the number of photos. */
 function StoryRing({ count }: { count: number }) {
@@ -63,8 +59,8 @@ function StoryRing({ count }: { count: number }) {
 }
 
 /**
- * The gallery as two stories, one per gathering. Covers and strips carry a light brand grade (true colour comes back
- * on hover); a story opens full screen in true colour (StoryViewer). Below them, a film when SITE.film is set.
+ * The gallery as two stories, one per gathering, each a pile of prints in true colour: flick the top print aside for
+ * the next, or open the story full screen (StoryViewer). Below them, a film when SITE.film is set.
  */
 export function Gallery() {
   const [open, setOpenState] = useState<{ story: Story; start: number } | null>(null);
@@ -95,20 +91,14 @@ export function Gallery() {
           {STORIES.map((s, n) => (
             <Reveal key={s.id} delay={n * 0.1}>
               <article aria-labelledby={`story-${s.id}-title`}>
-                <button
-                  type="button"
-                  {...preload}
-                  onClick={() => setOpen({ story: s, start: 0 })}
-                  className="frame group block aspect-[4/5] w-full overflow-hidden rounded-card text-left sm:aspect-[5/6] lg:aspect-[5/4]"
-                  aria-label={`Open the story: ${s.title}, ${s.photos.length} photos`}
+                <Prints
+                  title={s.title}
+                  photos={s.photos}
+                  sizes="(min-width: 1024px) 56vw, (min-width: 768px) 84vw, 190vw"
+                  label={(i) => `Open the story: ${s.title}, ${s.photos.length} photos${i ? `, at photo ${i + 1}` : ''}`}
+                  onOpen={(i) => setOpen({ story: s, start: i })}
+                  onIntent={loadViewer}
                 >
-                  <Photo
-                    photo={s.cover}
-                    sizes="(min-width: 1024px) 56vw, (min-width: 768px) 84vw, 190vw"
-                    decorative
-                    className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.04]"
-                  />
-                  <span aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
                   <StoryRing count={s.photos.length} />
                   <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                     <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">
@@ -121,24 +111,7 @@ export function Gallery() {
                       {s.title}
                     </span>
                   </span>
-                </button>
-
-                {/* Strip: step straight to a moment */}
-                <ul className="mt-3 grid grid-cols-5 gap-2 sm:gap-3">
-                  {s.photos.slice(1, STRIP + 1).map((p, i) => (
-                    <li key={p.id}>
-                      <button
-                        type="button"
-                        {...preload}
-                        onClick={() => setOpen({ story: s, start: i + 1 })}
-                        className="group relative block aspect-square w-full overflow-hidden rounded-panel"
-                        aria-label={`Open ${s.title} at photo ${i + 2}: ${p.alt}`}
-                      >
-                        <Photo photo={p} sizes="(min-width: 768px) 14vw, 30vw" decorative className="h-full w-full object-cover" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                </Prints>
               </article>
             </Reveal>
           ))}

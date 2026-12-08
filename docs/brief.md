@@ -74,3 +74,29 @@ No em dashes or double dashes.
 - it fills the giving card when a number is copied.
 
 One light, one idea: new wine, poured out, received.
+
+## Second signature (crisp pass): the prints
+
+Proposed before it is built.
+
+**What it is.** In the gallery, each gathering's cover becomes the top print of a small pile of real prints:
+two more photos from the same gathering peek out from under it, turned a few degrees. Flick the top print
+away (drag or swipe it sideways on a phone, drag with the mouse on a computer) and it slides off and
+settles at the back of the pile, revealing the next photo, as if you were leafing through prints passed
+round after the service. Tap or click the top print and the full-screen story opens at that photo.
+
+**Why this one.** The crisp pass makes the photographs the hero of the site. The prints put them in your hand.
+It is tactile, it belongs to this ministry's own pictures, and it rewards curiosity without hiding anything:
+every photo is still one tap away in the story viewer.
+
+**How it stays kind.**
+
+- Keyboard and screen readers: the top print stays a button that opens the story. A small "Next photo" button
+  beside the pile does what the flick does, and announces the new photo politely.
+- Reduced motion: no slide or turn; the next photo simply replaces the top one.
+- Low-end devices (`tier-lite`): the same, without the animated settle; nothing loads until the gallery is near.
+- Transform and opacity only, one animation at a time, pointer events with no scroll blocking (vertical
+  scrolling on a phone is never captured; only a clear sideways drag flicks a print).
+- No photo is tinted, faded or overlaid to make it work; the prints are framed by a thin ivory border and a
+  soft shadow, so the brand sits around them.
+- The strip of small photos under each cover goes, because the pile does its job better.

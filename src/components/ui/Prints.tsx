@@ -67,6 +67,12 @@ export function Prints({
     setLeaving(0);
     setDx(0);
   };
+  // The print that leaves settles at the back after its slide (a timer, so it can never stay stuck mid-air)
+  useEffect(() => {
+    if (!leaving) return;
+    const t = window.setTimeout(advance, 400);
+    return () => window.clearTimeout(t);
+  }, [leaving]); // eslint-disable-line react-hooks/exhaustive-deps
   // Announce the new top photo politely (not on first render)
   const first = useRef(true);
   useEffect(() => {
@@ -130,10 +136,14 @@ export function Prints({
               aria-hidden="true"
               className="print absolute inset-0"
               style={{ transform, opacity, transition, zIndex: n - depth } as CSSProperties}
-              onTransitionEnd={isTop && leaving ? (e) => e.propertyName === 'transform' && advance() : undefined}
             >
-              <Photo photo={p} sizes={sizes} decorative className="h-full w-full object-cover" />
-              <span className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
+              {/* Only the prints that can be seen load their photo */}
+              {depth < REST.length && (
+                <>
+                  <Photo photo={p} sizes={sizes} decorative className="h-full w-full object-cover" />
+                  <span className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
+                </>
+              )}
             </div>
           );
         })}
