@@ -119,6 +119,14 @@ export function StoryViewer({
   const photo = photos[index];
   const running = playing && !held && !drag;
   const width = typeof window === 'undefined' ? 1 : window.innerWidth;
+  const height = typeof window === 'undefined' ? 1 : window.innerHeight;
+  /** On a portrait screen the photo is cropped to the screen's shape: place the window so the focal point is centred. */
+  const portraitPosition = (p: PhotoData) => {
+    const shown = width / height / (p.width / p.height); // share of the photo's width that fits
+    if (shown >= 1) return undefined;
+    const x = Math.min(Math.max((p.focal[0] / 100 - shown / 2) / (1 - shown), 0), 1) * 100;
+    return `${x.toFixed(1)}% ${p.focal[1]}%`;
+  };
 
   return createPortal(
     <div
@@ -153,8 +161,12 @@ export function StoryViewer({
             <div
               key={p.id}
               aria-hidden={offset !== 0}
-              className={`absolute inset-0 flex items-center justify-center overflow-hidden px-0 pb-28 pt-24 sm:px-20 portrait:!p-0 [&>picture]:contents ${drag ? '' : 'transition-transform duration-500 ease-[var(--ease-out)]'}`}
-              style={{ transform: `translate3d(${x}px, ${y}px, 0) scale(${offset === 0 && drag?.y ? 1 - Math.min(drag.y / 1500, 0.15) : 1})` }}
+              className={`absolute inset-0 flex items-center justify-center overflow-hidden px-0 pb-28 pt-24 sm:px-20 portrait:!p-0 [&>picture]:contents ${drag ? '' : 'transition-[transform,opacity] duration-500 ease-[var(--ease-out)]'}`}
+              style={{
+                transform: `translate3d(${x}px, ${y}px, 0) scale(${offset === 0 && drag?.y ? 1 - Math.min(drag.y / 1500, 0.15) : 1})`,
+                // Neighbours stay hidden unless the finger is moving them, so a step cross-fades as it slides
+                opacity: offset === 0 || (drag && drag.x) ? 1 : 0,
+              }}
             >
               <Photo
                 photo={p}
@@ -166,6 +178,7 @@ export function StoryViewer({
                 }`}
                 style={{
                   backgroundImage: 'none',
+                  ...(height > width ? { objectPosition: portraitPosition(p) } : null),
                   ...(offset === 0 ? { animationPlayState: running ? 'running' : 'paused', animationDuration: `${SLIDE_MS + 800}ms` } : null),
                 }}
               />
@@ -175,7 +188,7 @@ export function StoryViewer({
       </div>
 
       {/* Top: progress, the event and the controls */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink-950/80 to-transparent px-4 pb-10 pt-[max(env(safe-area-inset-top),1rem)] sm:px-8">
+      <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink-950/85 via-ink-950/55 to-transparent px-4 pb-16 pt-[max(env(safe-area-inset-top),1rem)] sm:px-8">
         <div aria-hidden="true" className="relative h-[3px] overflow-hidden rounded-full bg-white/15">
           {/* Photos seen so far */}
           <div className="absolute inset-y-0 left-0 w-full origin-left bg-white/40" style={{ transform: `scaleX(${index / count})` }} />
@@ -225,7 +238,7 @@ export function StoryViewer({
       </div>
 
       {/* Bottom: what is happening in the photo */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-12 text-center sm:px-8">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 via-ink-950/60 to-transparent px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-24 text-center sm:px-8">
         <p aria-live="polite" className="mx-auto max-w-xl text-base text-fg sm:text-lg">
           {photo.alt}
         </p>

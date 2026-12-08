@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Play } from 'lucide-react';
 import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
@@ -27,12 +27,18 @@ const STRIP = 5;
 
 /** The story mark: the logo's ring, broken into one segment per photo, round the number of photos. */
 function StoryRing({ count }: { count: number }) {
+  const gap = Math.min((1.5 * count) / 360, 0.3); // about 1.5 degrees between segments: a ring of light, not dashes
   return (
     <span
       aria-hidden="true"
-      className="absolute right-5 top-5 grid h-16 w-16 place-items-center transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-110 sm:h-20 sm:w-20"
+      className="absolute right-5 top-5 grid h-16 w-16 place-items-center sm:h-20 sm:w-20"
     >
-      <svg viewBox="0 0 64 64" className="absolute inset-0 h-full w-full -rotate-90 drop-shadow-[0_0_8px_rgb(254_218_182/0.55)]">
+      {/* On hover or focus the ring turns by one photo, like the story moving on */}
+      <svg
+        viewBox="0 0 64 64"
+        className="absolute inset-0 h-full w-full drop-shadow-[0_0_6px_rgb(254_218_182/0.7)] transition-transform duration-700 ease-[var(--ease-out)] group-hover:[transform:rotate(var(--turn))] group-focus-visible:[transform:rotate(var(--turn))]"
+        style={{ '--turn': `${360 / count}deg` } as CSSProperties}
+      >
         <circle cx="32" cy="32" r="29" fill="rgb(18 6 19 / 0.45)" />
         <circle
           cx="32"
@@ -40,9 +46,10 @@ function StoryRing({ count }: { count: number }) {
           r="29"
           fill="none"
           stroke="var(--color-champagne-300)"
-          strokeWidth="2"
+          strokeWidth="1.5"
           pathLength={count}
-          strokeDasharray={`${count > 20 ? 0.62 : 0.78} ${count > 20 ? 0.38 : 0.22}`}
+          strokeDasharray={`${1 - gap} ${gap}`}
+          transform="rotate(-90 32 32)"
         />
       </svg>
       <span className="relative font-heading text-xl font-medium tabular-nums text-fg-strong sm:text-2xl">{count}</span>
@@ -120,7 +127,7 @@ export function Gallery() {
                         <Photo photo={p} sizes="(min-width: 768px) 9vw, 20vw" decorative className="h-full w-full object-cover" />
                         <span
                           aria-hidden="true"
-                          className="grade absolute inset-0 opacity-50 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0"
+                          className="grade absolute inset-0 opacity-50 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0"
                         />
                       </button>
                     </li>
