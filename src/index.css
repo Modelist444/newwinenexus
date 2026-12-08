@@ -281,11 +281,44 @@ p {
     opacity: 0.7;
   }
 
+  /* Section headlines: a big step above the body, so the scale contrast does the work */
   .h-display {
-    font-size: var(--text-step-5);
-    line-height: 0.98;
+    font-size: clamp(2.75rem, 1.4rem + 5vw, 6.5rem);
+    line-height: 0.92;
     letter-spacing: -0.03em;
     word-spacing: 0.06em;
+  }
+  /* Editorial pull quote: the ministry's own words only, in the serif, with a hanging mark */
+  .pullquote {
+    position: relative;
+    padding-top: 2.5rem;
+  }
+  .pullquote::before {
+    content: "“";
+    position: absolute;
+    top: -0.2em;
+    left: -0.04em;
+    font-family: var(--font-serif);
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .pullquote blockquote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--fg-strong);
+    text-wrap: balance;
+  }
+  .pullquote figcaption {
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
   }
 
   /* ---------- Light motif ----------
@@ -577,7 +610,7 @@ html.cv-off #main > section:not(#top) {
 }
 @media (min-width: 768px) {
   .h-display {
-    letter-spacing: -0.035em;
+    letter-spacing: -0.038em;
   }
 }
 @media (min-width: 1024px) {

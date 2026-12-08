@@ -51,10 +51,19 @@ const CHAPTERS: Chapter[] = [
     photo: graduatesLookingUp,
     pinFocal: [62, 45],
     body: (
-      <p className="lede">
-        On Sundays we gather for Supernatural Quantum Leap, to worship and to hear the Word. On Mondays the School of the
-        Spirit teaches and equips believers.
-      </p>
+      <>
+        <p className="lede">
+          On Sundays we gather for Supernatural Quantum Leap, to worship and to hear the Word. On Mondays the School of the
+          Spirit teaches and equips believers.
+        </p>
+        {/* The ministry's own description of itself, word for word from its first website */}
+        <figure className="pullquote mt-12">
+          <blockquote>
+            <p>Kingdom prophetic &amp; apostolic equipping platform.</p>
+          </blockquote>
+          <figcaption>In our own words</figcaption>
+        </figure>
+      </>
     ),
   },
   {
