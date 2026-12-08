@@ -1,0 +1,260 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { ArrowDown } from 'lucide-react';
+import { SITE } from '../../data/site';
+import { graduatesLookingUp, hallFromBack, kneelingPrayer, type Photo as PhotoData } from '../../data/photos';
+import { onAnchorClick } from '../../lib/scroll';
+import { Photo } from '../ui/Photo';
+import { Split } from '../ui/Split';
+
+type Chapter = {
+  n: string;
+  label: string;
+  title: ReactNode;
+  photo: PhotoData;
+  /** Crop for the tall pinned frame on large screens, in percent */
+  pinFocal?: readonly [number, number];
+  body: ReactNode;
+};
+
+const PILLARS = [
+  { title: 'Faith', text: 'Learning to trust God and His Word in every part of life.' },
+  { title: 'Prophecy', text: 'Hearing what the Spirit is saying and growing in the prophetic.' },
+  { title: 'Miracles', text: 'Expecting God to move in power, healing and deliverance.' },
+];
+
+const CHAPTERS: Chapter[] = [
+  {
+    n: '01',
+    label: 'Who we are',
+    title: (
+      <>
+        A home in Jos for the things of the Spirit
+      </>
+    ),
+    photo: hallFromBack,
+    pinFocal: [40, 70],
+    body: (
+      <p className="lede">
+        {SITE.name} is a ministry in Jos, Plateau State, Nigeria, led by {SITE.leader}. Whoever you are and wherever you
+        are on your walk with God, you are welcome here.
+      </p>
+    ),
+  },
+  {
+    n: '02',
+    label: 'What we do',
+    title: (
+      <>
+        <em>Lifted</em> on Sunday, taught on Monday
+      </>
+    ),
+    photo: graduatesLookingUp,
+    pinFocal: [62, 45],
+    body: (
+      <p className="lede">
+        On Sundays we gather for Supernatural Quantum Leap, to worship and to hear the Word. On Mondays the School of the
+        Spirit teaches and equips believers.
+      </p>
+    ),
+  },
+  {
+    n: '03',
+    label: 'Why it matters',
+    title: (
+      <>
+        Here, we expect God to <em>move</em>
+      </>
+    ),
+    photo: kneelingPrayer,
+    pinFocal: [72, 55],
+    body: (
+      <>
+        <ul className="border-t border-line">
+          {PILLARS.map((p) => (
+            <li key={p.title} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-5 sm:grid-cols-[11rem_1fr]">
+              <span className="font-heading text-step-2 font-medium tracking-[-0.02em] text-accent">{p.title}</span>
+              <span className="text-fg">{p.text}</span>
+            </li>
+          ))}
+        </ul>
+        <div aria-hidden="true" className="light-rule mt-10" />
+        <a href="#gatherings" onClick={onAnchorClick} className="link-quiet mt-5 inline-flex min-h-11 items-center gap-2 text-step-0 font-semibold">
+          See when we meet
+          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </>
+    ),
+  },
+];
+
+/** Which chapter is in the middle of the screen. */
+function useActiveChapter(count: number) {
+  const refs = useRef<(HTMLElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    refs.current.slice(0, count).forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [count]);
+  return { refs, active };
+}
+
+/**
+ * A slow drift of the pinned photos as the section scrolls (about 4% either way). Transform only, one write per
+ * frame, only while the section is on screen; off for reduced motion and the lite tier.
+ */
+function useDrift(section: RefObject<HTMLElement | null>, layer: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const s = section.current;
+    const el = layer.current;
+    const root = document.documentElement;
+    if (!s || !el || root.classList.contains('tier-lite') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    let visible = false;
+    const update = () => {
+      frame = 0;
+      const r = s.getBoundingClientRect();
+      const p = Math.min(Math.max(-r.top / Math.max(r.height - window.innerHeight, 1), 0), 1);
+      el.style.transform = `translate3d(0, ${((0.5 - p) * 8).toFixed(2)}%, 0)`;
+    };
+    const onScroll = () => {
+      if (visible && !frame) frame = requestAnimationFrame(update);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) onScroll();
+    });
+    io.observe(s);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [section, layer]);
+}
+
+/**
+ * The story in three chapters: who we are, what we do, why it matters.
+ * Large screens: the photo is pinned beside the words and changes as each chapter reaches the middle of the screen,
+ * with a rail of light filling chapter by chapter. Small screens: each chapter carries its own photo, joined by a
+ * thread of light down the left edge. Photos are graded to the logo in the files (the "duo" exports).
+ */
+export function Story() {
+  const { refs, active } = useActiveChapter(CHAPTERS.length);
+  const section = useRef<HTMLElement>(null);
+  const drift = useRef<HTMLDivElement>(null);
+  useDrift(section, drift);
+
+  return (
+    <section
+      ref={section}
+      id="about"
+      aria-labelledby="about-title"
+      className="theme-photo light relative scroll-mt-16 max-lg:[--light-strength:0]"
+      style={{ '--lx': '12%', '--ly': '8%' } as CSSProperties}
+    >
+      <h2 id="about-title" className="sr-only">
+        About us
+      </h2>
+      <div className="lg:grid lg:grid-cols-2">
+        {/* Pinned photos (large screens) */}
+        <div className="relative hidden lg:block">
+          <div className="sticky top-0 h-[100svh] overflow-hidden">
+            <div ref={drift} className="absolute inset-0 scale-110 will-change-transform">
+              {CHAPTERS.map((c, i) => (
+                <div key={c.n} aria-hidden="true" className={`story-photo absolute inset-0 ${i === active ? 'is-active' : ''}`}>
+                  <Photo photo={c.photo} variant="duo" sizes="50vw" decorative focal={c.pinFocal} className="h-full w-full object-cover" />
+                </div>
+              ))}
+            </div>
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-ink-950" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-ink-950/40" />
+
+            {/* The chapter's numeral in outline, cross-fading with the photo */}
+            {CHAPTERS.map((c, i) => (
+              <span
+                key={c.n}
+                aria-hidden="true"
+                className={`numeral-outline pointer-events-none absolute bottom-24 right-10 transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+              >
+                {c.n}
+              </span>
+            ))}
+
+            {/* Chapter rail: lines of light fill as the chapters pass (transform and opacity only) */}
+            <ol aria-hidden="true" className="absolute bottom-10 left-10 right-10 flex gap-8">
+              {CHAPTERS.map((c, i) => (
+                <li key={c.n} className="min-w-28">
+                  <span className="block h-px overflow-hidden bg-white/20">
+                    <span
+                      className="block h-full origin-left bg-champagne-300 transition-transform duration-700 ease-[var(--ease-out)]"
+                      style={{ transform: `scaleX(${i <= active ? 1 : 0})` }}
+                    />
+                  </span>
+                  <span className="relative mt-3 block whitespace-nowrap text-xs font-bold uppercase tracking-[0.16em]">
+                    <span className="text-white/50">
+                      {c.n} {c.label}
+                    </span>
+                    <span
+                      className={`absolute inset-0 text-champagne-300 transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                    >
+                      {c.n} {c.label}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        {/* Chapters */}
+        <div className="relative">
+          {CHAPTERS.map((c, i) => (
+            <article
+              key={c.n}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              data-i={i}
+              aria-labelledby={`story-${c.n}`}
+              className="relative flex flex-col lg:min-h-[90svh] lg:justify-start lg:pt-[18svh]"
+            >
+              {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
+              <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">
+                <span
+                  className="block h-full origin-top bg-gradient-to-b from-champagne-300/0 via-champagne-300/60 to-champagne-300/0 transition-transform duration-1000 ease-[var(--ease-out)]"
+                  style={{ transform: `scaleY(${i <= active ? 1 : 0})` }}
+                />
+              </span>
+              {/* Small screens: the chapter's own photo */}
+              <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:hidden">
+                <Photo photo={c.photo} variant="duo" sizes="100vw" className="h-full w-full object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent" />
+              </div>
+
+              <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-24 xl:px-24">
+                <p className="eyebrow">
+                  <span>
+                    {c.n} · {c.label}
+                  </span>
+                </p>
+                <Split as="h3" id={`story-${c.n}`} className="h-display story-title mt-5 max-w-[16ch] text-balance lg:max-w-none lg:text-[clamp(3.25rem,4.6vw,4.75rem)]">
+                  {c.title}
+                </Split>
+                <div className="mt-8 max-w-xl">{c.body}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      {/* The edge into the ivory of Gatherings, marked by a hairline of light */}
+      <div aria-hidden="true" className="light-rule" />
+    </section>
+  );
+}

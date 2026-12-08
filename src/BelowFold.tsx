@@ -1,7 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { PlanVisit } from './components/sections/PlanVisit';
 import { Gatherings } from './components/sections/Gatherings';
-import { About } from './components/sections/About';
+import { Story } from './components/sections/Story';
 import { Watch } from './components/sections/Watch';
 import Gallery from './components/Gallery';
 import { Give } from './components/sections/Give';
@@ -15,9 +15,9 @@ export default function BelowFold() {
   return (
     // Follow the visitor's "reduce motion" setting for every framer-motion animation
     <MotionConfig reducedMotion="user">
-      <PlanVisit />
+      <Story />
       <Gatherings />
-      <About />
+      <PlanVisit />
       <Watch />
       <Gallery />
       <Give />

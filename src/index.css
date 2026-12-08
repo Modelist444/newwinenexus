@@ -557,6 +557,33 @@ html.cv-off #main > section:not(#top) {
   animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
 }
 
+/* Story chapters (Story.tsx): the pinned photo cross-fades and settles as its chapter takes the middle of the screen */
+.story-photo {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1.6s var(--ease-out);
+}
+.story-photo.is-active {
+  opacity: 1;
+  transform: none;
+}
+/* The serif word sits slightly larger so it matches Clash's x-height */
+.story-title em {
+  font-size: 1.08em;
+}
+/* A chapter numeral drawn as an outline of light */
+.numeral-outline {
+  font-family: var(--font-heading);
+  font-size: var(--text-step-7);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(243 214 176 / 0.28);
+}
+
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------
    Full tier, once per session: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
    About 1.5 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
