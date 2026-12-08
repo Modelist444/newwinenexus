@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Mail, ShieldCheck } from 'lucide-react';
 import { ACCOUNT_NAME, BANK_ACCOUNTS } from '../../data/churchData';
+import { hallFromGallery } from '../../data/photos';
 import { SITE } from '../../data/site';
+import { REGIONS, guessRegion, type Region } from '../../lib/region';
 import type { GivingAccount } from '../../types';
+import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -10,6 +13,9 @@ const GROUPS: { id: GivingAccount['group']; title: string; intro: string }[] = [
   { id: 'naira', title: 'Naira', intro: 'For transfers within Nigeria.' },
   { id: 'international', title: 'International', intro: 'For giving from outside Nigeria.' },
 ];
+
+/** Bank-transfer currencies other than naira: a foreign bank usually needs more than the account number */
+const WIRE_IDS = new Set(['gtbank-usd', 'gtbank-eur', 'gtbank-gbp']);
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -30,25 +36,45 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-function CopyButton({ value, label }: { value: string; label: string }) {
+/** Copy, with two moments: the light pours across the row (1.2 s), the button says Copied a little longer. */
+function useCopy(value: string) {
   const [copied, setCopied] = useState(false);
-  const timer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const onCopy = async () => {
+  const [pour, setPour] = useState(false);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+  const copy = async () => {
     if (!(await copyText(value))) return;
+    timers.current.forEach(window.clearTimeout);
     setCopied(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), 2500);
+    setPour(true);
+    timers.current = [window.setTimeout(() => setPour(false), 1200), window.setTimeout(() => setCopied(false), 2500)];
   };
+  return { copied, pour, copy };
+}
 
+/** A ten-digit account number in groups (3005 278 132) so it can be read and said aloud; copying keeps it whole. */
+function Digits({ value }: { value: string }) {
+  if (!/^\d{10}$/.test(value)) return <>{value}</>;
+  const groups = [value.slice(0, 4), value.slice(4, 7), value.slice(7)];
+  return (
+    <span aria-label={value} className="whitespace-nowrap">
+      {groups.map((g, i) => (
+        <span key={i} aria-hidden="true" className={i ? 'ml-[0.28em]' : ''}>
+          {g}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function CopyButton({ copied, onCopy, label, compact = false }: { copied: boolean; onCopy: () => void; label: string; compact?: boolean }) {
   return (
     <>
       <button
         type="button"
         onClick={onCopy}
         aria-label={copied ? `${label} copied` : `Copy ${label}`}
-        className={`btn shrink-0 !min-w-[6.5rem] !px-4 ${copied ? 'btn-primary' : 'btn-secondary'}`}
+        className={`btn shrink-0 justify-center !px-0 ${compact ? '!min-h-11 w-[6.25rem] text-sm' : 'w-[6.25rem] text-sm sm:w-[7.25rem] sm:text-base'} ${copied ? 'btn-primary border border-transparent' : 'btn-secondary'}`}
       >
         {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
         {copied ? 'Copied' : 'Copy'}
@@ -60,21 +86,31 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** One account as a ledger row: bank as heading, the number large and easy to read. */
-function AccountRow({ account }: { account: GivingAccount }) {
-  const copyLabel = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
+/** The pour: a band of light sweeping across a row from a glowing leading edge, then fading (transform and opacity). */
+function Pour({ on }: { on: boolean }) {
+  return on ? <span aria-hidden="true" className="pour pointer-events-none absolute inset-0" /> : null;
+}
+
+/** A featured account: bank as heading, the number large and grouped, Copy beside it. */
+function FeaturedRow({ account }: { account: GivingAccount }) {
+  const { copied, pour, copy } = useCopy(account.value);
+  const label = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
   const isEmail = account.value.includes('@');
   return (
-    <li className="border-t rule px-5 py-6 first:border-t-0 sm:px-8">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <h4 className="text-xl sm:text-2xl">{account.bankName}</h4>
-        <p className="text-sm font-bold uppercase tracking-[0.12em] text-accent">{account.label}</p>
-      </div>
-      <p className="mt-4 text-sm text-fg-muted">{account.detailLabel}</p>
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+    <li className="@container relative overflow-hidden border-t border-line px-5 py-6 sm:px-8">
+      <Pour on={pour} />
+      {/* Phones: Copy sits beside the bank so the number has the whole width. Wider: Copy sits beside the number. */}
+      <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 sm:gap-x-4">
+        <h4 className="col-start-1 row-start-1 text-2xl sm:text-3xl">{account.bankName}</h4>
+        <p className="col-start-1 row-start-2 mt-1 text-sm font-bold uppercase tracking-[0.12em] text-accent sm:col-start-2 sm:row-start-1 sm:mt-0 sm:text-right">
+          {account.label}
+        </p>
+        <p className="col-span-2 row-start-3 mt-4 text-sm text-fg-muted sm:row-start-2">{account.detailLabel}</p>
         <p
-          className={`min-w-0 font-bold tabular-nums text-fg-strong [overflow-wrap:anywhere] ${
-            isEmail ? 'text-base sm:text-xl' : 'font-heading text-[1.625rem] font-medium tracking-[0.05em] min-[400px]:text-[1.875rem] sm:text-4xl'
+          className={`col-span-2 row-start-4 mt-1 min-w-0 font-bold tabular-nums text-fg-strong sm:col-span-1 sm:row-start-3 ${
+            isEmail
+              ? 'text-[0.9375rem] [overflow-wrap:anywhere] sm:text-xl'
+              : 'font-heading text-[clamp(1.75rem,9cqi,2.5rem)] font-medium tracking-[0.03em] sm:text-[clamp(1.25rem,7cqi,3rem)]'
           }`}
         >
           {isEmail ? (
@@ -83,22 +119,87 @@ function AccountRow({ account }: { account: GivingAccount }) {
               <wbr />@{account.value.split('@')[1]}
             </>
           ) : (
-            account.value
+            <Digits value={account.value} />
           )}
         </p>
-        <CopyButton value={account.value} label={copyLabel} />
+        <div className="col-start-2 row-span-2 row-start-1 sm:row-span-1 sm:row-start-3 sm:self-end">
+          <CopyButton copied={copied} onCopy={copy} label={label} />
+        </div>
       </div>
     </li>
   );
 }
 
+/** A compact reference row for "All accounts". */
+function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove: boolean }) {
+  const { copied, pour, copy } = useCopy(account.value);
+  const label = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
+  const isEmail = account.value.includes('@');
+  return (
+    <li className="relative overflow-hidden border-t rule px-4 py-3.5 first:border-t-0 sm:px-6">
+      <Pour on={pour} />
+      <div className="relative flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm text-fg">
+            <span className="font-bold text-fg-strong">{account.bankName}</span> · {account.label}
+            {shownAbove && <span className="ml-2 text-xs font-bold uppercase tracking-[0.12em] text-accent">Shown above</span>}
+          </p>
+          <p className={`mt-0.5 font-bold tabular-nums text-fg-strong [overflow-wrap:anywhere] ${isEmail ? 'text-sm sm:text-base' : 'font-heading text-step-1 font-medium tracking-[0.04em]'}`}>
+            {isEmail ? account.value : <Digits value={account.value} />}
+          </p>
+        </div>
+        <CopyButton copied={copied} onCopy={copy} label={label} compact />
+      </div>
+    </li>
+  );
+}
+
+/** The account name, with its own Copy: the field people most often get wrong. */
+function AccountName() {
+  const { copied, pour, copy } = useCopy(ACCOUNT_NAME);
+  return (
+    <div className="relative overflow-hidden px-5 pb-6 sm:px-8">
+      <Pour on={pour} />
+      <p className="relative text-sm text-fg-muted">Account name, for every account</p>
+      <div className="relative mt-1 flex items-end justify-between gap-3">
+        <p className="min-w-0 pr-2 font-heading text-lg font-medium leading-tight text-fg-strong sm:pr-4 sm:text-2xl lg:text-xl xl:text-2xl">{ACCOUNT_NAME}</p>
+        <CopyButton copied={copied} onCopy={copy} label="Account name" />
+      </div>
+    </div>
+  );
+}
+
+/** "Giving from": guessed from the time zone after the page loads; the visitor can change it. Not stored. */
+function useRegion() {
+  const [region, setRegionState] = useState<Region>('ng');
+  const [guessed, setGuessed] = useState(false);
+  useEffect(() => {
+    setRegionState(guessRegion());
+    setGuessed(true);
+  }, []);
+  const setRegion = (r: Region) => {
+    setRegionState(r);
+    setGuessed(false);
+  };
+  return { region, setRegion, guessed };
+}
+
 export function Give() {
+  const { region, setRegion, guessed } = useRegion();
+  const current = REGIONS.find((r) => r.id === region)!;
+  const yours = current.accounts.map((id) => BANK_ACCOUNTS.find((a) => a.id === id)).filter((a): a is GivingAccount => !!a);
+  const featured = new Set(current.accounts);
+  const wires = yours.filter((a) => WIRE_IDS.has(a.id));
+  const hasWire = wires.length > 0;
+  const wireCurrencies = wires.map((a) => a.id.slice(-3).toUpperCase()).join('/');
+
   return (
     <section id="give" aria-labelledby="give-title" className="theme-paper section-y scroll-mt-16">
-      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20">
-        {/* Left: why, who the accounts belong to, and how we keep giving safe */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Reveal>
+      {/* Phones: heading, then the accounts straight away, then the safety note, then every account.
+          Large screens: the words in a sticky column on the left, the accounts on the right. */}
+      <div className="container-x flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-x-20 lg:gap-y-0">
+        <div className="max-lg:contents lg:sticky lg:top-28 lg:self-start">
+          <Reveal className="order-1">
             <SectionHeading
               id="give-title"
               eyebrow="Give"
@@ -112,12 +213,7 @@ export function Give() {
             </SectionHeading>
           </Reveal>
 
-          <Reveal className="mt-10">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Account name, for every account</p>
-            <p className="mt-2 font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">{ACCOUNT_NAME}</p>
-          </Reveal>
-
-          <Reveal className="mt-10 border-t rule pt-8">
+          <Reveal className="order-3 border-t rule pt-8 lg:mt-10">
             <div className="flex gap-4">
               <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
               <div className="space-y-3">
@@ -140,24 +236,74 @@ export function Give() {
           </Reveal>
         </div>
 
-        {/* Right: the accounts, grouped */}
-        <div className="space-y-12">
-          {GROUPS.map((group) => {
-            const accounts = BANK_ACCOUNTS.filter((a) => a.group === group.id);
-            return (
+        <div className="min-w-0 max-lg:contents">
+          {/* Your currency first */}
+          <Reveal className="order-2">
+            <fieldset>
+              <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {REGIONS.map((r) => (
+                  <label key={r.id} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="give-region"
+                      value={r.id}
+                      checked={region === r.id}
+                      onChange={() => setRegion(r.id)}
+                      className="peer sr-only"
+                    />
+                    <span className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm font-bold text-fg transition-colors peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-ivory-50 peer-checked:shadow-[inset_0_0_0_2px_#120613,inset_0_0_0_3px_#e6bf8f] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-plum-3">
+                      {r.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p className="mt-3 min-h-5 text-sm text-fg-muted">{guessed ? "Picked from your time zone. Tap another if it's not right." : ''}</p>
+            </fieldset>
+
+            {/* The one elevated object in the section */}
+            <div className="theme-dark light relative mt-6 overflow-hidden rounded-card shadow-[var(--shadow-e4)]">
+              <div key={region} aria-hidden="true" className="give-rule" />
+              <h3 className="px-5 pb-5 pt-6 text-2xl sm:px-8 sm:pt-8 sm:text-3xl">
+                For giving from <em>{current.id === 'other' ? 'anywhere' : current.label}</em>
+              </h3>
+              <AccountName />
+              <ul>
+                {yours.map((account) => (
+                  <FeaturedRow key={`${region}-${account.id}`} account={account} />
+                ))}
+              </ul>
+              {hasWire && (
+                <p className="border-t border-line px-5 py-5 text-sm text-fg sm:px-8">
+                  Sending by bank transfer from outside Nigeria? Your bank may ask for a SWIFT code. Email{' '}
+                  <a href={`mailto:${SITE.emails.primary}?subject=${encodeURIComponent(`SWIFT details for GTBank ${wireCurrencies}`)}`} className="link-quiet text-fg-strong">
+                    {SITE.emails.primary}
+                  </a>{' '}
+                  and we will send the full transfer details.
+                </p>
+              )}
+            </div>
+          </Reveal>
+
+          {/* Every account, always: a compact reference list */}
+          <div className="order-4 space-y-8 lg:mt-16">
+            <Reveal>
+              <h3 className="text-step-2">All accounts</h3>
+            </Reveal>
+            {GROUPS.map((group) => (
               <Reveal key={group.id}>
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <h3 className="text-3xl sm:text-4xl">{group.title}</h3>
-                  <p className="text-fg-muted">{group.intro}</p>
+                  <h4 className="text-xl sm:text-2xl">{group.title}</h4>
+                  <p className="text-sm text-fg-muted">{group.intro}</p>
                 </div>
-                <ul className="surface-2 mt-5 overflow-hidden">
-                  {accounts.map((account) => (
-                    <AccountRow key={account.id} account={account} />
+                <ul className="surface-2 mt-3 overflow-hidden">
+                  {BANK_ACCOUNTS.filter((a) => a.group === group.id).map((account) => (
+                    <LedgerRow key={account.id} account={account} shownAbove={featured.has(account.id)} />
                   ))}
                 </ul>
               </Reveal>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
 
@@ -165,15 +311,14 @@ export function Give() {
       <div className="container-x mt-20 md:mt-28">
         <Reveal>
           <article aria-labelledby="partner-title" className="theme-plum grid overflow-hidden rounded-card shadow-[var(--shadow-e3)] lg:grid-cols-[1.1fr_1fr]">
-            <img
-              src="/nexuspic1.jpeg"
-              alt="The Newwine Nexus Centre building in Rayfield, Jos"
-              width={1000}
-              height={550}
-              loading="lazy"
-              decoding="async"
-              className="h-full min-h-60 w-full object-cover"
-            />
+            <div className="relative min-h-60">
+              <Photo
+                photo={hallFromGallery}
+                variant="duo"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
             <div className="p-7 sm:p-12">
               <p className="eyebrow">Partner with us</p>
               <h3 id="partner-title" className="mt-4 text-4xl sm:text-5xl">
@@ -189,7 +334,7 @@ export function Give() {
                   with us.
                 </p>
               </div>
-              <a href={`mailto:${SITE.emails.primary}?subject=${encodeURIComponent('Partnering with New Wine')}`} className="btn btn-accent mt-8">
+              <a href={`mailto:${SITE.emails.primary}?subject=${encodeURIComponent('Partnering with New Wine')}`} className="btn btn-secondary mt-8">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Talk to us about partnering
               </a>
