@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Facebook, Headphones, Play, Search, Youtube } from 'lucide-react';
 import { SITE } from '../../data/site';
 import { SERMONS, sermonThumbnail, type Sermon } from '../../data/sermons';
+import { band } from '../../data/photos';
 import { Modal } from '../ui/Modal';
+import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -30,18 +32,13 @@ function LatestUploads() {
           />
         ) : (
           <button type="button" onClick={() => setLoaded(true)} className="group absolute inset-0 block text-left">
-            <picture>
-              <source type="image/webp" srcSet="/images/hero/stage-640.webp 640w, /images/hero/stage-960.webp 960w" sizes="(min-width: 1024px) 60vw, 100vw" />
-              <img
-                src="/images/inwas/Day 4 edited/_MGL2824.jpg"
-                alt=""
-                width={960}
-                height={640}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
-              />
-            </picture>
+            <Photo
+              photo={band}
+              variant="duo"
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              decorative
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
+            />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-plum-1/30" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
               <span>
@@ -49,7 +46,7 @@ function LatestUploads() {
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-4xl">Play our latest videos</span>
                 <span className="mt-1 block text-sm text-fg-muted">Loads the YouTube player</span>
               </span>
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-ink-900 shadow-[var(--shadow-e2)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
             </span>

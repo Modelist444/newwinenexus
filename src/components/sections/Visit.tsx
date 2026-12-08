@@ -15,6 +15,7 @@ const MAP_EMBED = `https://www.google.com/maps?q=${SITE.venue.lat},${SITE.venue.
 function DeferredMap() {
   const box = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -31,14 +32,26 @@ function DeferredMap() {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={box} className="h-80 w-full bg-ink-800 lg:h-full lg:min-h-[28rem]">
+    <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[28rem]">
+      {/* Shown until the map has loaded (or if it never does): the pin and the address, never an empty box */}
+      <div className="absolute inset-0 grid place-items-center p-8 text-center">
+        <div>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-champagne-300/70 text-accent shadow-[0_0_18px_rgb(254_218_182/0.3)]">
+            <MapPin className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <p className="mt-4 font-heading text-xl font-medium text-fg-strong">{SITE.venue.name}</p>
+          <p className="mt-1 text-sm text-fg-muted">{show ? 'Loading the map' : 'The map loads as you reach it'}</p>
+        </div>
+      </div>
       {show && (
         <iframe
           src={MAP_EMBED}
           title={`Map showing ${SITE.venue.name}, Rayfield, Jos`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="block h-full w-full border-0"
+          // The tiles draw just after the frame's load event (they cannot be watched across origins): wait a moment
+          onLoad={() => window.setTimeout(() => setLoaded(true), 700)}
+          className={`absolute inset-0 block h-full w-full border-0 transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
     </div>

@@ -741,6 +741,32 @@ html.cv-off #main > section:not(#top) {
   background: var(--color-plum-4);
   mix-blend-mode: color;
 }
+/* The Pour as you read: the scroll thread down the left edge, and its glowing head */
+.pour-thread {
+  background: linear-gradient(to bottom, rgb(243 214 176 / 0.55), var(--color-champagne-300));
+  box-shadow: 0 0 6px rgb(254 218 182 / 0.6);
+}
+.pour-thread-head {
+  background: #fff3e2;
+  box-shadow: 0 0 10px 3px rgb(254 218 182 / 0.8);
+  transition: opacity 0.3s;
+}
+/* The Pour on desktop: a small orb of light trailing the pointer, warming what it passes */
+.cursor-light {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: -2.25rem 0 0 -2.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 243 226 / 0.6) 0%, rgb(254 218 182 / 0.35) 9%, rgb(254 218 182 / 0.1) 32%, transparent 68%);
+  mix-blend-mode: screen;
+  transition: opacity 0.4s;
+  will-change: transform;
+}
+/* On ivory the light warms rather than darkens */
+.cursor-light.on-paper {
+  background: radial-gradient(circle, rgb(230 191 143 / 0.6) 0%, rgb(230 191 143 / 0.35) 12%, rgb(230 191 143 / 0.12) 34%, transparent 68%);
+  mix-blend-mode: soft-light;
+}
 /* "Live now": the dot breathes (opacity only) */
 .live-dot {
   animation: live-breathe 1.6s var(--ease-in-out) infinite alternate;

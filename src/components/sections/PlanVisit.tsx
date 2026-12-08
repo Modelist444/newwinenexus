@@ -1,6 +1,8 @@
 import { ArrowUpRight, Navigation, Phone, Youtube } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { fullHall } from '../../data/photos';
 import { SITE, formatTime, telHref } from '../../data/site';
+import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -39,6 +41,21 @@ export function PlanVisit() {
               you need to know before you come.
             </p>
           </SectionHeading>
+        </Reveal>
+
+        {/* A full hall in worship: what a first visit looks like */}
+        <Reveal className="mt-12 lg:mt-16">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-card shadow-[var(--shadow-e3)] sm:aspect-[21/9]">
+            <Photo
+              photo={fullHall}
+              variant="duo"
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              decorative
+              className="absolute inset-0 h-full w-full object-cover"
+              focal={[50, 60]}
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-plum-1/50 to-transparent" />
+          </div>
         </Reveal>
 
         <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">

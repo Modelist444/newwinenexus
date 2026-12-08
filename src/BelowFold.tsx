@@ -6,6 +6,7 @@ import { Watch } from './components/sections/Watch';
 import { Gallery } from './components/sections/Gallery';
 import { Give } from './components/sections/Give';
 import { Visit } from './components/sections/Visit';
+import { Pour } from './components/ui/Pour';
 
 /**
  * Every section after the hero, loaded as its own chunk (App.tsx lazy-loads it) so the first script is only
@@ -22,6 +23,7 @@ export default function BelowFold() {
       <Gallery />
       <Give />
       <Visit />
+      <Pour />
     </MotionConfig>
   );
 }

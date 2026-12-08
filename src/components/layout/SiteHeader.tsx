@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, Youtube } from 'lucide-react';
+import { MapPin, Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/nav';
 import { SITE } from '../../data/site';
 import { onAnchorClick } from '../../lib/scroll';
@@ -116,9 +116,10 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <LiveNow />
-            <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn hidden !min-h-11 border border-white/25 !py-2 text-ivory-50 hover:border-white/60 lg:inline-flex">
-              <Youtube className="h-4 w-4" aria-hidden="true" />
-              Watch online
+            {/* "Watch" is already in the nav (and "Live now" appears during meetings): the one button is for newcomers */}
+            <a href="#plan-visit" onClick={onAnchorClick} className="btn hidden !min-h-11 bg-ivory-100 !py-2 text-ink-900 hover:bg-white lg:inline-flex">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              Plan a visit
             </a>
             <button
               ref={toggleRef}
@@ -159,9 +160,9 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-8 space-y-4 border-t border-white/8 pt-6">
-              <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn w-full bg-ivory-100 text-ink-900">
-                <Youtube className="h-4 w-4" aria-hidden="true" />
-                Watch online
+              <a href="#plan-visit" onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))} className="btn w-full bg-ivory-100 text-ink-900">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Plan a visit
               </a>
               <p className="text-sm text-mist">{SITE.venue.short}</p>
             </div>
