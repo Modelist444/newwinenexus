@@ -70,6 +70,7 @@ export function Hero() {
             photo={handsRaised}
             sizes="(orientation: portrait) 62vh, 100vw"
             priority
+            extraWidths={[1200]}
             decorative
             style={{ objectPosition: undefined }}
             className="h-[116%] w-full object-cover object-[66%_38%] md:object-[74%_20%] lg:object-[76%_26%]"
