@@ -68,6 +68,22 @@ IPTC, checked after export), then:
 
 Result: 46 photos, 322 files, 16 MB in the repo. A visitor downloads only the sizes their screen needs.
 
+### Re-export for true colour (crisp pass, December 2026)
+
+The site no longer shows any graded version: the "duo" gradient-map files (ink, plum, champagne) were deleted,
+and every photo was exported again from the original in the asset folders:
+
+- rotate per EXIF, the same crop as before, convert to sRGB (all 46 originals carry an sRGB profile), resize
+  straight from the full-size decode with Lanczos (no intermediate JPEG)
+- a light sharpen after each resize, clamped so it cannot draw halos (sigma 0.5 to 0.6, small flat and jagged
+  amounts, brightening and darkening limits of 6 and 12)
+- no colour, contrast or saturation change: the photographer's edit is kept as it is
+- AVIF quality from 64 and WebP from 84, stepping down only when a file would pass its budget (same budgets:
+  250 KB hero, 150 KB at 1600 px and up, 90 KB at 800 px, 30 KB at 400 px); any file still over budget at the
+  lowest step is encoded again without the sharpen
+- all metadata dropped (EXIF, GPS, XMP, IPTC, ICC), checked after export
+
+
 ## Source map
 
 Chosen photo id, then original file:
