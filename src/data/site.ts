@@ -51,7 +51,10 @@ export const SITE = {
    * Empty = no WhatsApp buttons anywhere. When set, it powers the contact button,
    * the prayer-form fallback and the footer link.
    */
-  whatsapp: '' as string,
+  whatsapp: '2348101938603' as string,
+
+  /** Prefilled WhatsApp message for the contact and footer buttons (the prayer form sends its own text) */
+  whatsappGreeting: 'Hello Newwine Nexus, I found you on newwinenexus.com and would like to know more.' as string,
 
   social: {
     youtube: CONTACTS.socials.youtube,
@@ -124,8 +127,8 @@ export function formatTime(time: string): string {
   return `${hour12}:${String(m).padStart(2, '0')} ${suffix}`;
 }
 
-/** WhatsApp link, or null when no number is configured */
-export function whatsappLink(text?: string): string | null {
+/** WhatsApp link with a prefilled message (the site greeting by default), or null when no number is configured */
+export function whatsappLink(text: string = SITE.whatsappGreeting): string | null {
   if (!SITE.whatsapp) return null;
   const query = text ? `?text=${encodeURIComponent(text)}` : '';
   return `https://wa.me/${SITE.whatsapp}${query}`;
