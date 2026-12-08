@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Mail, ShieldCheck } from 'lucide-react';
 import { ACCOUNT_NAME, BANK_ACCOUNTS } from '../../data/churchData';
-import { hallFromGallery } from '../../data/photos';
+import { seatedInTheHall } from '../../data/photos';
 import { SITE } from '../../data/site';
 import { track } from '../../lib/analytics';
 import { REGIONS, guessRegion, type Region } from '../../lib/region';
 import type { GivingAccount } from '../../types';
+import { LogoMark } from '../ui/Logo';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -215,7 +216,7 @@ export function Give() {
               eyebrow="Give"
               title={
                 <>
-                  Support the <em>ministry</em>
+                  Support the ministry
                 </>
               }
             >
@@ -251,9 +252,9 @@ export function Give() {
           <Reveal className="order-2">
             <fieldset>
               <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {REGIONS.map((r) => (
-                  <label key={r.id} className="cursor-pointer">
+                  <label key={r.id} className="shrink-0 cursor-pointer">
                     <input
                       type="radio"
                       name="give-region"
@@ -275,7 +276,7 @@ export function Give() {
             <div className="theme-dark light relative mt-6 overflow-hidden rounded-card shadow-[var(--shadow-e4)]">
               <div key={region} aria-hidden="true" className="give-rule" />
               <h3 className="px-5 pb-5 pt-6 text-2xl sm:px-8 sm:pt-8 sm:text-3xl">
-                For giving from <em>{current.id === 'other' ? 'anywhere' : current.label}</em>
+                For giving from {current.id === 'other' ? 'anywhere' : current.label}
               </h3>
               <AccountName />
               <ul>
@@ -323,13 +324,14 @@ export function Give() {
           <article aria-labelledby="partner-title" className="theme-plum grid overflow-hidden rounded-card shadow-[var(--shadow-e3)] lg:grid-cols-[1.1fr_1fr]">
             <div className="relative min-h-60">
               <Photo
-                photo={hallFromGallery}
+                photo={seatedInTheHall}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
             <div className="p-7 sm:p-12">
-              <p className="eyebrow">Partner with us</p>
+              <LogoMark size={52} />
+              <p className="eyebrow mt-6">Partner with us</p>
               <h3 id="partner-title" className="mt-4 text-4xl sm:text-5xl">
                 Help us <em>finish</em> the house
               </h3>

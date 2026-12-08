@@ -83,7 +83,7 @@ export function Gallery() {
             eyebrow="Gallery"
             title={
               <>
-                Moments from our <em>gatherings</em>
+                Moments from our gatherings
               </>
             }
           >

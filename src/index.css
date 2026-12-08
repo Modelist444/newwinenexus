@@ -86,7 +86,7 @@
 
   /* Text tints: muted text is always tinted, never flat grey */
   --color-mist: #bfadc9; /* cool lilac-grey for muted text on dark */
-  --color-dusk: #66506d; /* plum-grey for muted text on ivory */
+  --color-dusk: #584660; /* plum-grey for muted text on ivory */
   --color-ink-text: #2c1a31; /* body text on ivory */
 
   --color-wine-500: #a1213c; /* logo wine, for errors only */
@@ -142,9 +142,9 @@
 .theme-dark,
 .theme-plum,
 .theme-photo {
-  --fg: #e9dfee;
+  --fg: #ece6ea;
   --fg-strong: #fffaf2;
-  --fg-muted: var(--color-mist);
+  --fg-muted: #c3b9c5;
   --accent: var(--color-champagne-300);
   --line: rgb(233 216 244 / 0.13);
   --line-strong: rgb(233 216 244 / 0.3);
@@ -179,7 +179,7 @@
   --line-strong: #c9b79e;
   --highlight: rgb(255 255 255 / 0.9);
   --surface-1: var(--color-ivory-50);
-  --surface-2: #ffffff;
+  --surface-2: var(--color-ivory-50);
   --btn-bg: var(--color-plum-3);
   --btn-fg: var(--color-ivory-50);
   --btn-bg-hover: var(--color-plum-4);
@@ -588,7 +588,7 @@ html.cv-off #main > section:not(#top) {
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgb(243 214 176 / 0.28);
+  -webkit-text-stroke: 1px rgb(243 214 176 / 0.16);
 }
 
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------

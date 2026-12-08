@@ -236,7 +236,7 @@ export function Gatherings() {
             eyebrow="Gatherings"
             title={
               <>
-                Meet with us <em>every</em> week
+                Meet with us every week
               </>
             }
           >
@@ -325,7 +325,7 @@ export function Gatherings() {
             <div>
               <p className="eyebrow">Our meetings flyer</p>
               <h3 id="flyer-title" className="mt-4 text-4xl sm:text-5xl">
-                Bring <em>someone</em> with you
+                Bring someone with you
               </h3>
               <p className="lede mt-4">Share our Sunday and Monday flyer with a friend or family member, or save it to your phone.</p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -357,7 +357,7 @@ export function Gatherings() {
           <ul className="mt-8 grid border-t rule md:grid-cols-3">
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
-                <p className="min-h-10 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent md:min-h-[2lh]">{g.when}</p>
                 <h4 className="mt-3 text-xl sm:text-2xl md:min-h-[2lh]">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>

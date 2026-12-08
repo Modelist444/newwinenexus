@@ -42,18 +42,19 @@ function LatestUploads() {
           >
             <Photo
               photo={band}
+              focal={[50, 0]}
               sizes="(min-width: 1024px) 60vw, 100vw"
               decorative
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
-            <span aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
-            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-8">
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[rgb(9_7_10/0.55)] to-transparent" />
+            <span className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
-                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-4xl">Play our latest videos</span>
+                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
                 <span className="mt-1 block text-sm text-fg-muted">Plays here, from YouTube</span>
               </span>
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center self-end rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
             </span>
@@ -76,12 +77,13 @@ function ChannelPanel({ empty }: { empty: boolean }) {
           <p className="mt-3 text-fg-muted">
             We are preparing a library of teachings for this page. Until then, our services and teachings are on YouTube.
           </p>
-          <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+          <p className="mt-7 inline-flex items-center gap-2 self-start rounded-full border border-line-strong px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-accent">
             Coming soon
           </p>
           <ul className="mt-4 border-t border-line">
             {[...SITE.meetings.map((m) => m.name), 'Special gatherings'].map((name) => (
-              <li key={name} className="border-b border-line py-4 text-fg-muted">
+              <li key={name} className="flex items-center gap-3 border-b border-line py-4 text-fg">
+                <Play className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
                 {name}
               </li>
             ))}
@@ -90,7 +92,7 @@ function ChannelPanel({ empty }: { empty: boolean }) {
       ) : (
         <>
           <h3 className="text-3xl sm:text-4xl">
-            Our YouTube <em>channel</em>
+            Our YouTube channel
           </h3>
           <p className="mt-3 text-fg-muted">Services, teachings and live streams.</p>
         </>
@@ -261,7 +263,7 @@ export function Watch() {
             eyebrow="Watch"
             title={
               <>
-                Services and teachings <em>online</em>
+                Services and teachings online
               </>
             }
           >

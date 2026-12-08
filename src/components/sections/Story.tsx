@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { SITE } from '../../data/site';
-import { graduatesLookingUp, hallFromBack, kneelingPrayer, type Photo as PhotoData } from '../../data/photos';
+import { graduatesLookingUp, joyfulWorshippers, kneelingPrayer, type Photo as PhotoData } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Split } from '../ui/Split';
@@ -31,8 +31,8 @@ const CHAPTERS: Chapter[] = [
         A home in Jos for the things of the Spirit
       </>
     ),
-    photo: hallFromBack,
-    pinFocal: [40, 70],
+    photo: joyfulWorshippers,
+    pinFocal: [46, 40],
     body: (
       <p className="lede">
         {SITE.name} is a ministry in Jos, Plateau State, Nigeria, led by {SITE.leader}. Whoever you are and wherever you
@@ -45,7 +45,7 @@ const CHAPTERS: Chapter[] = [
     label: 'What we do',
     title: (
       <>
-        <em>Lifted</em> on Sunday, taught on Monday
+        Lifted on Sunday, taught on Monday
       </>
     ),
     photo: graduatesLookingUp,
@@ -62,7 +62,7 @@ const CHAPTERS: Chapter[] = [
     label: 'Why it matters',
     title: (
       <>
-        Here, we expect God to <em>move</em>
+        Here, we expect God to move
       </>
     ),
     photo: kneelingPrayer,
