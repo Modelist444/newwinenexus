@@ -160,7 +160,7 @@ export function Visit() {
                 <li key={p.number} className="border-b border-line">
                   <a
                     href={telHref(p.number)}
-                    className="group flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 transition-colors"
+                    className="group flex min-h-16 flex-col items-start gap-1 py-4 transition-colors sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6"
                   >
                     <span className="text-sm font-bold uppercase tracking-[0.12em] text-fg-muted">{p.label}</span>
                     <span className="inline-flex items-center gap-3 font-heading text-2xl font-medium tabular-nums tracking-[-0.01em] text-fg-strong sm:text-3xl">

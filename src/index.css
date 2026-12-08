@@ -60,6 +60,8 @@
   --color-ink-950: #0c040d;
   --color-ink-900: #120613; /* logo darkest */
   --color-ink-800: #1a0a1e;
+  /* Neutral ink for photo-heavy fields (the gallery) */
+  --color-ink-neutral: #0e0c10;
   /* Raised ink: near neutral, for cards and panels on deep ink (purple is kept for accents) */
   --color-ink-750: #18121b;
   --color-ink-700: #211a25;
@@ -282,7 +284,8 @@ p {
   .h-display {
     font-size: var(--text-step-5);
     line-height: 0.98;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
   }
 
   /* ---------- Light motif ----------
@@ -571,6 +574,11 @@ html.cv-off #main > section:not(#top) {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.015em;
+}
+@media (min-width: 768px) {
+  .h-display {
+    letter-spacing: -0.035em;
+  }
 }
 @media (min-width: 1024px) {
   .statement-words {

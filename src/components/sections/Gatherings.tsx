@@ -265,7 +265,7 @@ export function Gatherings() {
                     </div>
                     <p className="eyebrow">Every {meeting.day}</p>
                     <p className="mt-6 flex items-start gap-3">
-                      <span className="numeral text-[clamp(4.5rem,15vw,9.5rem)]">
+                      <span className="numeral text-[clamp(3.75rem,11vw,6.25rem)]">
                         {time.split(':')[0]}
                         <span className="numeral-colon">:</span>
                         {time.split(':')[1]}
@@ -315,11 +315,11 @@ export function Gatherings() {
               href={FLYER_SRC}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-auto block w-full max-w-64 overflow-hidden rounded-[1.5rem] bg-ink-950 p-3 shadow-[var(--shadow-e3)] transition-transform duration-500 md:mx-0 md:max-w-none md:-rotate-2 [@media(hover:hover)]:hover:rotate-0"
+              className="mx-auto block w-full max-w-60 overflow-hidden rounded-lg border border-line-strong bg-ivory-50 p-4 shadow-[var(--shadow-e1)] transition-shadow duration-500 md:mx-0 md:max-w-none [@media(hover:hover)]:hover:shadow-[var(--shadow-e2)]"
             >
               <picture>
                 <source type="image/webp" srcSet={FLYER_WEBP} sizes="(min-width: 768px) 16.25rem, 16rem" />
-                <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl" />
+                <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full rounded-sm" />
               </picture>
             </a>
             <div>
@@ -358,7 +358,7 @@ export function Gatherings() {
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
                 <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent md:min-h-[2lh]">{g.when}</p>
-                <h4 className="mt-3 text-xl sm:text-2xl md:min-h-[2lh]">{g.title}</h4>
+                <h4 className="mt-3 text-2xl sm:text-3xl md:min-h-[2lh]">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}

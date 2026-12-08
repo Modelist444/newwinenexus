@@ -77,10 +77,7 @@ function ChannelPanel({ empty }: { empty: boolean }) {
           <p className="mt-3 text-fg-muted">
             We are preparing a library of teachings for this page. Until then, our services and teachings are on YouTube.
           </p>
-          <p className="mt-7 inline-flex items-center gap-2 self-start rounded-full border border-line-strong px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            Coming soon
-          </p>
-          <ul className="mt-4 border-t border-line">
+          <ul className="mt-7 border-t border-line">
             {[...SITE.meetings.map((m) => m.name), 'Special gatherings'].map((name) => (
               <li key={name} className="flex items-center gap-3 border-b border-line py-4 text-fg">
                 <Play className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />

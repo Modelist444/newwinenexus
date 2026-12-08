@@ -74,7 +74,7 @@ export function Gallery() {
   };
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16 bg-ink-950">
+    <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16 !bg-ink-neutral">
       <div className="container-x">
         <Reveal>
           <SectionHeading

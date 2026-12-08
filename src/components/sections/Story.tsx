@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { SITE } from '../../data/site';
-import { graduatesLookingUp, joyfulWorshippers, kneelingPrayer, type Photo as PhotoData } from '../../data/photos';
+import { graduatesLookingUp, handOnChest, joyfulWorshippers, type Photo as PhotoData } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Split } from '../ui/Split';
@@ -65,8 +65,8 @@ const CHAPTERS: Chapter[] = [
         Here, we expect God to move
       </>
     ),
-    photo: kneelingPrayer,
-    pinFocal: [72, 55],
+    photo: handOnChest,
+    pinFocal: [44, 42],
     body: (
       <>
         <ul className="border-t border-line">
@@ -156,7 +156,7 @@ export function Story() {
       ref={section}
       id="about"
       aria-labelledby="about-title"
-      className="theme-photo relative scroll-mt-16"
+      className="theme-paper relative scroll-mt-16"
     >
       <h2 id="about-title" className="sr-only">
         About us

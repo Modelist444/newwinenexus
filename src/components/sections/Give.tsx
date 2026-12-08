@@ -252,7 +252,7 @@ export function Give() {
           <Reveal className="order-2">
             <fieldset>
               <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
-              <div className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+              <div className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1 [mask-image:linear-gradient(to_right,#000_82%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {REGIONS.map((r) => (
                   <label key={r.id} className="shrink-0 cursor-pointer">
                     <input
