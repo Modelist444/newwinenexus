@@ -48,9 +48,12 @@
 
 /* ---------- Fixed tokens ---------- */
 @theme {
-  --font-heading: "Clash Display", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  /* Arial stands in until the web fonts arrive (under the opening, so it is rarely seen): Windows' system font is
+     a variable font that is far slower to lay text out in, and the first layout of the page happens before the
+     web fonts are ready. Phones without Arial fall through to their system font as before. */
+  --font-heading: "Clash Display", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Satoshi", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", Arial, ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
   /* Ink and plum: each step changes lightness AND hue so surfaces separate */
@@ -605,8 +608,11 @@ html.cv-off #main > section:not(#top) {
 .intro.intro-skip #intro {
   animation: intro-out 0.25s ease forwards;
 }
+/* Once it has played: hidden, not display: none. The curtain is fixed and already invisible (intro-out), and taking
+   it out of the layout tree made the browser lay the whole page out again in the middle of the first visit. */
 .intro-done #intro {
-  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 #intro svg,
 #intro img {
