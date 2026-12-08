@@ -72,7 +72,7 @@ function DeferredMap() {
 export function Visit() {
   const whatsapp = whatsappLink();
   return (
-    <section id="visit" aria-labelledby="visit-title" className="theme-dark section-y scroll-mt-16">
+    <section id="visit" aria-labelledby="visit-title" className="theme-dark section-y scroll-mt-16 !pb-0">
       <div className="container-x">
         <Reveal>
           <SectionHeading
@@ -127,7 +127,7 @@ export function Visit() {
         <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <h3 className="text-3xl sm:text-4xl">
-              Call or <em>write</em>
+              Call or write
             </h3>
             <p className="mt-3 text-fg-muted">Tap a number to call, or write to us.</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -174,8 +174,11 @@ export function Visit() {
           </Reveal>
         </div>
 
-        {/* Prayer form on ivory paper: a calm, light place to write */}
-        <div id="prayer" className="mt-20 scroll-mt-24 md:mt-28">
+      </div>
+
+      {/* Prayer form on an ivory band, edge to edge: a calm, light place to write, and a clear end before the footer */}
+      <div id="prayer" className="theme-paper mt-20 scroll-mt-16 py-16 md:mt-28 md:py-24">
+        <div className="container-x">
           <Reveal>
             <PrayerForm />
           </Reveal>

@@ -71,16 +71,18 @@ function ChannelPanel({ empty }: { empty: boolean }) {
       {empty ? (
         <>
           <h3 className="text-3xl sm:text-4xl">
-            Teachings are <em>coming</em>
+            Teachings are coming
           </h3>
           <p className="mt-3 text-fg-muted">
             We are preparing a library of teachings for this page. Until then, our services and teachings are on YouTube.
           </p>
-          <ul className="mt-7 border-t border-line">
+          <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            Coming soon
+          </p>
+          <ul className="mt-4 border-t border-line">
             {[...SITE.meetings.map((m) => m.name), 'Special gatherings'].map((name) => (
-              <li key={name} className="flex items-center justify-between gap-4 border-b border-line py-4">
-                <span className="font-bold text-fg-strong">{name}</span>
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">Soon</span>
+              <li key={name} className="border-b border-line py-4 text-fg-muted">
+                {name}
               </li>
             ))}
           </ul>
@@ -250,7 +252,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 export function Watch() {
   const empty = SERMONS.length === 0;
   return (
-    <section id="watch" aria-labelledby="watch-title" className="theme-paper section-y scroll-mt-16 !bg-ivory-200">
+    <section id="watch" aria-labelledby="watch-title" className="theme-paper section-y scroll-mt-16">
       <div className="container-x">
         <Reveal>
           <SectionHeading

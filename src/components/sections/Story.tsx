@@ -172,9 +172,8 @@ export function Story() {
                 </div>
               ))}
             </div>
-            {/* Only edges: a short fade into the words' column, and a low scrim under the chapter rail */}
-            <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/5 bg-gradient-to-r from-transparent to-ink-950" />
-            <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-1/3" />
+            {/* A hard edge against the words' column; only a low scrim under the chapter rail */}
+            <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-1/4" />
 
             {/* The chapter's numeral in outline, cross-fading with the photo */}
             {CHAPTERS.map((c, i) => (
@@ -235,7 +234,6 @@ export function Story() {
               {/* Small screens: the chapter's own photo */}
               <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:hidden">
                 <Photo photo={c.photo} sizes="100vw" className="h-full w-full object-cover" />
-                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-ink-950 to-transparent" />
               </div>
 
               <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-24 xl:px-24">

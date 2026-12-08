@@ -36,7 +36,7 @@ function ScrollThread() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 left-[3px] z-[45] w-[1.5px] print:hidden">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 left-[10px] z-[45] lg:left-[18px] w-[1.5px] print:hidden">
       <div ref={fill} className="pour-thread absolute inset-0 origin-top" style={{ transform: 'scaleY(0)' }} />
       <div ref={head} className="pour-thread-head absolute -left-[2.25px] top-0 h-1.5 w-1.5 rounded-full opacity-0" />
     </div>

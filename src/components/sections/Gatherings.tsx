@@ -350,7 +350,7 @@ export function Gatherings() {
         <div className="mt-20 md:mt-28">
           <Reveal>
             <h3 className="text-3xl sm:text-4xl">
-              Special <em>gatherings</em>
+              Special gatherings
             </h3>
             <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>
           </Reveal>

@@ -21,8 +21,8 @@ export function SiteFooter() {
             School of the <em className="font-serif font-normal italic tracking-[-0.01em] text-champagne-300">Spirit</em>
           </p>
           <div className="flex items-center gap-4">
-            <LogoMark size={56} />
-            <p className="eyebrow">{SITE.tagline}</p>
+            <LogoMark size={72} />
+            <p className="eyebrow whitespace-nowrap">{SITE.tagline}</p>
           </div>
         </div>
 

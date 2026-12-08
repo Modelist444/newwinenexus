@@ -213,8 +213,12 @@ h4 {
   font-family: var(--font-heading);
   font-weight: 500;
   color: var(--fg-strong, inherit);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
   text-wrap: balance;
+}
+/* Tight Clash tracking belongs to large sizes; small headings keep air between the letters */
+:is(h1, h2, h3, h4):is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-step-3"], [class*="text-step-4"]) {
+  letter-spacing: -0.028em;
 }
 /* The one serif: italic emphasis inside headings */
 :is(h1, h2, h3, .display) em {
@@ -777,7 +781,8 @@ html.cv-off #main > section:not(#top) {
   .hero-scrim {
     background:
       radial-gradient(85% 78% at 0% 100%, rgb(9 7 10 / 0.9) 18%, rgb(9 7 10 / 0.55) 42%, rgb(9 7 10 / 0) 70%),
-      linear-gradient(180deg, rgb(9 7 10 / 0.55) 0%, rgb(9 7 10 / 0) 16%, rgb(9 7 10 / 0) 72%, rgb(9 7 10 / 0.55) 100%);
+      radial-gradient(42% 30% at 100% 100%, rgb(9 7 10 / 0.72) 20%, rgb(9 7 10 / 0) 100%),
+      linear-gradient(180deg, rgb(9 7 10 / 0.55) 0%, rgb(9 7 10 / 0) 16%);
   }
 }
 /* Brand around a photo, never on it: a champagne hairline at the very edge, and a deep plum glow behind */
