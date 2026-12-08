@@ -6,8 +6,26 @@ import { onAnchorClick } from '../../lib/scroll';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { LogoMark } from '../ui/Logo';
+import { upcoming, useNow } from '../../lib/live';
 
 const NAV_IDS = NAV_ITEMS.map((item) => item.id);
+
+/** While a meeting is on: a small "Live now" pill that opens the live stream (hidden the rest of the week). */
+function LiveNow() {
+  const now = useNow(60_000);
+  if (!now || !SITE.liveUrl || !upcoming(now).live) return null;
+  return (
+    <a
+      href={SITE.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-champagne-300 px-4 text-xs font-bold uppercase tracking-[0.14em] text-ink-900"
+    >
+      <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-wine-500" />
+      Live now
+    </a>
+  );
+}
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -97,6 +115,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LiveNow />
             <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn hidden !min-h-11 border border-white/25 !py-2 text-ivory-50 hover:border-white/60 lg:inline-flex">
               <Youtube className="h-4 w-4" aria-hidden="true" />
               Watch online

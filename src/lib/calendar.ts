@@ -52,6 +52,14 @@ export function meetingIcs(meeting: Meeting): string {
   ].join('\r\n');
 }
 
+/**
+ * Where "Add to calendar" points: the .ics file the build writes to /cal/ (scripts/prerender.mjs), or, in
+ * development where that file does not exist, the same calendar as a data: link.
+ */
+export function meetingIcsUrl(meeting: Meeting): string {
+  return import.meta.env.DEV ? meetingIcsHref(meeting) : `/cal/${meeting.id}.ics`;
+}
+
 export function meetingIcsHref(meeting: Meeting): string {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(meetingIcs(meeting))}`;
 }

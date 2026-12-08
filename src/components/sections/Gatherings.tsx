@@ -1,10 +1,182 @@
-import { useState } from 'react';
-import { CalendarPlus, Download, MapPin, Share2 } from 'lucide-react';
-import { SITE, formatTime } from '../../data/site';
+import { useState, type CSSProperties } from 'react';
+import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
+import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { meetingIcsHref } from '../../lib/calendar';
+import { armsWide, handsRaisedRow } from '../../data/photos';
+import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
+import { countdown, localTime, upcoming, useNow, visitorZone } from '../../lib/live';
+import { onAnchorClick } from '../../lib/scroll';
+import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
+
+const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': handsRaisedRow } as const;
+
+/** How far the week has run from the last meeting's end to the next one's start (0 to 1). */
+function weekProgress(now: Date, nextStart: Date) {
+  const lastEnd = Math.max(
+    ...SITE.meetings.map((m) => {
+      const { start } = nextOccurrence(m, new Date(now.getTime() - 7 * 86_400_000));
+      const end = start.getTime() + m.durationMinutes * 60_000;
+      return end <= now.getTime() ? end : end - 7 * 86_400_000;
+    }),
+  );
+  const span = nextStart.getTime() - lastEnd;
+  return span > 0 ? Math.min(Math.max((now.getTime() - lastEnd) / span, 0), 1) : 0;
+}
+
+/**
+ * The next gathering, live: a countdown in days, hours and minutes, the start in WAT and in the visitor's own time,
+ * and a thread of light along the top filling as the week runs towards it. While a meeting is on it says so and
+ * offers the live stream. Before the page hydrates the numbers are held invisible at their final size.
+ */
+function NextGathering() {
+  const now = useNow(30_000);
+  const next = now ? upcoming(now) : null;
+  const live = !!next?.live;
+  const left = next && now ? countdown(next.start, now) : { days: 0, hours: 0, minutes: 0 };
+  const zone = now ? visitorZone(now) : null;
+  const ready = next ? 'opacity-100' : 'opacity-0';
+  const progress = next && now ? (live ? 1 : weekProgress(now, next.start)) : 0;
+
+  // Visitors abroad see their own time in this slot; visitors on WAT (and the prerendered page) see the venue
+  const abroad = !!(next && zone && !zone.sameAsJos);
+  const yourTime = !abroad
+    ? ''
+    : live
+      ? `Started at ${localTime(next!.start, false)} in ${zone!.city}, your time`
+      : `${localTime(next!.start)} in ${zone!.city}, your time`;
+
+  return (
+    <div
+      className="theme-dark light relative isolate mt-12 overflow-hidden rounded-card shadow-[var(--shadow-e4)]"
+      style={{ '--lx': '85%', '--ly': '0%', '--light-strength': '0.2' } as CSSProperties}
+    >
+      {/* The week as a thread of light travelling from the last meeting to the next, with a glowing head */}
+      <div aria-hidden="true" className="relative h-[2px] bg-white/10">
+        <div
+          className="week-thread absolute inset-y-0 left-0 w-full origin-left transition-transform duration-1000 ease-[var(--ease-out)]"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+        {/* The head rides a full-width carrier moved by transform, so nothing animates layout */}
+        <span
+          className="absolute inset-0 transition-[transform,opacity] duration-1000 ease-[var(--ease-out)]"
+          style={{ transform: `translateX(${progress * 100}%)`, opacity: progress > 0 ? 1 : 0 }}
+        >
+          <span className="week-head absolute left-0 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-champagne-300" />
+        </span>
+      </div>
+
+      <div className="grid gap-7 p-6 sm:gap-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+        <div aria-live="polite">
+          {live ? (
+            <p className="inline-flex items-center gap-2.5 rounded-full bg-champagne-300 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-ink-900">
+              <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-wine-500" />
+              Live now
+            </p>
+          ) : (
+            <p className="eyebrow is-lit">
+              <span>Next gathering</span>
+            </p>
+          )}
+          <h3 className={`mt-5 font-heading text-step-4 font-medium leading-[0.95] tracking-[-0.03em] text-fg-strong transition-opacity duration-500 ${ready}`}>
+            {next ? next.meeting.name : SITE.meetings[0].name}
+          </h3>
+          <p className={`mt-4 text-step-1 text-fg transition-opacity duration-500 ${ready}`}>
+            {next ? `${next.meeting.day} · ${formatTime(next.meeting.time)} ${SITE.timezoneLabel}` : ' '}
+          </p>
+          <p className="mt-2 min-h-7 text-step-0">
+            {abroad ? (
+              <span className="font-semibold text-fg-strong">{yourTime}</span>
+            ) : (
+              <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex items-center gap-2 text-fg">
+                <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                {SITE.venue.short}
+              </a>
+            )}
+          </p>
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            {live && SITE.liveUrl ? (
+              <a href={SITE.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4">
+                <Play className="h-4 w-4" aria-hidden="true" />
+                Watch live
+              </a>
+            ) : (
+              <a
+                href={meetingIcsUrl(next?.meeting ?? SITE.meetings[0])}
+                className={`btn btn-primary px-4 ${ready}`}
+                aria-label={`Add ${(next?.meeting ?? SITE.meetings[0]).name} to your calendar`}
+              >
+                <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                Add to calendar
+              </a>
+            )}
+            {live ? (
+              <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-secondary px-4">
+                Plan a visit
+              </a>
+            ) : (
+              <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary px-4">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+                Directions
+              </a>
+            )}
+          </div>
+        </div>
+
+        {live && SITE.liveUrl ? (
+          /* While live: one large target to the stream, the logo's ring around a play mark */
+          <a
+            href={SITE.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch ${next!.meeting.name} live on YouTube`}
+            className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 lg:mx-0"
+          >
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-300 text-ink-900">
+              <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
+            </span>
+          </a>
+        ) : (
+          /* Countdown, to the minute: calm, nothing ticks every second */
+          <dl className={`flex gap-[clamp(1.5rem,4vw,3.5rem)] md:max-w-md md:justify-between lg:max-w-none lg:justify-start border-t border-line pt-6 transition-opacity duration-500 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 ${ready}`} aria-hidden={!next}>
+            {(
+              [
+                ['days', left.days],
+                ['hours', left.hours],
+                ['minutes', left.minutes],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd>
+                  <span className="numeral block text-[clamp(2.5rem,12vw,3.5rem)] tabular-nums sm:text-[clamp(3rem,9vw,6rem)]">{String(value).padStart(2, '0')}</span>
+                  <span aria-hidden="true" className="mt-2 block text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                    {label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** "8:30 AM in London": the visitor's own time for a meeting. Shown only in the browser, and not to visitors on WAT. */
+function YourTime({ meeting }: { meeting: Meeting }) {
+  const now = useNow(60_000);
+  const zone = now ? visitorZone(now) : null;
+  if (!now || !zone || zone.sameAsJos) return null;
+  const { start } = nextOccurrence(meeting, now);
+  return (
+    <p className="mt-3 text-step-0 font-semibold text-fg-strong">
+      {localTime(start, false)} in {zone.city}
+      <span className="font-normal text-fg-muted"> (your time)</span>
+    </p>
+  );
+}
 
 const FLYER_SRC = encodeURI(SITE.downloads.meetingsFlyer);
 // Lighter WebP copies of that flyer for display only; Download and Share use the original above.
@@ -67,8 +239,12 @@ export function Gatherings() {
               </>
             }
           >
-            <p>Two weekly meetings at {SITE.venue.name}. Everyone is welcome. All times are West Africa Time.</p>
+            <p>Two weekly meetings at {SITE.venue.name}. Everyone is welcome. All times are West Africa Time (UTC+1).</p>
           </SectionHeading>
+        </Reveal>
+
+        <Reveal>
+          <NextGathering />
         </Reveal>
 
         {/* Weekly meetings: giant numerals and rules instead of boxes */}
@@ -76,38 +252,53 @@ export function Gatherings() {
           {SITE.meetings.map((meeting, i) => {
             const [time, ampm] = formatTime(meeting.time).split(' ');
             return (
-              <li key={meeting.id} className={`border-b rule py-10 md:py-14 ${i === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'}`}>
-                <Reveal delay={i * 0.1}>
-                  <article aria-labelledby={`${meeting.id}-title`}>
+              <li key={meeting.id} className={`group border-b rule py-10 md:py-14 ${i === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'}`}>
+                <Reveal delay={i * 0.1} className="h-full">
+                  <article aria-labelledby={`${meeting.id}-title`} className="flex h-full flex-col">
+                    <div className="relative mb-8 aspect-[16/10] overflow-hidden rounded-card">
+                      <Photo
+                        photo={MEETING_PHOTO[meeting.id as keyof typeof MEETING_PHOTO]}
+                        variant="duo"
+                        sizes="(min-width: 768px) 45vw, 100vw"
+                        className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <p className="eyebrow">Every {meeting.day}</p>
                     <p className="mt-6 flex items-start gap-3">
-                      <span className="numeral text-[clamp(4.5rem,15vw,9.5rem)]">{time}</span>
+                      <span className="numeral text-[clamp(4.5rem,15vw,9.5rem)]">
+                        {time.split(':')[0]}
+                        <span className="numeral-colon">:</span>
+                        {time.split(':')[1]}
+                      </span>
                       <span className="mt-1 flex flex-col text-base font-bold leading-tight sm:text-lg">
                         <span className="text-fg-strong">{ampm}</span>
                         <span className="text-fg-muted">{SITE.timezoneLabel}</span>
                       </span>
                     </p>
+                    <YourTime meeting={meeting} />
                     <h3 id={`${meeting.id}-title`} className="mt-7 text-3xl sm:text-4xl">
                       {meeting.name}
                     </h3>
                     <p className="mt-3 max-w-md text-fg-muted">{meeting.description}</p>
-                    <p className="mt-4 flex items-start gap-2 text-sm text-fg">
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                      {SITE.venue.short}
-                    </p>
-                    <div className="mt-7 flex flex-wrap gap-3">
+                    <div className="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-6 text-sm">
                       <a
-                        href={meetingIcsHref(meeting)}
-                        download={`${meeting.id}.ics`}
-                        className="btn btn-primary"
+                        href={SITE.venue.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-quiet inline-flex min-h-11 items-center gap-2 text-fg"
+                        aria-label={`Directions to ${SITE.venue.short}`}
+                      >
+                        <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                        {SITE.venue.short}
+                      </a>
+                      <a
+                        href={meetingIcsUrl(meeting)}
+                        className="link-quiet inline-flex min-h-11 items-center gap-2 text-fg"
                         aria-label={`Add ${meeting.name} to your calendar`}
                       >
-                        <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                        <CalendarPlus className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                         Add to calendar
-                      </a>
-                      <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                        <MapPin className="h-4 w-4" aria-hidden="true" />
-                        Directions
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     </div>
                   </article>
@@ -119,16 +310,16 @@ export function Gatherings() {
 
         {/* Flyer: the one elevated object in the section */}
         <Reveal className="mt-16 md:mt-24">
-          <aside aria-labelledby="flyer-title" className="grid items-center gap-10 md:grid-cols-[minmax(0,19rem)_1fr] lg:gap-20">
+          <aside aria-labelledby="flyer-title" className="grid items-center gap-10 md:grid-cols-[minmax(0,16.25rem)_1fr] lg:gap-20">
             <a
               href={FLYER_SRC}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-auto block w-full max-w-64 overflow-hidden rounded-card shadow-[var(--shadow-e3)] transition-transform duration-500 md:mx-0 md:max-w-none md:-rotate-2 [@media(hover:hover)]:hover:rotate-0"
+              className="mx-auto block w-full max-w-64 overflow-hidden rounded-[1.5rem] bg-ink-950 p-3 shadow-[var(--shadow-e3)] transition-transform duration-500 md:mx-0 md:max-w-none md:-rotate-2 [@media(hover:hover)]:hover:rotate-0"
             >
               <picture>
-                <source type="image/webp" srcSet={FLYER_WEBP} sizes="(min-width: 768px) 19rem, 16rem" />
-                <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full" />
+                <source type="image/webp" srcSet={FLYER_WEBP} sizes="(min-width: 768px) 16.25rem, 16rem" />
+                <img src={FLYER_SRC} alt={FLYER_ALT} width={889} height={1280} loading="lazy" decoding="async" className="h-auto w-full rounded-2xl" />
               </picture>
             </a>
             <div>
@@ -166,8 +357,8 @@ export function Gatherings() {
           <ul className="mt-8 grid border-t rule md:grid-cols-3">
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
-                <h4 className="mt-3 text-xl sm:text-2xl">{g.title}</h4>
+                <p className="min-h-10 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
+                <h4 className="mt-3 text-xl sm:text-2xl md:min-h-[2lh]">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}

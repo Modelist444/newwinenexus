@@ -54,7 +54,14 @@ export const SITE = {
   whatsapp: '2348101938603' as string,
 
   /** Prefilled WhatsApp message for the contact and footer buttons (the prayer form sends its own text) */
-  whatsappGreeting: 'Hello Newwine Nexus, I found you on newwinenexus.com and would like to know more.' as string,
+  whatsappGreeting: 'Hello New Wine School of the Spirit, I found you on newwinenexus.com and would like to know more.' as string,
+
+  /**
+   * "Watch live" link, shown only while a meeting is on (Gatherings and the header).
+   * ASSUMPTION to confirm with the ministry: meetings are streamed live on the YouTube channel; /live opens
+   * whatever the channel is streaming now. Empty = no live link anywhere.
+   */
+  liveUrl: `${CONTACTS.socials.youtube}/live` as string,
 
   social: {
     youtube: CONTACTS.socials.youtube,

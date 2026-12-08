@@ -15,7 +15,11 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+
+// 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
+fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
+for (const [id, ics] of calendars()) fs.writeFileSync(path.join(dist, 'cal', `${id}.ics`), ics);
 const appHtml = await render();
 
 let html = fs.readFileSync(indexPath, 'utf8');
