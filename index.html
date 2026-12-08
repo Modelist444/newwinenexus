@@ -5,6 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#120613" />
+    <!--
+      Before first paint: mark that JavaScript runs (.js), and pick the experience tier.
+      tier-lite: reduced motion, Save-Data, a 2g/3g connection, 2 GB memory or less, or 2 CPU cores or fewer.
+      Everything else is tier-full. The lite tier skips the opening, the cursor and drifting light.
+    -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var n = navigator, c = n.connection || {};
+          var lite =
+            matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            c.saveData === true ||
+            /(^|slow-)2g|3g/.test(c.effectiveType || '') ||
+            (n.deviceMemory && n.deviceMemory <= 2) ||
+            (n.hardwareConcurrency && n.hardwareConcurrency <= 2);
+          d.classList.add(lite ? 'tier-lite' : 'tier-full');
+        } catch (e) {
+          d.classList.add('tier-lite');
+        }
+      })();
+    </script>
     <title>New Wine School of the Spirit — Jos, Plateau State, Nigeria</title>
     <meta name="description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us for Supernatural Quantum Leap on Sundays at 9:30 AM and School of the Spirit on Mondays at 4:30 PM (WAT) at the Newwine Nexus Centre, opposite New Government House, Rayfield, Jos, or watch online." />
     <link rel="canonical" href="https://newwinenexus.com/" />
@@ -35,7 +58,7 @@
 
     <!-- Self-hosted fonts (Fontshare, ITF Free Font License): preload the two used above the fold -->
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ClashDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Hero photo (the largest paint): fetch it early at the right size -->
     <link
