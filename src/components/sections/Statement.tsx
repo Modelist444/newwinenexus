@@ -15,7 +15,7 @@ export function Statement() {
       <div className="relative h-[92svh] min-h-[36rem] lg:h-[100svh] lg:max-h-[64rem]">
         <Photo
           photo={prayerHandsPurple}
-          sizes="(orientation: portrait) 140vh, 100vw"
+          sizes="(orientation: portrait) 92vh, 100vw"
           decorative
           focal={[64, 30]}
           className="statement-photo absolute inset-0 h-full w-full object-cover"

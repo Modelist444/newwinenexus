@@ -68,7 +68,7 @@ export function Hero() {
         <div ref={photo} className="absolute inset-0 will-change-transform">
           <Photo
             photo={handsRaised}
-            sizes="(orientation: portrait) 175vh, 100vw"
+            sizes="(orientation: portrait) 62vh, 100vw"
             priority
             decorative
             style={{ objectPosition: undefined }}
