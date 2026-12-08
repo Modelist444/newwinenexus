@@ -265,7 +265,7 @@ export function Gatherings() {
                     </div>
                     <p className="eyebrow">Every {meeting.day}</p>
                     <p className="mt-6 flex items-start gap-3">
-                      <span className="numeral text-[clamp(3.75rem,11vw,6.25rem)]">
+                      <span className="numeral text-[clamp(3rem,8vw,4.25rem)]">
                         {time.split(':')[0]}
                         <span className="numeral-colon">:</span>
                         {time.split(':')[1]}
@@ -358,7 +358,7 @@ export function Gatherings() {
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
                 <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent md:min-h-[2lh]">{g.when}</p>
-                <h4 className="mt-3 text-2xl sm:text-3xl md:min-h-[2lh]">{g.title}</h4>
+                <h4 className="mt-3 text-2xl sm:text-3xl md:min-h-[3lh]">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}

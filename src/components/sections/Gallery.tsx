@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Play } from 'lucide-react';
 import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
@@ -26,38 +26,6 @@ const STORIES: Story[] = [
   story('graduation', EVENTS.graduation, rowsOfGraduates, GALLERY_GRADUATION),
 ];
 
-/** The story mark: the logo's ring, broken into one segment per photo, round the number of photos. */
-function StoryRing({ count }: { count: number }) {
-  const gap = Math.min((1.5 * count) / 360, 0.3); // about 1.5 degrees between segments: a ring of light, not dashes
-  return (
-    <span
-      aria-hidden="true"
-      className="absolute right-5 top-5 grid h-16 w-16 place-items-center sm:h-20 sm:w-20"
-    >
-      {/* On hover or focus the ring turns by one photo, like the story moving on */}
-      <svg
-        viewBox="0 0 64 64"
-        className="absolute inset-0 h-full w-full drop-shadow-[0_0_6px_rgb(254_218_182/0.7)] transition-transform duration-700 ease-[var(--ease-out)] group-hover:[transform:rotate(var(--turn))] group-focus-visible:[transform:rotate(var(--turn))]"
-        style={{ '--turn': `${360 / count}deg` } as CSSProperties}
-      >
-        <circle cx="32" cy="32" r="29" fill="rgb(18 6 19 / 0.45)" />
-        <circle
-          cx="32"
-          cy="32"
-          r="29"
-          fill="none"
-          stroke="var(--color-champagne-300)"
-          strokeWidth="1.5"
-          pathLength={count}
-          strokeDasharray={`${1 - gap} ${gap}`}
-          transform="rotate(-90 32 32)"
-        />
-      </svg>
-      <span className="relative font-heading text-xl font-medium tabular-nums text-fg-strong sm:text-2xl">{count}</span>
-    </span>
-  );
-}
-
 /**
  * The gallery as two stories, one per gathering, each a pile of prints in true colour: flick the top print aside for
  * the next, or open the story full screen (StoryViewer). Below them, a film when SITE.film is set.
@@ -70,11 +38,10 @@ export function Gallery() {
   };
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16 !bg-ink-neutral">
+    <section id="gallery" aria-labelledby="gallery-title" className="theme-dark section-y scroll-mt-16">
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            split
             id="gallery-title"
             eyebrow="Gallery"
             title={
@@ -99,7 +66,6 @@ export function Gallery() {
                   onOpen={(i) => setOpen({ story: s, start: i })}
                   onIntent={loadViewer}
                 >
-                  <StoryRing count={s.photos.length} />
                   <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                     <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">
                       {s.when} · {s.photos.length} photos

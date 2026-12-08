@@ -76,7 +76,6 @@ export function Visit() {
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            split
             id="visit-title"
             eyebrow="Visit and contact"
             title={

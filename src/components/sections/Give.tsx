@@ -152,7 +152,7 @@ function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove
       <div className="relative flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm text-fg">
-            <span className="font-bold text-fg-strong">{account.bankName}</span> · {account.label}
+            <span className="whitespace-nowrap font-bold text-fg-strong">{account.bankName}</span> · <span className="whitespace-nowrap">{account.label}</span>
             {shownAbove && <span className="ml-2 text-xs font-bold uppercase tracking-[0.12em] text-accent">Shown above</span>}
           </p>
           <p className={`mt-0.5 font-bold tabular-nums text-fg-strong [overflow-wrap:anywhere] ${isEmail ? 'text-sm sm:text-base' : 'font-heading text-step-1 font-medium tracking-[0.04em]'}`}>

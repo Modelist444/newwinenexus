@@ -60,8 +60,6 @@
   --color-ink-950: #0c040d;
   --color-ink-900: #120613; /* logo darkest */
   --color-ink-800: #1a0a1e;
-  /* Neutral ink for photo-heavy fields (the gallery) */
-  --color-ink-neutral: #0e0c10;
   /* Raised ink: near neutral, for cards and panels on deep ink (purple is kept for accents) */
   --color-ink-750: #18121b;
   --color-ink-700: #211a25;
@@ -219,7 +217,7 @@ h4 {
   text-wrap: balance;
 }
 /* Tight Clash tracking belongs to large sizes; small headings keep air between the letters */
-:is(h1, h2, h3, h4):is([class*="text-3xl"], [class*="text-4xl"], [class*="text-5xl"], [class*="text-step-3"], [class*="text-step-4"]) {
+:is(h1, h2, h3, h4):is([class*="text-5xl"], [class*="text-step-4"]) {
   letter-spacing: -0.028em;
 }
 /* The one serif: italic emphasis inside headings */
@@ -620,16 +618,6 @@ html.cv-off #main > section:not(#top) {
 }
 .story-title em {
   font-size: 1.08em;
-}
-/* A chapter numeral drawn as an outline of light */
-.numeral-outline {
-  font-family: var(--font-heading);
-  font-size: var(--text-step-7);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(243 214 176 / 0.16);
 }
 
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------

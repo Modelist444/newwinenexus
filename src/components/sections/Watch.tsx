@@ -48,13 +48,13 @@ function LatestUploads() {
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[rgb(9_7_10/0.55)] to-transparent" />
-            <span className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
+            <span className="absolute inset-x-0 top-0 flex flex-row-reverse items-center justify-end gap-4 p-5 sm:gap-6 sm:p-8">
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
                 <span className="mt-1 block text-sm text-fg-muted">Plays here, from YouTube</span>
               </span>
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center self-end rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
             </span>
@@ -71,7 +71,7 @@ function ChannelPanel({ empty }: { empty: boolean }) {
     <div className="flex h-full flex-col">
       {empty ? (
         <>
-          <h3 className="text-3xl sm:text-4xl">
+          <h3 className="text-2xl sm:text-3xl">
             Teachings are coming
           </h3>
           <p className="mt-3 text-fg-muted">
@@ -255,7 +255,7 @@ export function Watch() {
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            split
+            align="center"
             id="watch-title"
             eyebrow="Watch"
             title={

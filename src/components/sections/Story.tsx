@@ -184,16 +184,6 @@ export function Story() {
             {/* A hard edge against the words' column; only a low scrim under the chapter rail */}
             <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-1/4" />
 
-            {/* The chapter's numeral in outline, cross-fading with the photo */}
-            {CHAPTERS.map((c, i) => (
-              <span
-                key={c.n}
-                aria-hidden="true"
-                className={`numeral-outline pointer-events-none absolute bottom-24 right-10 transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
-              >
-                {c.n}
-              </span>
-            ))}
 
             {/* Chapter rail: lines of light fill as the chapters pass (transform and opacity only) */}
             <ol aria-hidden="true" className="absolute bottom-10 left-10 right-10 flex gap-8">
@@ -231,7 +221,7 @@ export function Story() {
               }}
               data-i={i}
               aria-labelledby={`story-${c.n}`}
-              className="relative flex flex-col lg:min-h-[90svh] lg:justify-start lg:pt-[18svh]"
+              className="relative flex flex-col lg:min-h-[100svh] lg:justify-center lg:py-[10svh]"
             >
               {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
               <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">
@@ -245,7 +235,7 @@ export function Story() {
                 <Photo photo={c.photo} sizes="100vw" className="h-full w-full object-cover" />
               </div>
 
-              <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-24 xl:px-24">
+              <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-0 xl:px-24">
                 <p className="eyebrow">
                   <span>
                     {c.n} · {c.label}
