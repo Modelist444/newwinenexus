@@ -1,6 +1,8 @@
 import { prerender } from 'react-dom/static';
 import { Root } from './Root.tsx';
 import { SITE } from './data/site';
+import * as photos from './data/photos';
+import type { Photo } from './data/photos';
 import { meetingIcs } from './lib/calendar';
 import { serviceWorkerSource } from './lib/serviceWorker';
 
@@ -20,6 +22,18 @@ export async function render(): Promise<string> {
 /** Build-time only: dist/sw.js, on or off by SITE.offline (the kill switch). */
 export function serviceWorker(version: string): string {
   return serviceWorkerSource(SITE.offline, version);
+}
+
+/**
+ * Build-time only: photos that may show someone under 18 and that the ministry has not approved yet
+ * (SITE.approvedPhotos). The page never shows them; the build also leaves their files out of dist, so they are not
+ * published at all until approved.
+ */
+export function heldPhotoIds(): string[] {
+  return Object.values(photos)
+    .filter((p): p is Photo => typeof p === 'object' && p !== null && 'id' in p && 'mayShowMinor' in p)
+    .filter((p) => p.mayShowMinor && !SITE.approvedPhotos.includes(p.id))
+    .map((p) => p.id);
 }
 
 /** Build-time only: one weekly calendar file per meeting, written to dist/cal/<id>.ics (see meetingIcsUrl). */

@@ -10,6 +10,7 @@
 //    opened in the background never paints) and, without Paint Timing, the next frame.
 // 5. Writes dist/sw.js: the offline worker, or, with SITE.offline off, the worker that removes itself (the kill
 //    switch; see src/lib/serviceWorker.ts). Its version is a hash of the finished page, so each deploy replaces it.
+// 6. Leaves the files of held photos (see src/entry-prerender.tsx, heldPhotoIds) out of dist.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars, serviceWorker } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker, heldPhotoIds } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
 // 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
@@ -52,6 +53,21 @@ fs.writeFileSync(indexPath, html);
 const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(dist, 'sw.js'), serviceWorker(version));
 
+// 6. Held photos (may show someone under 18, not approved yet in SITE.approvedPhotos): leave their files out of the
+//    published site. They stay in public/images/photos and ship by themselves once approved.
+const photosDir = path.join(dist, 'images', 'photos');
+let held = 0;
+for (const id of heldPhotoIds()) {
+  if (html.includes(id)) throw new Error(`prerender: held photo ${id} is on the page`);
+  for (const file of fs.existsSync(photosDir) ? fs.readdirSync(photosDir) : []) {
+    if (file.startsWith(`${id}-`)) {
+      fs.rmSync(path.join(photosDir, file));
+      held++;
+    }
+  }
+}
+
 fs.rmSync(ssrDir, { recursive: true, force: true });
 
 console.log(`prerender: ${(appHtml.length / 1024).toFixed(1)} KB of HTML and ${(css.length / 1024).toFixed(1)} KB of CSS inlined into dist/index.html`);
+if (held) console.log(`prerender: ${held} files of held photos left out of dist`);
