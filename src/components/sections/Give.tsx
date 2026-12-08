@@ -173,7 +173,7 @@ function AccountName() {
       <Pour on={pour} />
       <p className="relative text-sm text-fg-muted">Account name (the same for every account)</p>
       <div className="relative mt-1 flex items-end justify-between gap-3">
-        <p className="min-w-0 pr-2 font-heading text-lg font-medium leading-tight text-fg-strong sm:pr-4 sm:text-2xl lg:text-xl xl:text-2xl">{ACCOUNT_NAME}</p>
+        <p className="min-w-0 pr-2 font-heading text-base font-medium leading-tight text-fg-strong sm:pr-4 sm:text-2xl lg:text-xl xl:text-2xl">{ACCOUNT_NAME}</p>
         <CopyButton copied={copied} onCopy={copy} label="Account name" />
       </div>
     </div>

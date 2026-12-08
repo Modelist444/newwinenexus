@@ -15,7 +15,7 @@ export function SiteFooter() {
       <div className="container-x">
         {/* Large wordmark */}
         <div className="flex flex-col gap-8 border-b border-line pb-14 lg:flex-row lg:items-end lg:justify-between">
-          <p className="font-heading text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.045em] text-fg-strong">
+          <p className="font-heading text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.92] tracking-[-0.03em] text-fg-strong [word-spacing:0.08em]">
             New Wine
             <br />
             School of the <em className="font-serif font-normal italic tracking-[-0.01em] text-champagne-300">Spirit</em>

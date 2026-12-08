@@ -190,7 +190,7 @@ export function PrayerForm() {
       )}
 
       <div className="flex flex-wrap items-center gap-3 pt-1">
-        <button type="submit" disabled={state === 'sending'} className="btn btn-primary disabled:opacity-60">
+        <button type="submit" disabled={state === 'sending'} className="btn btn-primary">
           {CAN_SEND ? <Send className="h-4 w-4" aria-hidden="true" /> : <Mail className="h-4 w-4" aria-hidden="true" />}
           {state === 'sending' ? 'Sending…' : CAN_SEND ? (isPrayer ? 'Send prayer request' : 'Send message') : 'Email us'}
         </button>

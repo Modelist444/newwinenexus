@@ -166,7 +166,7 @@ export function Prints({
             }
             onOpen(top);
           }}
-          className="group absolute inset-0 z-20 block touch-pan-y select-none text-left"
+          className="group absolute inset-0 z-20 block touch-pan-y select-none overflow-hidden text-left"
           style={{
             transform: dx && !leaving ? `translate3d(${dx}px, 0, 0) rotate(${dx / 28}deg)` : undefined,
             opacity: leaving ? 0 : 1,
@@ -179,7 +179,7 @@ export function Prints({
       </div>
       {n > 1 && (
         <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="text-sm text-fg-muted">
+          <p className="text-sm text-fg">
             <span className="hidden [@media(hover:hover)]:inline">Drag a print aside</span>
             <span className="[@media(hover:hover)]:hidden">Swipe a print aside</span> to see the next, or open the story.
           </p>

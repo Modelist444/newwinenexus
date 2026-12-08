@@ -46,10 +46,10 @@ export function PlanVisit() {
       </div>
 
       {/* A full hall in worship, edge to edge: what a first visit looks like. Nothing on it but a hairline of light. */}
-      <div className="relative mt-12 aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:mt-16 lg:aspect-[21/9]">
+      <div className="relative mt-12 aspect-square overflow-hidden sm:aspect-[16/9] lg:mt-16 lg:aspect-[21/9]">
         <Photo
           photo={fullHall}
-          sizes="100vw"
+          sizes="(max-width: 639px) 150vw, 100vw"
           decorative
           className="absolute inset-0 h-full w-full object-cover"
           focal={[46, 58]}

@@ -32,7 +32,7 @@ const CHAPTERS: Chapter[] = [
       </>
     ),
     photo: joyfulWorshippers,
-    pinFocal: [46, 40],
+    pinFocal: [48, 72],
     body: (
       <p className="lede">
         {SITE.name} is a ministry in Jos, Plateau State, Nigeria, led by {SITE.leader}. Whoever you are and wherever you
@@ -221,7 +221,7 @@ export function Story() {
               }}
               data-i={i}
               aria-labelledby={`story-${c.n}`}
-              className="relative flex flex-col lg:min-h-[100svh] lg:justify-center lg:py-[10svh]"
+              className="relative flex flex-col lg:min-h-[80svh] lg:justify-center lg:py-[8svh]"
             >
               {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
               <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">

@@ -256,7 +256,7 @@ export function Gatherings() {
               <li key={meeting.id} className={`group border-b rule py-10 md:py-14 ${i === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'}`}>
                 <Reveal delay={i * 0.1} className="h-full">
                   <article aria-labelledby={`${meeting.id}-title`} className="flex h-full flex-col">
-                    <div className="frame mb-8 aspect-[16/10] overflow-hidden rounded-card">
+                    <div className="frame mb-8 aspect-[4/3] overflow-hidden rounded-card">
                       <Photo
                         photo={MEETING_PHOTO[meeting.id as keyof typeof MEETING_PHOTO]}
                         sizes="(min-width: 768px) 45vw, 100vw"
@@ -358,7 +358,7 @@ export function Gatherings() {
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
                 <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent md:min-h-[2lh]">{g.when}</p>
-                <h4 className="mt-3 text-2xl sm:text-3xl md:min-h-[3lh]">{g.title}</h4>
+                <h4 className="mt-3 text-2xl sm:text-3xl">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}
