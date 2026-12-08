@@ -1,11 +1,15 @@
-import { useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useState, type CSSProperties } from 'react';
 import { Play } from 'lucide-react';
 import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
-import { StoryViewer } from '../ui/StoryViewer';
+
+// The full-screen viewer is its own chunk: fetched when a visitor points at, focuses or taps a story, not with the page
+const loadViewer = () => import('../ui/StoryViewer');
+const StoryViewer = lazy(() => loadViewer().then((m) => ({ default: m.StoryViewer })));
+const preload = { onPointerEnter: loadViewer, onPointerDown: loadViewer, onFocus: loadViewer };
 
 type Story = { id: string; title: string; when: string; cover: PhotoData; photos: readonly PhotoData[] };
 
@@ -88,6 +92,7 @@ export function Gallery() {
               <article aria-labelledby={`story-${s.id}-title`}>
                 <button
                   type="button"
+                  {...preload}
                   onClick={() => setOpen({ story: s, start: 0 })}
                   className="group relative block aspect-[4/5] w-full overflow-hidden rounded-card text-left shadow-[var(--shadow-e3)] sm:aspect-[5/6] lg:aspect-[5/4]"
                   aria-label={`Open the story: ${s.title}, ${s.photos.length} photos`}
@@ -120,6 +125,7 @@ export function Gallery() {
                     <li key={p.id}>
                       <button
                         type="button"
+                        {...preload}
                         onClick={() => setOpen({ story: s, start: i + 1 })}
                         className="group relative block aspect-square w-full overflow-hidden rounded-panel"
                         aria-label={`Open ${s.title} at photo ${i + 2}: ${p.alt}`}
@@ -142,13 +148,15 @@ export function Gallery() {
       </div>
 
       {open && (
-        <StoryViewer
-          title={open.story.title}
-          when={open.story.when}
-          photos={open.story.photos}
-          start={open.start}
-          onClose={() => setOpen(null)}
-        />
+        <Suspense fallback={null}>
+          <StoryViewer
+            title={open.story.title}
+            when={open.story.when}
+            photos={open.story.photos}
+            start={open.start}
+            onClose={() => setOpen(null)}
+          />
+        </Suspense>
       )}
     </section>
   );

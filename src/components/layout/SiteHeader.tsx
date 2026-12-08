@@ -83,12 +83,12 @@ export function SiteHeader() {
             href="#top"
             onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))}
             className="flex min-h-11 items-center gap-3 rounded-full pr-2"
-            aria-label={`${SITE.name}, back to top`}
           >
             <LogoMark size={40} />
             <span className="font-heading font-medium text-ivory-50 leading-tight tracking-[-0.01em] text-base sm:text-lg">
               <span className="sm:hidden">{SITE.shortName}</span>
               <span className="hidden sm:inline">{SITE.name}</span>
+              <span className="sr-only">, back to top</span>
             </span>
           </a>
 

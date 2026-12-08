@@ -1,3 +1,4 @@
+import { startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Root } from './Root.tsx';
 import { renderAllSections } from './lib/scroll';
@@ -11,7 +12,11 @@ if (window.location.hash.length > 1) renderAllSections();
 // The build prerenders the page into #root and loads this script after the first paint (scripts/prerender.mjs),
 // so hydrate that HTML in place. In dev #root is empty, so render from scratch.
 if (container.hasChildNodes()) {
-  hydrateRoot(container, <Root />);
+  // As a transition, hydration runs in small slices and gives the browser room to paint and respond between them,
+  // instead of one long task while the page is already visible and tappable (the prerendered links work meanwhile).
+  startTransition(() => {
+    hydrateRoot(container, <Root />);
+  });
 } else {
   createRoot(container).render(<Root />);
 }

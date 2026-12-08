@@ -61,12 +61,16 @@ function Digits({ value }: { value: string }) {
   if (!/^\d{10}$/.test(value)) return <>{value}</>;
   const groups = [value.slice(0, 4), value.slice(4, 7), value.slice(7)];
   return (
-    <span aria-label={value} className="whitespace-nowrap">
-      {groups.map((g, i) => (
-        <span key={i} aria-hidden="true" className={i ? 'ml-[0.28em]' : ''}>
-          {g}
-        </span>
-      ))}
+    <span className="whitespace-nowrap">
+      {/* Read out as one number; shown in groups */}
+      <span className="sr-only">{value}</span>
+      <span aria-hidden="true">
+        {groups.map((g, i) => (
+          <span key={i} className={i ? 'ml-[0.28em]' : ''}>
+            {g}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

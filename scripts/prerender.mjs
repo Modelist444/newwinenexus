@@ -3,9 +3,11 @@
 //    (headline, text, photo, buttons) paints as soon as the HTML arrives, before any JavaScript.
 //    main.tsx then hydrates this HTML instead of rendering from scratch.
 // 2. Inlines the stylesheet (about 15 KB gzipped) so the first paint does not wait for a second request.
-// 3. Requests the app script only after the first paint. The page is readable without it (in-page links work
-//    natively), so on a slow connection the fonts and the hero photo get the bandwidth first; the script then
-//    hydrates the page.
+// 3. Requests the app script only after the first contentful paint has actually been shown (Paint Timing), not
+//    merely after the first frame began: on a slow first frame the page appears before any script work.
+//    The page is readable without it (in-page links work natively), so on a slow connection the fonts and the
+//    hero photo get the bandwidth first; the script then hydrates the page. Fallbacks: a 3 s timer (a tab
+//    opened in the background never paints) and, without Paint Timing, the next frame.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,10 +40,11 @@ if (!entry.test(html)) throw new Error('prerender: app script tag not found in d
 html = html.replace(
   entry,
   (_, src) =>
-    `<script>requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='${src}';document.head.appendChild(s)},0)})</script>`,
+    `<script>(function(){var done=0;function go(){if(done)return;done=1;var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='${src}';document.head.appendChild(s)}try{if(PerformanceObserver.supportedEntryTypes.indexOf('paint')>-1){new PerformanceObserver(function(l){if(l.getEntriesByName('first-contentful-paint').length)setTimeout(go,0)}).observe({type:'paint',buffered:true});setTimeout(go,3000);return}}catch(e){}requestAnimationFrame(function(){setTimeout(go,0)})})()</script>`,
 );
 
 fs.writeFileSync(indexPath, html);
+
 fs.rmSync(ssrDir, { recursive: true, force: true });
 
 console.log(`prerender: ${(appHtml.length / 1024).toFixed(1)} KB of HTML and ${(css.length / 1024).toFixed(1)} KB of CSS inlined into dist/index.html`);
