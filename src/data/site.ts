@@ -124,6 +124,21 @@ export const SITE = {
     givingDetails: '/Giving.jpg',
     meetingsFlyer: '/Sunday and Monday Flyer.jpg',
   },
+
+  /**
+   * Photos marked mayShowMinor in src/data/photos.ts (their id, e.g. "inwas-young-men-singing") that the ministry has
+   * approved for the site. Until a photo's id is listed here it is not shown.
+   */
+  approvedPhotos: [] as readonly string[],
+
+  /**
+   * A short film of the ministry for the gallery (a YouTube video id, e.g. "dQw4w9WgXcQ"), and its title.
+   * Empty = the film block is not shown. Nothing loads from YouTube until a visitor presses play.
+   */
+  film: {
+    youtubeId: '' as string,
+    title: '' as string,
+  },
 } as const;
 
 /** "09:30" -> "9:30 AM" */

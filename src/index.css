@@ -706,6 +706,41 @@ html.cv-off #main > section:not(#top) {
     transform: scaleX(0);
   }
 }
+/* Story viewer: this photo's share of the progress line fills while it is shown (paused by the viewer when held) */
+.story-progress {
+  transform-origin: left center;
+  animation: story-progress linear forwards;
+  box-shadow: 0 0 8px rgb(254 218 182 / 0.6);
+}
+@keyframes story-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Story viewer: each photo drifts slowly while it is shown (transform only; off for reduced motion and the lite tier) */
+.story-drift {
+  animation: story-drift linear forwards;
+  --drift-x: 2.5%;
+}
+.story-drift-left {
+  --drift-x: -2.5%;
+}
+@keyframes story-drift {
+  from {
+    transform: scale(1.02) translateX(0);
+  }
+  to {
+    transform: scale(1.08) translateX(var(--drift-x));
+  }
+}
+.tier-lite .story-drift {
+  animation: none;
+}
+/* Gallery covers and strips: a light brand grade over the true photo (strength set with opacity-* in the markup) */
+.grade {
+  background: var(--color-plum-4);
+  mix-blend-mode: color;
+}
 /* "Live now": the dot breathes (opacity only) */
 .live-dot {
   animation: live-breathe 1.6s var(--ease-in-out) infinite alternate;

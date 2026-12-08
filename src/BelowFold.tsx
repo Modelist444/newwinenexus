@@ -3,7 +3,7 @@ import { PlanVisit } from './components/sections/PlanVisit';
 import { Gatherings } from './components/sections/Gatherings';
 import { Story } from './components/sections/Story';
 import { Watch } from './components/sections/Watch';
-import Gallery from './components/Gallery';
+import { Gallery } from './components/sections/Gallery';
 import { Give } from './components/sections/Give';
 import { Visit } from './components/sections/Visit';
 

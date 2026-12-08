@@ -30,6 +30,8 @@ export interface Photo {
   why: string;
   /** Tiny blurred preview (WebP data URI) shown while the photo loads */
   placeholder: string;
+  /** May show someone under 18: kept off the page until its id is in SITE.approvedPhotos */
+  mayShowMinor?: true;
 }
 
 export const EVENTS: Record<PhotoEvent, { title: string; when: string }> = {
@@ -244,6 +246,7 @@ export const youngMenSinging: Photo = {
   event: "inwas",
   use: "gallery",
   why: "Faces lifted together; strong diagonal.",
+  mayShowMinor: true,
   placeholder: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JZgCdH8ACuc0/0EOdAM7kioAA/ZAK918FYH+eRy2PBdJ/O7zSTXjGgXntuKOjZjcS+GH5Zhs+l4zTTmSHX7WhP8hTG/i0lA2FcBLg5dC/DqHgDooDJIHxeANwmgn8grBrN3nyCe54z28c215hI1qOTDNREAAA",
 };
 
