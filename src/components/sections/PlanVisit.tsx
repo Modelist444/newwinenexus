@@ -89,7 +89,7 @@ export function PlanVisit() {
               </ul>
           </Step>
           <Step n="04" delay={0.24} title="Can't come yet?">
-              <p>Join us online. Our services and teachings are on YouTube, so you can get to know us from home.</p>
+              <p>Join us online and get to know us from home.</p>
               <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
                 Watch online

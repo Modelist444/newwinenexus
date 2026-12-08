@@ -11,7 +11,11 @@ import { SectionHeading } from '../ui/SectionHeading';
 
 const GROUPS: { id: GivingAccount['group']; title: string; intro: string }[] = [
   { id: 'naira', title: 'Naira', intro: 'For transfers within Nigeria.' },
-  { id: 'international', title: 'International', intro: 'For giving from outside Nigeria.' },
+  {
+    id: 'international',
+    title: 'International',
+    intro: `For giving from outside Nigeria. Zelle and PayPal need only an email address. For a bank transfer your bank may ask for a SWIFT code: email ${SITE.emails.primary} and we will send it.`,
+  },
 ];
 
 /** Bank-transfer currencies other than naira: a foreign bank usually needs more than the account number */
@@ -160,7 +164,7 @@ function AccountName() {
   return (
     <div className="relative overflow-hidden px-5 pb-6 sm:px-8">
       <Pour on={pour} />
-      <p className="relative text-sm text-fg-muted">Account name, for every account</p>
+      <p className="relative text-sm text-fg-muted">Account name (the same for every account)</p>
       <div className="relative mt-1 flex items-end justify-between gap-3">
         <p className="min-w-0 pr-2 font-heading text-lg font-medium leading-tight text-fg-strong sm:pr-4 sm:text-2xl lg:text-xl xl:text-2xl">{ACCOUNT_NAME}</p>
         <CopyButton copied={copied} onCopy={copy} label="Account name" />
@@ -292,9 +296,9 @@ export function Give() {
             </Reveal>
             {GROUPS.map((group) => (
               <Reveal key={group.id}>
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <div>
                   <h4 className="text-xl sm:text-2xl">{group.title}</h4>
-                  <p className="text-sm text-fg-muted">{group.intro}</p>
+                  <p className="mt-1 max-w-[56ch] text-sm text-fg-muted">{group.intro}</p>
                 </div>
                 <ul className="surface-2 mt-3 overflow-hidden">
                   {BANK_ACCOUNTS.filter((a) => a.group === group.id).map((account) => (

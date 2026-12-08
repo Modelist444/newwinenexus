@@ -44,7 +44,7 @@ function LatestUploads() {
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-4xl">Play our latest videos</span>
-                <span className="mt-1 block text-sm text-fg-muted">Loads the YouTube player</span>
+                <span className="mt-1 block text-sm text-fg-muted">Plays here, from YouTube</span>
               </span>
               <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />

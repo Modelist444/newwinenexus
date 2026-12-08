@@ -19,7 +19,7 @@ type Chapter = {
 const PILLARS = [
   { title: 'Faith', text: 'Learning to trust God and His Word in every part of life.' },
   { title: 'Prophecy', text: 'Hearing what the Spirit is saying and growing in the prophetic.' },
-  { title: 'Miracles', text: 'Expecting God to move in power, healing and deliverance.' },
+  { title: 'Miracles', text: 'Believing God for healing and deliverance, and making room for His power.' },
 ];
 
 const CHAPTERS: Chapter[] = [

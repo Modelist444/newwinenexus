@@ -40,7 +40,7 @@ function DeferredMap() {
             <MapPin className="h-6 w-6" aria-hidden="true" />
           </span>
           <p className="mt-4 font-heading text-xl font-medium text-fg-strong">{SITE.venue.name}</p>
-          <p className="mt-1 text-sm text-fg-muted">{show ? 'Loading the map' : 'The map loads as you reach it'}</p>
+          <p className="mt-1 text-sm text-fg-muted">{SITE.venue.address}</p>
         </div>
       </div>
       {show && (
@@ -74,7 +74,7 @@ export function Visit() {
               </>
             }
           >
-            <p>We would love to welcome you in person. Here is how to find us, and how to reach us any day of the week.</p>
+            <p>We would love to welcome you in person. Here is how to find us, and how to reach us.</p>
           </SectionHeading>
         </Reveal>
 
@@ -118,7 +118,7 @@ export function Visit() {
             <h3 className="text-3xl sm:text-4xl">
               Call or <em>write</em>
             </h3>
-            <p className="mt-3 text-fg-muted">Tap a number to call. Our email is read every day.</p>
+            <p className="mt-3 text-fg-muted">Tap a number to call, or write to us.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href={`mailto:${SITE.emails.primary}`} className="btn btn-secondary">
                 <Mail className="h-4 w-4" aria-hidden="true" />

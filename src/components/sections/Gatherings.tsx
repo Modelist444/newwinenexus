@@ -181,9 +181,10 @@ function YourTime({ meeting }: { meeting: Meeting }) {
 const FLYER_SRC = encodeURI(SITE.downloads.meetingsFlyer);
 // Lighter WebP copies of that flyer for display only; Download and Share use the original above.
 // If the flyer JPG is replaced, regenerate these two (400 and 640 px wide) or the old flyer will show.
+// The alt text leaves out the street address: the current flyer still prints the old one.
 const FLYER_WEBP = '/images/flyer/sunday-and-monday-flyer-400.webp 400w, /images/flyer/sunday-and-monday-flyer-640.webp 640w';
 const FLYER_ALT =
-  "Meetings flyer: Supernatural Quantum Leap with Babs Adewunmi. New Wine Nexus Centre, Little Rayfield, opposite the new Governor's Office Complex, Jos, Plateau State. Sunday 9:30 AM, Monday 4:30 PM.";
+  "Meetings flyer: Supernatural Quantum Leap with Babs Adewunmi, Sundays 9:30 AM and Mondays 4:30 PM, at the Newwine Nexus Centre in Jos.";
 
 function useShareFlyer() {
   const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
@@ -323,7 +324,7 @@ export function Gatherings() {
               </picture>
             </a>
             <div>
-              <p className="eyebrow">This week's flyer</p>
+              <p className="eyebrow">Our meetings flyer</p>
               <h3 id="flyer-title" className="mt-4 text-4xl sm:text-5xl">
                 Bring <em>someone</em> with you
               </h3>
