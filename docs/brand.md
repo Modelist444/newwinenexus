@@ -59,8 +59,9 @@ Fluid scale (`text-step--1` to `text-step-7`), 360 px to 1440 px screens:
 | 6 | 48 px | 128 px | Numerals, statements |
 | 7 | 52 px | 184 px | The hero name |
 
-Weight is part of the motion: headings settle from 200 to their weight as they arrive (`.weight-settle`),
-and on hover devices a heading can lean heavier (`.wght-hover`).
+Weight is part of the voice: the variable axis lets each role take an exact weight (`.wght-200` to `.wght-600`),
+light for statements, medium for names. Animating weight changes layout every frame, so it is reserved for small
+labels (`.wght-hover`, `.weight-settle`) and never used on large headings.
 
 ## Space
 

@@ -295,6 +295,12 @@ p {
       radial-gradient(55% 45% at var(--lx, 78%) var(--ly, 0%), rgb(230 191 143 / 0.22), transparent 72%),
       radial-gradient(45% 40% at calc(100% - var(--lx, 78%)) 100%, rgb(217 191 234 / 0.28), transparent 70%);
   }
+  /* The eyebrow's rule as a thread of lit champagne (the hero) */
+  .eyebrow.is-lit::before {
+    width: 4rem;
+    background: linear-gradient(90deg, transparent, rgb(243 214 176 / 0.95));
+    box-shadow: 0 0 8px rgb(254 218 182 / 0.7);
+  }
   /* A hairline of champagne light along an edge: the motif at its smallest */
   .light-rule {
     height: 1px;
@@ -342,7 +348,7 @@ p {
      Clash Display moves from 200 to 700. Headings settle from light to their weight as they arrive. */
   .weight-settle {
     animation: weight-settle 1.6s var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
+    animation-delay: calc(var(--d, 0ms) + var(--delay, 0s) + var(--intro-offset, 0s));
   }
   .wght-200 { font-weight: 200; }
   .wght-300 { font-weight: 300; }
@@ -538,14 +544,125 @@ html.cv-off #main > section:not(#top) {
   }
 }
 .hero-rise {
-  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-rise 1.1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
 }
 .hero-fade {
-  animation: hero-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-fade 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
 }
 /* Transform only, no fade: the hero text is the likely LCP element and must count as painted on the first frame */
 .hero-nudge {
-  animation: hero-nudge 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-nudge 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
+}
+
+/* ---------- The opening (markup in index.html, switched on by its head script) ----------
+   Full tier, once per session: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
+   About 1.5 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
+.intro {
+  --intro-offset: 1.05s;
+}
+.intro.intro-skip {
+  --intro-offset: 0s;
+}
+.intro #intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid !important;
+  place-items: center;
+  background: radial-gradient(40% 40% at 50% 50%, #2e0d36, #0c040d 75%);
+  animation: intro-out 0.55s var(--ease-in-out) 1.05s forwards;
+}
+.intro.intro-skip #intro {
+  animation: intro-out 0.25s ease forwards;
+}
+.intro-done #intro {
+  display: none !important;
+}
+#intro svg,
+#intro img {
+  grid-area: 1 / 1;
+}
+#intro svg {
+  width: min(36vmin, 260px);
+  height: auto;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+#intro circle {
+  fill: none;
+  stroke: #f3d6b0;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgb(254 218 182 / 0.9)) drop-shadow(0 0 14px rgb(254 218 182 / 0.45));
+  animation: ring-draw 0.85s var(--ease-out) 0.1s forwards;
+}
+#intro img {
+  width: calc(min(36vmin, 260px) * 0.7);
+  height: auto;
+  animation:
+    mark-in 0.5s var(--ease-out) 0.15s both,
+    mark-out 0.35s var(--ease-in-out) 0.95s forwards;
+}
+/* While the opening plays the hero copy is under the curtain anyway: let it fade in after the name, not sit painted */
+.intro .hero-nudge {
+  animation-name: hero-fade;
+}
+/* A smaller colon, lifted to the middle of the figures (9:30) */
+.numeral-colon {
+  display: inline-block;
+  margin-inline: 0.02em;
+  font-size: 0.8em;
+  transform: translateY(-0.1em);
+}
+/* The hero's thread of light (the rule above the meeting times) draws in from the left */
+.thread-draw {
+  transform-origin: left center;
+  animation: thread-draw 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
+}
+@keyframes thread-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Hand-off: the ring of light opens outward over the hero as the curtain lifts */
+.intro #intro svg {
+  animation: ring-open 0.8s var(--ease-in-out) 0.95s forwards;
+}
+@keyframes ring-open {
+  to {
+    transform: rotate(-90deg) scale(9);
+    opacity: 0;
+  }
+}
+@keyframes mark-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+@keyframes ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(6px);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @keyframes split-rise {
@@ -583,6 +700,9 @@ html.cv-off #main > section:not(#top) {
 
 /* Respect the visitor's "reduce motion" setting. framer-motion follows it via MotionConfig. */
 @media (prefers-reduced-motion: reduce) {
+  #intro {
+    display: none !important;
+  }
   *,
   *::before,
   *::after {

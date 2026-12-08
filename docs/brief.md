@@ -26,7 +26,7 @@ Line for the site: **Come thirsty. Be filled.**
 | Moment | What they feel | What the page does |
 |---|---|---|
 | Opening (capable devices, once) | Hush. Something is beginning. | The logo's ring draws itself in champagne light out of darkness, the mark resolves, the page opens. Under 1.5 s, one tap skips it. |
-| Hero | Awe, then welcome | The name, huge, settles from light to strong. A real worshipper, hands raised, graded in plum and champagne. The two meeting times in large numerals. |
+| Hero | Awe, then welcome | The name, huge, rises out of the dark line by line. A real worshipper, hands raised, graded in plum and champagne. The two meeting times in large numerals. |
 | The story (pinned, three chapters) | Understanding | Who we are, what we do, why it matters: one sentence each, the photo changing with the words. |
 | Gatherings | Certainty, urgency | The next gathering counts down; times in WAT and in the visitor's own time; "Live now" during a meeting. |
 | Plan your visit | Safety | Four plain steps, a calm photo of the hall, one phone number. |

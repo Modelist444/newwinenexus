@@ -23,19 +23,37 @@
             (n.deviceMemory && n.deviceMemory <= 2) ||
             (n.hardwareConcurrency && n.hardwareConcurrency <= 2);
           d.classList.add(lite ? 'tier-lite' : 'tier-full');
+          // The opening: full tier only, once per browser session, never when arriving at a #section link
+          var seen = sessionStorage.getItem('nw-intro');
+          if (!lite && !seen && !location.hash) {
+            sessionStorage.setItem('nw-intro', '1');
+            d.classList.add('intro');
+            var skip = function () {
+              d.classList.add('intro-skip');
+            };
+            // Any tap, key or scroll skips it; it removes itself after it has played
+            addEventListener('pointerdown', skip, { once: true });
+            addEventListener('keydown', skip, { once: true });
+            addEventListener('wheel', skip, { once: true, passive: true });
+            addEventListener('touchmove', skip, { once: true, passive: true });
+            // Cleared after the curtain has gone (index.css: intro-out ends at 1.05 s + 0.55 s, ring-open at 1.75 s)
+            setTimeout(function () {
+              d.classList.add('intro-done');
+            }, 1900);
+          }
         } catch (e) {
           d.classList.add('tier-lite');
         }
       })();
     </script>
-    <title>New Wine School of the Spirit — Jos, Plateau State, Nigeria</title>
+    <title>New Wine School of the Spirit · Jos, Plateau State, Nigeria</title>
     <meta name="description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us for Supernatural Quantum Leap on Sundays at 9:30 AM and School of the Spirit on Mondays at 4:30 PM (WAT) at the Newwine Nexus Centre, opposite New Government House, Rayfield, Jos, or watch online." />
     <link rel="canonical" href="https://newwinenexus.com/" />
 
     <!-- Sharing (Open Graph and Twitter/X) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="New Wine School of the Spirit" />
-    <meta property="og:title" content="New Wine School of the Spirit — Jos, Plateau State, Nigeria" />
+    <meta property="og:title" content="New Wine School of the Spirit · Jos, Plateau State, Nigeria" />
     <meta property="og:description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us for Supernatural Quantum Leap on Sundays at 9:30 AM and School of the Spirit on Mondays at 4:30 PM (WAT) at the Newwine Nexus Centre, opposite New Government House, Rayfield, Jos, or watch online." />
     <meta property="og:url" content="https://newwinenexus.com/" />
     <meta property="og:image" content="https://newwinenexus.com/og-image.jpg" />
@@ -44,7 +62,7 @@
     <meta property="og:image:alt" content="New Wine School of the Spirit. Sundays 9:30 AM, Mondays 4:30 PM (WAT), Newwine Nexus Centre, Rayfield, Jos." />
     <meta property="og:locale" content="en_NG" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="New Wine School of the Spirit — Jos, Plateau State, Nigeria" />
+    <meta name="twitter:title" content="New Wine School of the Spirit · Jos, Plateau State, Nigeria" />
     <meta name="twitter:description" content="New Wine School of the Spirit is a ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi. Join us for Supernatural Quantum Leap on Sundays at 9:30 AM and School of the Spirit on Mondays at 4:30 PM (WAT) at the Newwine Nexus Centre, opposite New Government House, Rayfield, Jos, or watch online." />
     <meta name="twitter:image" content="https://newwinenexus.com/og-image.jpg" />
     <meta name="twitter:image:alt" content="New Wine School of the Spirit. Sundays 9:30 AM, Mondays 4:30 PM (WAT), Newwine Nexus Centre, Rayfield, Jos." />
@@ -64,9 +82,8 @@
     <link
       rel="preload"
       as="image"
-      type="image/webp"
-      href="/images/hero/worship-congregation-1024.webp"
-      imagesrcset="/images/hero/worship-congregation-640.webp 640w, /images/hero/worship-congregation-800.webp 800w, /images/hero/worship-congregation-1024.webp 1024w"
+      type="image/avif"
+      imagesrcset="/images/photos/inwas-hands-raised-duo-400.avif 400w, /images/photos/inwas-hands-raised-duo-800.avif 800w, /images/photos/inwas-hands-raised-duo-1600.avif 1600w, /images/photos/inwas-hands-raised-duo-2400.avif 2400w"
       imagesizes="100vw"
       fetchpriority="high"
     />
@@ -156,6 +173,11 @@
     </script>
   </head>
   <body>
+    <!-- The opening (styles in index.css, played only when the head script sets .intro): the logo's ring drawn in light -->
+    <div id="intro" style="display: none" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="148" height="148"><circle cx="60" cy="60" r="57" pathLength="1" /></svg>
+      <img src="/brand/logo-mark-192.webp" width="104" height="104" alt="" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
