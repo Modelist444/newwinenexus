@@ -71,7 +71,7 @@ function ChannelPanel({ empty }: { empty: boolean }) {
     <div className="flex h-full flex-col">
       {empty ? (
         <>
-          <h3 className="text-2xl sm:text-3xl">
+          <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-accent">
             Teachings are coming
           </h3>
           <p className="mt-3 text-fg-muted">

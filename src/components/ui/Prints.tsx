@@ -101,7 +101,7 @@ export function Prints({
     }
     if (d.on) {
       dragged.current = true;
-      setDx(mx);
+      setDx(Math.max(-150, Math.min(150, mx)));
     }
   };
   const onUp = (e: ReactPointerEvent) => {

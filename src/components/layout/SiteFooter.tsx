@@ -10,7 +10,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="theme-dark relative overflow-hidden !bg-ink-950 pb-28 pt-20 lg:pb-12">
+    <footer className="theme-dark relative overflow-hidden pb-28 pt-20 lg:pb-12">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne-300/40 to-transparent" />
       <div className="container-x">
         {/* Large wordmark */}

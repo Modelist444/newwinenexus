@@ -49,7 +49,7 @@ function NextGathering() {
 
   return (
     <div
-      className="theme-dark light relative isolate mt-12 overflow-hidden rounded-card shadow-[var(--shadow-e4)]"
+      className="theme-dark light relative isolate mt-12 overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15"
       style={{ '--lx': '85%', '--ly': '0%', '--light-strength': '0.2' } as CSSProperties}
     >
       {/* The week as a thread of light travelling from the last meeting to the next, with a glowing head */}

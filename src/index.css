@@ -446,9 +446,14 @@ p {
   .surface-1,
   .surface-2,
   .surface-3 {
-    border: 1px solid var(--line);
+    border: 1px solid rgb(243 214 176 / 0.14);
     border-radius: var(--radius-card);
-    box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-e1);
+  }
+  /* On ivory the card keeps a plain hairline and a light lift */
+  .theme-paper .surface-3,
+  .surface-3.theme-paper {
+    border-color: var(--line);
+    box-shadow: var(--shadow-e1);
   }
   .surface-1 {
     background-color: var(--surface-1);

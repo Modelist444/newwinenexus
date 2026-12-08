@@ -7,6 +7,7 @@ import { Watch } from './components/sections/Watch';
 import { Gallery } from './components/sections/Gallery';
 import { Give } from './components/sections/Give';
 import { Visit } from './components/sections/Visit';
+import { PhotoBand } from './components/sections/PhotoBand';
 import { Pour } from './components/ui/Pour';
 
 /**
@@ -24,6 +25,7 @@ export default function BelowFold() {
       <Watch />
       <Gallery />
       <Give />
+      <PhotoBand />
       <Visit />
       <Pour />
     </MotionConfig>
