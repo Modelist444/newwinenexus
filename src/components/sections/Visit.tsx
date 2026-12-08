@@ -19,17 +19,28 @@ function DeferredMap() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
+    let near = false;
+    // Offline (a saved copy of the page), the frame would only show the browser's error page over the address:
+    // keep the pin and the address, and bring the map in once the connection is back.
+    const tryShow = () => {
+      if (near && navigator.onLine) setShow(true);
+    };
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShow(true);
+          near = true;
           io.disconnect();
+          tryShow();
         }
       },
       { rootMargin: '600px 0px' },
     );
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener('online', tryShow);
+    return () => {
+      io.disconnect();
+      window.removeEventListener('online', tryShow);
+    };
   }, []);
   return (
     <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[28rem]">
