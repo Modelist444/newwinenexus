@@ -3,7 +3,7 @@ import { ArrowRight, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { tambourine } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
-import { Photo } from '../ui/Photo';
+import { Photo, type PhotoCrop } from '../ui/Photo';
 
 /*
  * The hero's entrance runs on CSS keyframes (.hero-rise, .hero-fade, .hero-nudge in index.css), because the page is
@@ -51,6 +51,9 @@ function useHeroParallax(section: RefObject<HTMLElement | null>, layer: RefObjec
   }, [section, layer]);
 }
 
+/** Phones: the part of the photo a phone shows (her face and hands), in a lighter file of its own */
+const PHONE_CROP: PhotoCrop = { id: 'inwas-tambourine-phone', widths: [800, 1100], media: '(max-width: 639px)', sizes: '100vw' };
+
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
@@ -59,23 +62,24 @@ export function Hero() {
   return (
     <section ref={ref} id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
       {/* The stage: the photo in its true colour with the words on its calm side. Nothing sits on her face or hands. */}
-      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-10rem)] lg:bg-transparent">
+      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-11rem)] lg:bg-transparent">
         {/* Phones and tablets: the photo on its own at the top, her face clear, the words on ink below it.
             Large screens: the full frame behind the words, her face to the right of the headline. */}
         <div aria-hidden="true" className="relative h-[33svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
           <div ref={photo} className="absolute inset-0 will-change-transform">
             <Photo
               photo={tambourine}
-              sizes="(max-width: 639px) 165vw, 100vw"
+              sizes="100vw"
               priority
               extraWidths={[1200]}
+              crop={PHONE_CROP}
               decorative
               style={{ objectPosition: undefined }}
-              className="h-full w-full object-cover object-[80%_30%] lg:h-[106%] lg:object-[0%_30%]"
+              className="h-full w-full object-cover object-[50%_25%] sm:object-[80%_30%] lg:h-[106%] lg:object-[0%_30%]"
             />
           </div>
           {/* Phones: a short band of shade under the header so its words read on the bright ceiling */}
-          <span className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[rgb(18_6_19/0.55)] to-transparent lg:hidden" />
+          <span className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[rgb(18_6_19/0.65)] to-transparent lg:hidden" />
           <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-ink-900 to-transparent lg:hidden" />
         </div>
 

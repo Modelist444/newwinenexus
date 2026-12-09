@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
@@ -223,10 +223,10 @@ function useShareFlyer() {
   return { share, status };
 }
 
-/** The mark for each special gathering, in the order of SPECIAL_GATHERINGS: champagne, plum, ink */
-const MARK = ['bg-champagne-400', 'bg-plum-3', 'bg-ink-900'];
+/** The mark for each special gathering, in the order of SPECIAL_GATHERINGS: ink line, plum, champagne */
+const MARK = ['bg-ink-900', 'bg-plum-3', 'bg-champagne-300'];
 /** How a month holding that gathering is filled on the calendar (the monthly one is a line instead) */
-const FILL = ['', 'bg-plum-3 text-ivory-50', 'bg-ink-900 text-champagne-300'];
+const FILL = ['', 'bg-plum-3 text-ivory-50', 'bg-champagne-300 text-ink-900'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /**
@@ -236,6 +236,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
  */
 function YearCalendar() {
   const everyMonth = SPECIAL_GATHERINGS.findIndex((g) => g.months.length === 12);
+  // This month, marked after the page has loaded (the prerendered page cannot know the date)
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => setNow(new Date().getMonth()), []);
   return (
     <ol aria-hidden="true" className="mt-10 grid grid-cols-6 overflow-hidden rounded-card border border-line md:grid-cols-12">
       {MONTHS.map((m, i) => {
@@ -246,9 +249,12 @@ function YearCalendar() {
             key={m}
             className={`relative flex min-h-28 flex-col justify-between gap-2 p-2.5 pb-6 sm:min-h-32 sm:p-4 sm:pb-7 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
           >
-            <span className="font-heading text-lg font-medium sm:text-xl">{m}</span>
+            <span className="relative font-heading text-lg font-medium sm:text-xl">
+              {m}
+              {now === i && <span className="absolute -right-2.5 top-1 h-1.5 w-1.5 rounded-full bg-current sm:-right-3" />}
+            </span>
             {j >= 0 && (
-              <span className="text-[0.6875rem] font-bold leading-tight sm:text-sm">{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
+              <span className={`text-[0.625rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
             )}
             {everyMonth >= 0 && <span className={`absolute inset-x-0 bottom-2.5 h-1 ${MARK[everyMonth]}`} />}
           </li>
@@ -384,7 +390,8 @@ export function Gatherings() {
         {/* Special gatherings: the year as a calendar, then the gatherings themselves, keyed to its marks */}
         <div className="mt-28 md:mt-36">
           <Reveal>
-            <h3 className="text-4xl sm:text-6xl">
+            <p className="eyebrow">Through the year</p>
+            <h3 className="mt-5 text-4xl sm:text-6xl">
               Special gatherings
             </h3>
             <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>

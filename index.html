@@ -77,13 +77,23 @@
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Hero photo (the largest image): fetch it early at the right size -->
+    <!-- Hero photo (the largest image): fetch it early at the right size. Phones get their own lighter crop. -->
     <link
       rel="preload"
       as="image"
       type="image/avif"
+      media="(max-width: 639px)"
+      imagesrcset="/images/photos/inwas-tambourine-phone-800.avif 800w, /images/photos/inwas-tambourine-phone-1100.avif 1100w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media="(min-width: 640px)"
       imagesrcset="/images/photos/inwas-tambourine-400.avif 400w, /images/photos/inwas-tambourine-800.avif 800w, /images/photos/inwas-tambourine-1200.avif 1200w, /images/photos/inwas-tambourine-1600.avif 1600w, /images/photos/inwas-tambourine-2400.avif 2400w"
-      imagesizes="(max-width: 639px) 165vw, 100vw"
+      imagesizes="100vw"
       fetchpriority="high"
     />
     <!-- The page is prerendered with scroll-reveal sections still at their hidden start state; without JavaScript, show them. -->

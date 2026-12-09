@@ -1,11 +1,21 @@
 import type { CSSProperties } from 'react';
 import { PHOTO_WIDTHS, type Photo as PhotoData } from '../../data/photos';
 
-const srcset = (id: string, format: 'avif' | 'webp', extra: readonly number[] = []) =>
-  [...PHOTO_WIDTHS[format], ...extra]
+const list = (id: string, format: 'avif' | 'webp', widths: readonly number[]) =>
+  [...widths]
     .sort((a, b) => a - b)
     .map((w) => `/images/photos/${id}-${w}.${format} ${w}w`)
     .join(', ');
+const srcset = (id: string, format: 'avif' | 'webp', extra: readonly number[] = []) => list(id, format, [...PHOTO_WIDTHS[format], ...extra]);
+
+/** Art direction: another crop of the same photo for some screens, exported as `${id}-${width}.avif` and `.webp` */
+export interface PhotoCrop {
+  id: string;
+  widths: readonly number[];
+  /** When to use it, e.g. "(max-width: 639px)" */
+  media: string;
+  sizes: string;
+}
 
 /**
  * A ministry photo from src/data/photos.ts: AVIF first (400 to 2400 px), WebP fallback (400 to 1600 px),
@@ -22,6 +32,7 @@ export function Photo({
   decorative = false,
   focal,
   extraWidths,
+  crop,
 }: {
   photo: PhotoData;
   /** The sizes attribute: how wide the photo is shown, e.g. "(min-width: 1024px) 50vw, 100vw" */
@@ -33,13 +44,17 @@ export function Photo({
   decorative?: boolean;
   /** Override the stored focal point, in percent */
   focal?: readonly [number, number];
-  /** Extra exported widths for this photo only (the hero has a 1200 px file for narrow phones) */
+  /** Extra exported widths for this photo only (the hero has a 1200 px file) */
   extraWidths?: readonly number[];
+  /** A different crop for small screens (the hero's phone crop) */
+  crop?: PhotoCrop;
 }) {
   const [x, y] = focal ?? photo.focal;
   const id = photo.id;
   return (
     <picture>
+      {crop && <source media={crop.media} type="image/avif" srcSet={list(crop.id, 'avif', crop.widths)} sizes={crop.sizes} />}
+      {crop && <source media={crop.media} type="image/webp" srcSet={list(crop.id, 'webp', crop.widths)} sizes={crop.sizes} />}
       <source type="image/avif" srcSet={srcset(id, 'avif', extraWidths)} sizes={sizes} />
       <source type="image/webp" srcSet={srcset(id, 'webp', extraWidths)} sizes={sizes} />
       <img
