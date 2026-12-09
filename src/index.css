@@ -664,9 +664,9 @@ html.cv-off #main > section:not(#top) {
 
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------
    Full tier, on every page load: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
-   Gone by 1.4 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
+   Gone by 1.25 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
 .intro {
-  --intro-offset: 0.95s;
+  --intro-offset: 0.85s;
 }
 .intro.intro-skip {
   --intro-offset: 0s;
@@ -678,7 +678,7 @@ html.cv-off #main > section:not(#top) {
   display: grid !important;
   place-items: center;
   background: radial-gradient(40% 40% at 50% 50%, #2e0d36, #0c040d 75%);
-  animation: intro-out 0.45s var(--ease-in-out) 0.95s forwards;
+  animation: intro-out 0.4s var(--ease-in-out) 0.85s forwards;
 }
 .intro.intro-skip #intro {
   animation: intro-out 0.25s ease forwards;
@@ -709,14 +709,14 @@ html.cv-off #main > section:not(#top) {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   filter: drop-shadow(0 0 6px rgb(254 218 182 / 0.8));
-  animation: ring-draw 0.85s var(--ease-out) 0.1s forwards;
+  animation: ring-draw 0.75s var(--ease-out) 0.08s forwards;
 }
 #intro img {
   width: calc(min(36vmin, 260px) * 0.7);
   height: auto;
   animation:
-    mark-in 0.5s var(--ease-out) 0.15s both,
-    mark-out 0.35s var(--ease-in-out) 0.9s forwards;
+    mark-in 0.45s var(--ease-out) 0.12s both,
+    mark-out 0.3s var(--ease-in-out) 0.8s forwards;
 }
 /* While the opening plays the hero copy is under the curtain anyway: let it fade in after the name, not sit painted */
 .intro .hero-nudge {
@@ -945,7 +945,7 @@ html.cv-off #main > section:not(#top) {
 }
 /* Hand-off: the ring of light opens outward over the hero as the curtain lifts */
 .intro #intro svg {
-  animation: ring-open 0.7s var(--ease-in-out) 0.9s forwards;
+  animation: ring-open 0.6s var(--ease-in-out) 0.8s forwards;
 }
 /* The ring opens outward and is gone before it stops, so no circle lingers over the page. Kept to a modest scale:
    Chrome rasterises an animating layer at the largest scale it will reach, and a ring scaled ninefold stalled the

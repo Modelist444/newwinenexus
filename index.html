@@ -35,10 +35,10 @@
             addEventListener('keydown', skip, { once: true });
             addEventListener('wheel', skip, { once: true, passive: true });
             addEventListener('touchmove', skip, { once: true, passive: true });
-            // Cleared after the curtain has gone (index.css: intro-out ends at 0.95 s + 0.45 s, ring-open at 1.6 s)
+            // Cleared after the curtain has gone (index.css: intro-out ends at 0.85 s + 0.4 s, ring-open at 1.4 s)
             setTimeout(function () {
               d.classList.add('intro-done');
-            }, 1650);
+            }, 1450);
           }
         } catch (e) {
           d.classList.add('tier-lite');
