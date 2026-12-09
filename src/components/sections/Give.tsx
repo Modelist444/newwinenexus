@@ -271,7 +271,7 @@ export function Give() {
         <div className="min-w-0 max-lg:contents">
           {/* Your currency first */}
           <Reveal className="order-2">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
               <div className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:mt-3 sm:px-0 sm:py-0">
                 {REGIONS.map((r) => (

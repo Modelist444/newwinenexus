@@ -67,9 +67,9 @@ Rules:
 
 | Role | Family | Notes |
 |---|---|---|
-| Headings | Clash Display (variable, 200 to 700) | Tight tracking (-0.03em to -0.045em), balanced wrapping |
-| Body and UI | Satoshi (400, 500, 700) | 16 px minimum for body, 1.6 line height |
-| Emphasis in headings | Instrument Serif Italic | Only inside headings, wrapped in `<em>`: one or two words |
+| Headings | Bricolage Grotesque (400, 500, 700; display optical size; static files) | Tight tracking (-0.03em to -0.045em), balanced wrapping |
+| Body and UI | Instrument Sans (400, 500, 700; static files) | 16 px minimum for body, 1.6 line height |
+| Emphasis in headings | Fraunces Italic (full softness) | Only inside headings, wrapped in `<em>`: one or two words |
 
 Fluid scale (`text-step--1` to `text-step-7`), 360 px to 1440 px screens:
 

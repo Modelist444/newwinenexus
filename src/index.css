@@ -10,40 +10,84 @@
      #fedab6 warm glow          -> champagne accent and the ivory paper tint
    ================================================================== */
 
-/* ---------- Fonts (self-hosted woff2, ITF Free Font License / SIL OFL) ---------- */
-/* Clash Display variable: one 29 KB file for every weight from 200 to 700, so headings can move along the weight axis */
+/* ---------- Fonts (self-hosted woff2, SIL Open Font License 1.1: licences in public/fonts/OFL-*.txt) ----------
+   Cut to Latin and the few marks the site uses (scratchpad subset: U+0020-007E, U+00A0-00FF, quotes, bullet,
+   ellipsis, naira, euro, arrow, minus).
+   Each weight is its own static file (about 20 KB for a heading weight, 16 KB for a body weight), pinned from the
+   variable fonts: Chrome on Windows lays text out far more slowly in a variable font, and the variable files tripled
+   the page's blocking time. Only the weights a page uses are fetched.
+   Bricolage Grotesque: headings, at its display optical size (400, 500, 700).
+   Instrument Sans: body and UI (400, 500, 700).
+   Fraunces Italic, at full softness: only for the emphasised words in headings. */
 @font-face {
-  font-family: "Clash Display";
-  src: url("/fonts/ClashDisplay-Variable.woff2") format("woff2-variations"), url("/fonts/ClashDisplay-Variable.woff2") format("woff2");
-  font-weight: 200 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi-Regular.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi-Medium.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque-500.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi-Bold.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque-700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
-/* Instrument Serif Italic (SIL OFL), Latin subset: only for emphasised words in headings */
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/InstrumentSans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-SoftItalic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+/* Fallbacks shaped to the web fonts' widths and line heights (measured on the site's own words), so nothing moves
+   when the fonts arrive */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 93.88%;
+  ascent-override: 99.06%;
+  descent-override: 28.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 100.15%;
+  ascent-override: 96.86%;
+  descent-override: 24.96%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  size-adjust: 97.55%;
+  ascent-override: 100.26%;
+  descent-override: 26.14%;
+  line-gap-override: 0%;
 }
 
 /* ---------- Fixed tokens ---------- */
@@ -51,10 +95,10 @@
   /* Arial stands in until the web fonts arrive (under the opening, so it is rarely seen): Windows' system font is
      a variable font that is far slower to lay text out in, and the first layout of the page happens before the
      web fonts are ready. Phones without Arial fall through to their system font as before. */
-  --font-heading: "Clash Display", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Satoshi", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Satoshi", Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-heading: "Bricolage Grotesque", "Bricolage Fallback", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Instrument Fallback", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Fallback", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, serif;
 
   /* Ink and plum: each step changes lightness AND hue so surfaces separate */
   --color-ink-950: #0c040d;
@@ -207,12 +251,12 @@ h4 {
   font-family: var(--font-heading);
   font-weight: 500;
   color: var(--fg-strong, inherit);
-  letter-spacing: -0.012em;
+  letter-spacing: -0.018em;
   /* The wide grotesque sets its spaces tight: a little air keeps the words apart */
   word-spacing: 0.05em;
   text-wrap: balance;
 }
-/* Tight Clash tracking belongs to large sizes; small headings keep air between the letters */
+/* Tight tracking belongs to large sizes; small headings keep air between the letters */
 :is(h1, h2, h3, h4):is([class*="text-5xl"], [class*="text-step-4"]) {
   letter-spacing: -0.028em;
 }
@@ -221,6 +265,8 @@ h4 {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
+  /* Fraunces has a smaller x-height than Bricolage: a little larger, so the word holds its own */
+  font-size: 1.06em;
   letter-spacing: -0.01em;
   padding-right: 0.04em;
 }
@@ -397,7 +443,7 @@ p {
   }
 
   /* ---------- Variable weight ----------
-     Clash Display moves from 200 to 700. Headings settle from light to their weight as they arrive. */
+     Headings come in 400, 500 and 700. */
   .weight-settle {
     animation: weight-settle 1.6s var(--ease-out) both;
     animation-delay: calc(var(--d, 0ms) + var(--delay, 0s) + var(--intro-offset, 0s));
@@ -431,8 +477,7 @@ p {
     max-width: 38rem;
   }
   /* On ivory, body copy is set in full ink (about 14:1), not the muted plum-grey, so it reads firmly */
-  /* Ledes read in the full text colour. (Not a heavier weight: Satoshi Medium is not otherwise used near the top,
-     and fetching it competes with the first paint.) */
+  /* Ledes read in the full text colour, at the body weight */
   .theme-dark .lede,
   .theme-plum .lede,
   .theme-photo .lede {
@@ -666,7 +711,6 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   opacity: 1;
   transform: none;
 }
-/* The serif word sits slightly larger so it matches Clash's x-height */
 /* The slogan, full bleed: the largest words on the page after the hero */
 .statement-words {
   font-size: clamp(3.25rem, 15vw, 6rem);
