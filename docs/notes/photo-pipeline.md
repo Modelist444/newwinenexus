@@ -105,7 +105,7 @@ Chosen photo id, then original file:
 | grad-joy | CPAS Graduation Pictures/SOCH2210.jpg |
 | grad-worship-wide | CPAS Graduation Pictures/SOCH2484.jpg |
 | grad-celebrate | CPAS Graduation Pictures/SOCH2540.jpg |
-| inwas-young-men-singing | INWAS August 2026 Pictures/_MG_8236.jpg |
+| inwas-young-men-singing (held: HELD_PHOTOS in photos.ts) | INWAS August 2026 Pictures/_MG_8236.jpg |
 | inwas-hand-on-heart | INWAS August 2026 Pictures/_MG_8348.jpg |
 | inwas-reaching-up | INWAS August 2026 Pictures/_MG_8542.jpg |
 | inwas-white-banners | INWAS August 2026 Pictures/_MG_8585.jpg |
@@ -128,7 +128,7 @@ Chosen photo id, then original file:
 | inwas-purple-gold-flags | Grand Finale/_MGL7197.jpg |
 | inwas-singing-together | Grand Finale/_MGL7331.jpg |
 | inwas-full-hall | Grand Finale/_MGL7397.jpg |
-| inwas-crowd-hands-up | Grand Finale/_MGL7454.jpg |
+| inwas-crowd-hands-up (held: HELD_PHOTOS in photos.ts) | Grand Finale/_MGL7454.jpg |
 | inwas-band | Grand Finale/_MGL7456.jpg |
 | inwas-singing-eyes-closed | INWAS August 2026 Pictures/SOCH0253.jpg |
 | inwas-prayer-hands-purple | INWAS August 2026 Pictures/SOCH9741_1.jpg |

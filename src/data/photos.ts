@@ -241,20 +241,6 @@ export const celebrate: Photo = {
   placeholder: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQBbZA0J6tk1SFfinAAD+geDcOX5qPF/L4iugzYwwmyUTI4zVrxmGJY2qtUVnD0lPFbPkefeUy4s60frpnoDh/TLSit5h8M/6Jjz8BWhr5uydG57jlZzudBBIShd/ePuhQAAA",
 };
 
-export const youngMenSinging: Photo = {
-  id: "inwas-young-men-singing",
-  width: 2400,
-  height: 1182,
-  alt: "Three young men sing in worship, faces lifted",
-  focal: [45, 35],
-  mood: "worship",
-  event: "inwas",
-  use: "gallery",
-  why: "Faces lifted together; strong diagonal.",
-  mayShowMinor: true,
-  placeholder: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JZgCdH8ACuc0/0EOdAM7kioAA/ZAK918FYH+eRy2PBdJ/O7zSTXjGgXntuKOjZjcS+GH5Zhs+l4zTTmSHX7WhP8hTG/i0lA2FcBLg5dC/DqHgDooDJIHxeANwmgn8grBrN3nyCe54z28c215hI1qOTDNREAAA",
-};
-
 export const handOnHeart: Photo = {
   id: "inwas-hand-on-heart",
   width: 2400,
@@ -541,19 +527,6 @@ export const fullHall: Photo = {
   placeholder: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAAsAPu1iqU2ppaOiMAgBMB2JQAAIn0HKaAzcf22+R4wAAP4nm7ArZpywA0FAI0sTNH2Vq1qBywwKAk4sSRBsJtMFc9xVR+S/ZvkcjrknVfh0xzAVA7r4Hj8wAXm77z1rtVG0BL27FIiJ8ZrlFnOiAMzgjZX/tx0uA9H2YAAAAA==",
 };
 
-export const crowdHandsUp: Photo = {
-  id: "inwas-crowd-hands-up",
-  width: 2400,
-  height: 1312,
-  alt: "A crowd of men and women lift their hands toward the stage",
-  focal: [45, 40],
-  mood: "energy",
-  event: "inwas",
-  use: "gallery",
-  why: "Many hands, one direction.",
-  placeholder: "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoUAAsAPu1iqU2ppaQiMAgBMB2JQBXHi9/gDySlCeZKYR9RcZzAAP6qU5+BZMzh/r5lI2rLHr2DbONCJQjfVYJH6XQGMX6tM13ghQ+QKGlPFXDBlEYCHee4yHa5tXdh5j4/m2CuohRPo/jf2pQlEbMqPvMqglAkycILVPpLsQwGCrJFeCi9D+MNssmjgDqK4AA=",
-};
-
 export const band: Photo = {
   id: "inwas-band",
   width: 2400,
@@ -663,7 +636,41 @@ export const openHand: Photo = {
 
 /** Gallery stories, one per event, in viewing order */
 // The first prints of each pile are photos no other section shows, so no photo is seen twice on the page.
-export const GALLERY_INWAS: readonly Photo[] = [youngMenSinging, handOnHeart, reachingUp, violinist, bandAndJoy, handsRaised, handOnHeartReaching, whiteBanners, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, crowdHandsUp, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
+/**
+ * Held photos: a child or teenager is identifiable, or someone could be under 18. They are not in the build and
+ * their files are not in public/ (the originals stay in newwine-assets). To release one, export it again from its
+ * source with the photo pipeline (docs/notes/photo-pipeline.md), add it to the page, and remove it from this list.
+ * The children's page is planned for these.
+ */
+export interface HeldPhoto {
+  id: string;
+  /** Path under newwine-assets/ */
+  source: string;
+  reason: string;
+}
+export const HELD_PHOTOS: readonly HeldPhoto[] = [
+  { id: 'inwas-young-men-singing', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8236.jpg', reason: 'young men who could be under 18' },
+  { id: 'inwas-crowd-hands-up', source: 'inwas-august-2026/INWAS August 2026 Pictures/Grand Finale/_MGL7454.jpg', reason: 'a teenage boy at the front left' },
+  { id: 'lib-g150', source: 'cpas-graduation/CPAS Graduation Pictures/_MG_9479.jpg', reason: 'a baby held at the centre of the group' },
+  { id: 'lib-g153', source: 'cpas-graduation/CPAS Graduation Pictures/_MG_9495.jpg', reason: 'a baby held at the centre of the group' },
+  { id: 'lib-i207', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8309.jpg', reason: 'young men who could be under 18' },
+  { id: 'lib-i292', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8718.jpg', reason: 'a small child in the background' },
+  { id: 'lib-i335', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8819.jpg', reason: 'a teenage girl' },
+  { id: 'lib-i371', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8937.jpg', reason: 'a small girl in a pink dress' },
+  { id: 'lib-i385', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MG_8992.jpg', reason: 'children dancing at the front' },
+  { id: 'lib-i426', source: 'inwas-august-2026/INWAS August 2026 Pictures/_MGL0840.jpg', reason: 'a boy in the centre' },
+  { id: 'lib-i451', source: 'inwas-august-2026/INWAS August 2026 Pictures/Day 4 edited/_MGL2882.jpg', reason: 'young men who could be under 18' },
+  { id: 'lib-i483', source: 'inwas-august-2026/INWAS August 2026 Pictures/Day 4 edited/_MGL3073.jpg', reason: 'children at the front and back' },
+  { id: 'lib-i502', source: 'inwas-august-2026/INWAS August 2026 Pictures/Day 4 edited/SOCH0564.jpg', reason: 'a young girl beside the woman in red' },
+  { id: 'lib-i504', source: 'inwas-august-2026/INWAS August 2026 Pictures/Day 4 edited/SOCH0575.jpg', reason: 'a young woman who could be under 18' },
+  { id: 'lib-i568', source: 'inwas-august-2026/INWAS August 2026 Pictures/Grand Finale/_MGL7294.jpg', reason: 'a young man who could be under 18' },
+  { id: 'lib-i613', source: 'inwas-august-2026/INWAS August 2026 Pictures/Grand Finale/_MGL7435.jpg', reason: 'a young girl dancing at the right' },
+  { id: 'lib-i627', source: 'inwas-august-2026/INWAS August 2026 Pictures/SOCH0138.jpg', reason: 'young men who could be under 18' },
+  { id: 'lib-i636', source: 'inwas-august-2026/INWAS August 2026 Pictures/SOCH0317.jpg', reason: 'two teenagers' },
+  { id: 'lib-i657', source: 'inwas-august-2026/INWAS August 2026 Pictures/SOCH2530.jpg', reason: 'a girl who could be under 18' },
+];
+
+export const GALLERY_INWAS: readonly Photo[] = [handOnHeart, reachingUp, violinist, bandAndJoy, handsRaised, handOnHeartReaching, whiteBanners, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
 export const GALLERY_GRADUATION: readonly Photo[] = [rowsOfGraduates, certificateGoldHat, certificateSmile, embrace, handshake, armsOpen, graduatesLookingUp, seatedInTheHall, singers, hallFromGallery, prayer, handsRaisedRow, joy, worshipWide, celebrate];
 
 // BEGIN LIBRARY: written by the photo pipeline (scripts are kept outside the project). Every photo here is
@@ -723,13 +730,11 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   { ...goldWall, group: 'worship' },
   { ...joyfulWorshippers, group: 'worship' },
   { ...singingTogether, group: 'worship' },
-  { ...crowdHandsUp, group: 'worship' },
   { ...band, group: 'worship' },
   { ...singingEyesClosed, group: 'worship' },
   { ...tambourine, group: 'worship' },
   { ...reachingOut, group: 'worship' },
   { ...armsWide, group: 'worship' },
-  { ...youngMenSinging, group: 'worship' },
   { ...eyesClosed, group: 'prophetic' },
   { ...prayingHands, group: 'prophetic' },
   { ...handOnChest, group: 'prophetic' },
@@ -757,8 +762,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-g131', 874, 'graduation', "A graduate holds his certificate beside a woman in a patterned dress", '#2c2429'),
   lib('lib-g144', 874, 'prophetic', "A minister prays over a woman kneeling on the platform", '#20202c'),
   lib('lib-g146', 874, 'prophetic', "A kneeling graduate is blessed on the platform", '#373134'),
-  lib('lib-g150', 874, 'graduation', "The whole graduating class stands together on the platform", '#181827'),
-  lib('lib-g153', 874, 'graduation', "The graduating class celebrates on the platform", '#15121b'),
   lib('lib-g156', 938, 'prophetic', "A minister kneels in prayer on the platform", '#2a2726'),
   lib('lib-g158', 874, 'hall', "The platform seen from among the congregation", '#1d1f27'),
   lib('lib-g159', 874, 'prophetic', "A speaker in a purple stole points upward", '#1d1a21'),
@@ -817,7 +820,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i326', 821, 'prophetic', "A man weeps into a cloth", '#1d1e1d'),
   lib('lib-i328', 821, 'prophetic', "A woman cries out in prayer", '#18171b'),
   lib('lib-i330', 821, 'prophetic', "A man bends forward in prayer", '#1f1e26'),
-  lib('lib-i335', 821, 'worship', "Two women worship side by side", '#2c252c'),
   lib('lib-i338', 1848, 'worship', "A guitarist plays on the platform", '#292936'),
   lib('lib-i341', 821, 'prophetic', "A woman kneels with her face to the floor in prayer", '#30242d'),
   lib('lib-i346', 1848, 'worship', "A violinist plays, seated on the platform", '#27232c'),
@@ -828,7 +830,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i361', 821, 'worship', "A man sings among the chairs", '#3a3943'),
   lib('lib-i362', 821, 'prophetic', "Men pray among the chairs", '#222127'),
   lib('lib-i367', 821, 'prophetic', "People kneel in prayer near a flag on the floor", '#292731'),
-  lib('lib-i371', 821, 'flags', "A purple flag waves over the congregation", '#352943'),
   lib('lib-i376', 1848, 'prophetic', "A woman in white kneels before the platform", '#353852'),
   lib('lib-i381', 821, 'prophetic', "A minister in a light blue suit speaks before the screen", '#39273f'),
   lib('lib-i388', 821, 'fellowship', "Members seated together in the front rows", '#271c25'),
@@ -838,7 +839,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i411', 821, 'hall', "Two ministers at the lectern with a teaching slide behind", '#353743'),
   lib('lib-i416', 821, 'worship', "Men worship together in the row", '#2f313f'),
   lib('lib-i420', 1540, 'worship', "A man in orange looks up in worship", '#41383a'),
-  lib('lib-i426', 821, 'worship', "Hands raised as a woman sings", '#3f3a41'),
   lib('lib-i427', 821, 'worship', "A woman worships with her eyes closed", '#2b292f'),
   lib('lib-i432', 821, 'hall', "A volunteer works at the media desk", '#2b3543'),
   lib('lib-i435', 821, 'fellowship', "Hands joined in prayer across the row", '#3a4149'),
@@ -857,7 +857,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i479', 821, 'flags', "Purple flags at the front of the hall", '#2b2835'),
   lib('lib-i480', 1540, 'prophetic', "A man in blue ministers with his hand raised", '#2a3054'),
   lib('lib-i482', 1540, 'worship', "A worship leader in white raises his hand", '#222634'),
-  lib('lib-i483', 821, 'hall', "The hall full, everyone standing", '#383d40'),
   lib('lib-i484', 880, 'worship', "The worship team with the words on the screen", '#262b34'),
   lib('lib-i485', 821, 'prophetic', "Prayer across the row, hands raised", '#43403b'),
   lib('lib-i491', 821, 'hall', "The congregation seated across the hall", '#2c3745'),
@@ -865,7 +864,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i496', 821, 'prophetic', "A man in a patterned shirt prays", '#2e343b'),
   lib('lib-i497', 821, 'prophetic', "A woman prays with her hands over her ears", '#282f34'),
   lib('lib-i501', 880, 'prophetic', "A minister walks through the praying congregation", '#263743'),
-  lib('lib-i502', 821, 'prophetic', "Women cry out in prayer", '#1d1f1f'),
   lib('lib-i505', 821, 'worship', "Two men sing together on the platform", '#292c33'),
   lib('lib-i507', 821, 'worship', "Two singers sing together, close", '#26212c'),
   lib('lib-i508', 821, 'prophetic', "A minister in light blue speaks into the microphone", '#232431'),
@@ -909,7 +907,6 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i631', 880, 'prophetic', "The shofar sounded before the screen", '#3e3244'),
   lib('lib-i632', 821, 'worship', "A woman sings with her whole voice", '#322721'),
   lib('lib-i634', 1848, 'worship', "A woman worships, seated, her eyes closed", '#28242d'),
-  lib('lib-i636', 880, 'worship', "A woman lifts her hands in prayer", '#2e2834'),
   lib('lib-i639', 821, 'worship', "A woman sings out with her eyes closed", '#413434'),
   lib('lib-i641', 821, 'prophetic', "A preacher in yellow speaks into the microphone", '#282120'),
   lib('lib-i644', 821, 'fellowship', "The congregation seated, listening", '#3e373c'),
@@ -930,6 +927,9 @@ export const LIBRARY: readonly LibraryPhoto[] = [
   lib('lib-i692', 880, 'flags', "A white flag before the wall of lights", '#3a3438'),
   lib('lib-i695', 821, 'worship', "A singer sings into the microphone", '#292a30'),
   lib('lib-i697', 821, 'prophetic', "A minister prays over a woman", '#292633'),
+  lib('lib-i194', 1851, 'worship', "A young woman worships with her hand on her chest and her eyes closed", '#1c1a23'),
+  lib('lib-i354', 821, 'prophetic', "A woman cries out in prayer, her eyes closed", '#222023'),
+  lib('lib-i700', 880, 'worship', "A young man worships with his arms raised and his wrists crossed", '#3a3535'),
   { ...iridescentBanner, group: 'flags' },
   { ...purpleGoldFlags, group: 'flags' },
   { ...listening, group: 'fellowship' },

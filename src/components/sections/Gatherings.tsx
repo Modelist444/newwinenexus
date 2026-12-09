@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { EVENTS, armsWide, crowdHandsUp, listening, purpleBanner, stolePrayer, type Photo as PhotoData } from '../../data/photos';
+import { EVENTS, armsWide, handOnHeart, listening, purpleBanner, stolePrayer, type Photo as PhotoData } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
 import { countdown, fillLevel, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
@@ -17,7 +17,7 @@ import { ActMark, Vessel } from '../ui/Vessel';
  */
 const SPECIAL_PHOTOS: Record<string, { photo: PhotoData; focal?: readonly [number, number]; fromSummit?: boolean } | undefined> = {
   'prayer-surges': { photo: stolePrayer, fromSummit: true },
-  'healing-streams': { photo: crowdHandsUp, fromSummit: true },
+  'healing-streams': { photo: handOnHeart, fromSummit: true },
   'i-nwas': { photo: purpleBanner },
 };
 

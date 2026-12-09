@@ -126,8 +126,8 @@ export const SITE = {
   },
 
   /**
-   * Photos marked mayShowMinor in src/data/photos.ts (their id, e.g. "inwas-young-men-singing") that the ministry has
-   * approved for the site. Until a photo's id is listed here it is not shown.
+   * Photos marked mayShowMinor in src/data/photos.ts that the ministry has approved for the site. Until a photo's id
+   * is listed here it is not shown. Photos of children are not in the build at all: see HELD_PHOTOS in photos.ts.
    */
   approvedPhotos: [] as readonly string[],
 
