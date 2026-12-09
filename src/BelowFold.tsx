@@ -1,5 +1,4 @@
-import { lazy, useEffect } from 'react';
-import { markSectionsReady } from './lib/scroll';
+import { lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PlanVisit } from './components/sections/PlanVisit';
 import { Gatherings } from './components/sections/Gatherings';
@@ -26,8 +25,6 @@ const Watch = lazy(() => import('./components/sections/Watch').then((m) => ({ de
  * React, the header and the hero. framer-motion lives here too: nothing above the fold uses it.
  */
 export default function BelowFold() {
-  // Everything here commits at once (Watch included), so the section a link asked for (/#give) is in place now
-  useEffect(markSectionsReady, []);
   return (
     // Follow the visitor's "reduce motion" setting for every framer-motion animation
     <MotionConfig reducedMotion="user">

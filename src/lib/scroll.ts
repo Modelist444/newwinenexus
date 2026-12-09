@@ -14,35 +14,13 @@ export function renderAllSections(): void {
   document.documentElement.classList.add('cv-off');
 }
 
-let sectionsReady = false;
-let pending = '';
-
-/**
- * Called by BelowFold once the sections after the hero have rendered (they are not in the first HTML). Goes to the
- * section the visitor asked for before they were there: from the menu, or a link from elsewhere (/#give).
- */
-export function markSectionsReady(): void {
-  sectionsReady = true;
-  const id = pending || decodeURIComponent(window.location.hash.slice(1));
-  pending = '';
-  const el = id ? document.getElementById(id) : null;
-  if (!el || el.closest('#top')) return;
-  renderAllSections();
-  el.scrollIntoView({ behavior: 'auto', block: 'start' });
-  if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
-}
-
 /**
  * Scroll to a section by id and put it in the address bar. Section offsets for the fixed header
  * come from CSS scroll-margin, so this just calls scrollIntoView.
  */
 export function scrollToSection(id: string): void {
   const el = document.getElementById(id);
-  if (!el) {
-    // The sections after the hero are not on the page yet: go there as soon as they are
-    if (!sectionsReady) pending = id;
-    return;
-  }
+  if (!el) return;
   renderAllSections();
   el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);

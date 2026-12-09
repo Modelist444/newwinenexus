@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Privacy, PRIVACY_META } from './pages/Privacy';
 import { Accessibility, ACCESSIBILITY_META } from './pages/Accessibility';
 import { Root } from './Root.tsx';
-import { NoscriptEssentials } from './components/layout/NoscriptEssentials';
 import { SITE } from './data/site';
 import * as photos from './data/photos';
 import type { Photo } from './data/photos';
@@ -22,11 +21,6 @@ export async function render(): Promise<string> {
   const html = await new Response(prelude).text();
   if (/\$R[A-Z]=|hidden id="S:|<template id="B:/.test(html)) throw new Error('prerender: a section was still written out of order');
   return html;
-}
-
-/** Build-time only: the essentials for visitors without JavaScript, in a <noscript> after the page */
-export function noscript(): string {
-  return `<noscript>${renderToStaticMarkup(<NoscriptEssentials />)}</noscript>`;
 }
 
 /** Build-time only: the JSON-LD script tags for the page head (see src/lib/structuredData.ts). */

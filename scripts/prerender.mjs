@@ -1,8 +1,7 @@
 // Runs after `vite build` (see the build script in package.json):
-// 1. Renders the first screen to static HTML and puts it inside <div id="root"> in dist/index.html: the header, the
-//    hero (headline, text, photo, buttons) and the next gathering, which paint as soon as the HTML arrives, before
-//    any JavaScript. main.tsx then hydrates it, and the sections after the hero render in the browser (App.tsx).
-//    Visitors without JavaScript get the essentials in a <noscript> after it (NoscriptEssentials).
+// 1. Renders the page to static HTML and puts it inside <div id="root"> in dist/index.html, so the hero
+//    (headline, text, photo, buttons) paints as soon as the HTML arrives, before any JavaScript.
+//    main.tsx then hydrates this HTML instead of rendering from scratch.
 // 2. Inlines the stylesheet (about 15 KB gzipped) so the first paint does not wait for a second request.
 // 3. Requests the app script only after the first contentful paint has actually been shown (Paint Timing), not
 //    merely after the first frame began: on a slow first frame the page appears before any script work.
@@ -22,7 +21,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags, pages, noscript } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags, pages } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
 // 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
@@ -33,7 +32,7 @@ let html = fs.readFileSync(indexPath, 'utf8');
 
 const marker = '<div id="root"></div>';
 if (!html.includes(marker)) throw new Error(`prerender: ${marker} not found in dist/index.html`);
-html = html.replace(marker, () => `<div id="root">${appHtml}</div>${noscript()}`);
+html = html.replace(marker, () => `<div id="root">${appHtml}</div>`);
 
 // 1b. Structured data (src/lib/structuredData.ts), from the same data as the page
 const ldMarker = '<!--structured-data-->';
