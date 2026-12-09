@@ -609,14 +609,14 @@ html[data-menu-open] .mobile-bar {
  * paint on a slow phone lays out only the header and hero. "auto" remembers each section's real height once
  * it has rendered. In-page links add .cv-off first (lib/scroll.ts) so smooth scrolling lands exactly.
  * Overlays inside these sections render into <body> (Modal, Gallery lightbox).
- * Not the gallery: its photo library is several screens tall and changes height as it pages, which the browser's
+ * Not the gallery or Watch: their libraries are several screens tall and changes height as it pages, which the browser's
  * remembered size and accessibility checkers both misjudge while it is skipped. Its images load lazily anyway.
  */
-#main > section:not(#top):not(#gallery) {
+#main > section:not(#top):not(#gallery):not(#watch) {
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
 }
-html.cv-off #main > section:not(#top):not(#gallery) {
+html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   content-visibility: visible;
 }
 

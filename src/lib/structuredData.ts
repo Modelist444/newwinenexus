@@ -1,6 +1,7 @@
 import { SITE, type Meeting } from '../data/site';
 import { SPECIAL_GATHERINGS } from '../data/gatherings';
 import { FAQ } from '../data/faq';
+import { SERMONS, sermonThumbnail } from '../data/sermons';
 import { nextOccurrence } from './calendar';
 
 /**
@@ -11,7 +12,9 @@ import { nextOccurrence } from './calendar';
  *   date that follows from the timetable; each deploy moves it on);
  * - one Event per special gathering (src/data/gatherings.ts): only its schedule (monthly, or the months of the
  *   year), never a date, as exact dates are not published;
- * - an FAQPage with the answered questions only (src/data/faq.ts); none when no question is answered.
+ * - an FAQPage with the answered questions only (src/data/faq.ts); none when no question is answered;
+ * - one VideoObject per video in the Watch library (src/data/sermons.ts), with YouTube's own title, description, date
+ *   and length, published by the Church.
  */
 
 const ORIGIN = SITE.url.replace(/\/$/, '');
@@ -42,6 +45,10 @@ function josIso(at: Date): string {
   const local = new Date(at.getTime() + 60 * 60_000);
   return `${local.toISOString().slice(0, 19)}+01:00`;
 }
+
+/** Seconds as an ISO 8601 duration, e.g. 9080 -> PT2H31M20S */
+const isoDuration = (s: number) =>
+  `PT${Math.floor(s / 3600) ? `${Math.floor(s / 3600)}H` : ''}${Math.floor((s % 3600) / 60) ? `${Math.floor((s % 3600) / 60)}M` : ''}${s % 60 ? `${s % 60}S` : ''}`;
 
 const minutes = (n: number) => `PT${Math.floor(n / 60) ? `${Math.floor(n / 60)}H` : ''}${n % 60 ? `${n % 60}M` : ''}`;
 
@@ -123,5 +130,19 @@ export function structuredData(builtAt: Date): object[] {
       }
     : null;
 
-  return faq ? [church, faq] : [church];
+  const videos = SERMONS.filter((s) => s.type === 'video' && s.youtubeId).map((s) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    '@id': `${ORIGIN}/#video-${s.youtubeId}`,
+    name: s.title,
+    description: (s.description || s.title).slice(0, 500),
+    thumbnailUrl: [sermonThumbnail(s)],
+    uploadDate: `${s.date}T12:00:00+01:00`,
+    ...(s.durationSeconds ? { duration: isoDuration(s.durationSeconds) } : null),
+    embedUrl: `https://www.youtube.com/embed/${s.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${s.youtubeId}`,
+    publisher: { '@id': CHURCH_ID },
+  }));
+
+  return [church, ...(faq ? [faq] : []), ...videos];
 }
