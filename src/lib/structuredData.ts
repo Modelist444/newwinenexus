@@ -130,13 +130,14 @@ export function structuredData(builtAt: Date): object[] {
       }
     : null;
 
-  const videos = SERMONS.filter((s) => s.type === 'video' && s.youtubeId).map((s) => ({
+  // The 50 newest videos: the rest are on the channel, and the page's head stays a sensible size
+  const videos = SERMONS.filter((s) => s.type === 'video' && s.youtubeId && s.thumbnail).slice(0, 50).map((s) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     '@id': `${ORIGIN}/#video-${s.youtubeId}`,
     name: s.title,
     description: (s.description || s.title).slice(0, 500),
-    thumbnailUrl: [sermonThumbnail(s)],
+    thumbnailUrl: [s.poster, sermonThumbnail(s)].filter(Boolean).map((u) => `${ORIGIN}${u}`),
     uploadDate: `${s.date}T12:00:00+01:00`,
     ...(s.durationSeconds ? { duration: isoDuration(s.durationSeconds) } : null),
     embedUrl: `https://www.youtube.com/embed/${s.youtubeId}`,

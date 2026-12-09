@@ -27,8 +27,10 @@ export interface Sermon {
   youtubeId?: string;
   /** For type "audio": a direct link to an mp3/m4a file */
   audioUrl?: string;
-  /** Image URL; YouTube thumbnails are used automatically for videos */
+  /** The picture on its card: for imported videos, YouTube's own thumbnail, kept on the site (public/images/videos) */
   thumbnail?: string;
+  /** A larger picture, for the newest video shown large at the top of Watch */
+  poster?: string;
   description?: string;
   /** Where it came from: the original YouTube or blog link */
   source?: string;
@@ -290,10 +292,9 @@ export const SERMONS: Sermon[] = (() => {
   return [...byId.values()].filter((s) => !s.youtubeId || !HIDDEN_VIDEOS.includes(s.youtubeId)).sort((a, b) => b.date.localeCompare(a.date));
 })();
 
+/** The site's own copy of the picture: visitors' browsers never call YouTube until they press play. */
 export function sermonThumbnail(s: Sermon): string | undefined {
-  if (s.thumbnail) return s.thumbnail;
-  if (s.youtubeId) return `https://i.ytimg.com/vi/${s.youtubeId}/hqdefault.jpg`;
-  return undefined;
+  return s.thumbnail;
 }
 
 /**
