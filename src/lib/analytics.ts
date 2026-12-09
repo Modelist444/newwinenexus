@@ -6,7 +6,8 @@ export type AnalyticsEvent =
   | 'story_open' // opened a gallery story ({ story, photo })
   | 'video_play' // started a video on the page ({ video })
   | 'message_send' // sent a prayer request or message ({ via: email | whatsapp, topic })
-  | 'visit_directions'; // opened directions to the venue
+  | 'visit_directions' // opened directions to the venue
+  | 'library_filter'; // chose a group in the photo library ({ group })
 
 type Props = Record<string, string | number>;
 
