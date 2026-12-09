@@ -54,31 +54,17 @@ Never add a photo of anyone under 18 without the ministry's approval.
 ### Videos (the Watch section)
 
 The Watch section lists the channel's videos: the newest full-length one large at the top (it plays only when
-pressed, from youtube-nocookie.com), and the rest below, nine at a time, with a search box, a year filter, four kinds
-to choose from and a "More on YouTube" link. The list lives in `src/data/sermons.ts`, and each video's picture is
-kept on the site in `public/images/videos`, so visitors' browsers never call YouTube until they press play.
-
-**To refresh it** (no YouTube API key is needed): install yt-dlp once, then run the import in a terminal in the
-project folder.
+pressed, from youtube-nocookie.com), and the rest below, nine at a time, with a search box and four kinds to choose
+from. The list lives in `src/data/sermons.ts`. To bring it up to date, run this in a terminal in the project folder:
 
 ```bash
-pip install yt-dlp                     # once; or set YTDLP to the path of a yt-dlp you already have
-npm run import:youtube -- --dry-run    # shows what would change, writes nothing
-npm run import:youtube                 # writes the IMPORTED VIDEOS block and the pictures
+npm run import:youtube -- --dry-run   # shows what would change, writes nothing
+npm run import:youtube                # writes the IMPORTED VIDEOS block in src/data/sermons.ts
 ```
 
-It takes every video the old website featured, the channel's public feed, and, with yt-dlp, every public video, short
-and live stream on the channel. yt-dlp only reads ids, titles, dates, lengths and descriptions: nothing is downloaded
-but each video's thumbnail picture. Each new video is checked: private, unlisted, deleted and not-yet-streamed ones
-are left out, and a video the channel no longer lists is removed. The titles are YouTube's own, word for word
-(only a long dash becomes a hyphen, as everywhere on the site). The date is the day the stream started, or the
-upload day, in West Africa Time. Reading the details of many new videos takes a while (about two seconds each).
-Without yt-dlp the import keeps to the feed (the newest 15 uploads), and `--no-ytdlp` does the same on purpose.
-
-A YouTube Data API key is optional and off by default: set `YOUTUBE_API_KEY` in the terminal for one run (never in a
-file in the project) and the import also reads the upload history through the API.
-
-Then:
+It takes every video the old website featured and the channel's recent uploads from YouTube itself (with a YouTube API
+key in `YOUTUBE_API_KEY` it can read the channel's full history), checks that each one is still public, and keeps
+YouTube's own title, date, description and length. Dashes in titles become hyphens. Then:
 
 - **Hide a video:** add its YouTube id (the part after `v=` in its link) to `HIDDEN_VIDEOS` in `src/data/sermons.ts`.
   It stays hidden even when the import finds it again.
@@ -87,8 +73,8 @@ Then:
 - **The kinds** come only from YouTube's own titles and lengths (`videoKind`): under four minutes is a clip, a title
   naming the summit is Summit, a title naming Supernatural Quantum Leap or School of the Spirit is Gatherings, and
   everything else is Teachings.
-- Search engines get the 50 newest videos' details from the page itself (VideoObject structured data, written at
-  build time from the same list), so nothing else needs updating.
+- Search engines get each video's details from the page itself (VideoObject structured data, written at build time
+  from the same list), so nothing else needs updating.
 
 ## Preview
 

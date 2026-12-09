@@ -52,8 +52,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 42,
     "description": "The day is dawning The clouds are gathering Come prepared for the December New Wine Apostolic Summit 2026 One day to go.. #NewWine #NexusConvergence #UnleashingGateSpeakings #Kingdomagent #Gates",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=1h7mmGSjEvc",
-    "thumbnail": "/images/videos/1h7mmGSjEvc.jpg"
+    "source": "https://www.youtube.com/watch?v=1h7mmGSjEvc"
   },
   {
     "id": "yt-4vvoKr5LWBU",
@@ -64,9 +63,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 6761,
     "description": "Welcome to Supernatural Quantum Leap - 7th December 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=4vvoKr5LWBU",
-    "thumbnail": "/images/videos/4vvoKr5LWBU.jpg",
-    "poster": "/images/videos/4vvoKr5LWBU-large.jpg"
+    "source": "https://www.youtube.com/watch?v=4vvoKr5LWBU"
   },
   {
     "id": "yt-_bwtpW6ys0s",
@@ -77,9 +74,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 9080,
     "description": "Welcome to Supernatural Quantum Leap - 6th December 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=_bwtpW6ys0s",
-    "thumbnail": "/images/videos/_bwtpW6ys0s.jpg",
-    "poster": "/images/videos/_bwtpW6ys0s-large.jpg"
+    "source": "https://www.youtube.com/watch?v=_bwtpW6ys0s"
   },
   {
     "id": "yt-FQecYTs_aI4",
@@ -90,8 +85,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 90,
     "description": "The momentum is building. The days are drawing close. Voices are being heard at the gates. Join us in 4 days for the December New Wine Apostolic Summit. Unleashing Gate Speakings.",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=FQecYTs_aI4",
-    "thumbnail": "/images/videos/FQecYTs_aI4.jpg"
+    "source": "https://www.youtube.com/watch?v=FQecYTs_aI4"
   },
   {
     "id": "yt-p4xz28SJXGk",
@@ -102,9 +96,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 9682,
     "description": "Welcome to Supernatural Quantum Leap - 30th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=p4xz28SJXGk",
-    "thumbnail": "/images/videos/p4xz28SJXGk.jpg",
-    "poster": "/images/videos/p4xz28SJXGk-large.jpg"
+    "source": "https://www.youtube.com/watch?v=p4xz28SJXGk"
   },
   {
     "id": "yt-I0S4cdzR2Dg",
@@ -115,8 +107,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 8641,
     "description": "Welcome to Supernatural Quantum Leap - 29th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=I0S4cdzR2Dg",
-    "thumbnail": "/images/videos/I0S4cdzR2Dg.jpg"
+    "source": "https://www.youtube.com/watch?v=I0S4cdzR2Dg"
   },
   {
     "id": "yt-35Nw9KOPl5A",
@@ -127,8 +118,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 9331,
     "description": "Welcome to Supernatural Quantum Leap - 23rd November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=35Nw9KOPl5A",
-    "thumbnail": "/images/videos/35Nw9KOPl5A.jpg"
+    "source": "https://www.youtube.com/watch?v=35Nw9KOPl5A"
   },
   {
     "id": "yt-hlvvnxYqe_A",
@@ -139,8 +129,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 143,
     "description": "Welcome to Supernatural Quantum Leap - 23rd November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=hlvvnxYqe_A",
-    "thumbnail": "/images/videos/hlvvnxYqe_A.jpg"
+    "source": "https://www.youtube.com/watch?v=hlvvnxYqe_A"
   },
   {
     "id": "yt-RZ1uEn0X89Q",
@@ -151,8 +140,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 52,
     "description": "Welcome to Supernatural Quantum Leap - 23rd November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=RZ1uEn0X89Q",
-    "thumbnail": "/images/videos/RZ1uEn0X89Q.jpg"
+    "source": "https://www.youtube.com/watch?v=RZ1uEn0X89Q"
   },
   {
     "id": "yt-XUjGKVU2m0I",
@@ -163,8 +151,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 8358,
     "description": "Welcome to Supernatural Quantum Leap - 15th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=XUjGKVU2m0I",
-    "thumbnail": "/images/videos/XUjGKVU2m0I.jpg"
+    "source": "https://www.youtube.com/watch?v=XUjGKVU2m0I"
   },
   {
     "id": "yt-M85usUQZqC4",
@@ -175,8 +162,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 180,
     "description": "The love touch of Jesus brings testimonies of Healings and Miracles to lives...! ..believe and you'll receive his touch in your life too, bringing joy to your life!",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=M85usUQZqC4",
-    "thumbnail": "/images/videos/M85usUQZqC4.jpg"
+    "source": "https://www.youtube.com/watch?v=M85usUQZqC4"
   },
   {
     "id": "yt-fdoltFWlymY",
@@ -187,8 +173,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 193,
     "description": "The love touch of Jesus brings testimonies of Healings and Miracles to lives...! ..believe and you'll receive his touch in your life too, bringing joy to your life!",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=fdoltFWlymY",
-    "thumbnail": "/images/videos/fdoltFWlymY.jpg"
+    "source": "https://www.youtube.com/watch?v=fdoltFWlymY"
   },
   {
     "id": "yt-pdpSYBY4A6A",
@@ -199,8 +184,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 9034,
     "description": "Welcome to Supernatural Quantum Leap - 9th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=pdpSYBY4A6A",
-    "thumbnail": "/images/videos/pdpSYBY4A6A.jpg"
+    "source": "https://www.youtube.com/watch?v=pdpSYBY4A6A"
   },
   {
     "id": "yt-9ntmZxL860A",
@@ -211,8 +195,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 8293,
     "description": "Welcome to Supernatural Quantum Leap - 8th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=9ntmZxL860A",
-    "thumbnail": "/images/videos/9ntmZxL860A.jpg"
+    "source": "https://www.youtube.com/watch?v=9ntmZxL860A"
   },
   {
     "id": "yt-qxEuCh38bsw",
@@ -223,8 +206,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 125,
     "description": "Welcome to Supernatural Quantum Leap - 8th November 2026",
     "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=qxEuCh38bsw",
-    "thumbnail": "/images/videos/qxEuCh38bsw.jpg"
+    "source": "https://www.youtube.com/watch?v=qxEuCh38bsw"
   },
   {
     "id": "yt-BfkjnxHoaCI",
@@ -235,8 +217,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 6204,
     "description": "December New Wine Apostolic Summit 2025 - Day 1 You can follow us on all our Social Media Handles listed below: Telegram handle: @newwinesots Instagram page: Newwinesots Facebook page: New Wine School of the Spirit YouTube page: New Wine School of the Spirit Blogsite: https://ne…",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=BfkjnxHoaCI",
-    "thumbnail": "/images/videos/BfkjnxHoaCI.jpg"
+    "source": "https://www.youtube.com/watch?v=BfkjnxHoaCI"
   },
   {
     "id": "yt-GZspjZ7i-p0",
@@ -247,8 +228,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 5776,
     "description": "*Kairos Seasons: Divine Timings That Demand Prophetic Insight* : ... In these unusual times in Nigeria, watch how kairos times over Nigeria is defined in prophecy given on Nigeria independence anniversary October 1st 2025, is connected with Prophecies given on October 1st 2020,…",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=GZspjZ7i-p0",
-    "thumbnail": "/images/videos/GZspjZ7i-p0.jpg"
+    "source": "https://www.youtube.com/watch?v=GZspjZ7i-p0"
   },
   {
     "id": "yt-HeK4pi9UJds",
@@ -259,8 +239,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 2153,
     "description": "You can follow us on all our Social Media Handles listed below: Telegram handle: @newwinesots Instagram page: Newwinesots Facebook page: New Wine School of the Spirit YouTube page: New Wine School of the Spirit Blogsite: https://newineapp.wordpress.com Email: newwinesots@gmail.c…",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=HeK4pi9UJds",
-    "thumbnail": "/images/videos/HeK4pi9UJds.jpg"
+    "source": "https://www.youtube.com/watch?v=HeK4pi9UJds"
   },
   {
     "id": "yt-DftCov46sJM",
@@ -271,8 +250,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 8874,
     "description": "Welcome to December New Wine Apostolic Summit - Day 3 Evening Session",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=DftCov46sJM",
-    "thumbnail": "/images/videos/DftCov46sJM.jpg"
+    "source": "https://www.youtube.com/watch?v=DftCov46sJM"
   },
   {
     "id": "yt-arUzp_nTT1c",
@@ -283,8 +261,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 2658,
     "description": "SPONTANEOUS WORSHIP AT TY BELLO'S featuring Babs Adewunmi, Apostle Isi Igenegba, Greatman Takit, Victor Obichiri, TY Bello CREDITS: Recorded by Ayodeji Akinwande for Ideal Concept Solutions Keys by George Alao Bass Guitar by Oyegoke Daniel Drums by Moses Okifo Filmed by Apatira,…",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=arUzp_nTT1c",
-    "thumbnail": "/images/videos/arUzp_nTT1c.jpg"
+    "source": "https://www.youtube.com/watch?v=arUzp_nTT1c"
   },
   {
     "id": "yt-gZeXk9n5PFA",
@@ -295,8 +272,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "durationSeconds": 104,
     "description": "Clip extract from Kafanchan Throne Room Conference. 27th - 30th June 2024 ...and the words of the prophets that were mocked in 2020 , and said to be unable to affect nations and rulers, are now reversed dramatically and have come to pass spectacular with the US elections The hea…",
     "origin": "old-site",
-    "source": "https://www.youtube.com/watch?v=gZeXk9n5PFA",
-    "thumbnail": "/images/videos/gZeXk9n5PFA.jpg"
+    "source": "https://www.youtube.com/watch?v=gZeXk9n5PFA"
   }
 ];
 // END IMPORTED VIDEOS
