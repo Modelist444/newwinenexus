@@ -141,3 +141,13 @@ Chosen photo id, then original file:
 
 - Event names come from folder names and what is visible in the photos: the stoles read "C-PAS Class of 2026";
   the conference folder is "INWAS August 2026". The gallery titles use these. Please confirm.
+
+## Hero re-selected (hero-v1, December 2026)
+
+The hero was re-chosen from the full pool (1,023 originals in both source folders). Every landscape original was
+scored for subject sharpness (Laplacian variance of the sharpest tiles), light, contrast and calm space at the
+left; the flagged minors and the held photo (`_MG_8236.jpg`) were excluded. Two contact sheets of 40, a
+shortlist of five tested behind the real layout at 390 and 1440, and the choice: `SOCH9749.jpg`
+(`inwas-tambourine`), a woman singing with a tambourine, sharp, in natural light, with the calm blurred hall on
+the left for the headline. It was exported again from the original at the high-quality ladder within the 150 KB
+cap, with a 1200 px file for narrow phones (AVIF 80 KB, WebP 88 KB). No metadata is kept.

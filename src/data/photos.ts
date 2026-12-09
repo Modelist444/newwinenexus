@@ -641,5 +641,6 @@ export const openHand: Photo = {
 };
 
 /** Gallery stories, one per event, in viewing order */
+
 export const GALLERY_INWAS: readonly Photo[] = [youngMenSinging, handOnHeart, reachingUp, whiteBanners, violinist, bandAndJoy, handsRaised, handOnHeartReaching, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, crowdHandsUp, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
 export const GALLERY_GRADUATION: readonly Photo[] = [graduatesLookingUp, rowsOfGraduates, seatedInTheHall, certificateGoldHat, certificateSmile, embrace, handshake, armsOpen, singers, hallFromGallery, prayer, handsRaisedRow, joy, worshipWide, celebrate];

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ArrowRight, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
-import { handsRaised } from '../../data/photos';
+import { tambourine } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 
@@ -57,81 +57,85 @@ export function Hero() {
   useHeroParallax(ref, photo);
 
   return (
-    <section
-      ref={ref}
-      id="top"
-      aria-labelledby="hero-title"
-      className="theme-photo relative isolate flex min-h-[100svh] flex-col overflow-hidden"
-    >
-      {/* The photo in its true colour: nothing is laid over it but the small scrims the words need */}
-      <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden bg-ink-950">
-        <div ref={photo} className="absolute inset-0 will-change-transform">
-          <Photo
-            photo={handsRaised}
-            sizes="(orientation: portrait) 62vh, 100vw"
-            priority
-            extraWidths={[1200]}
-            decorative
-            style={{ objectPosition: undefined }}
-            className="h-[116%] w-full object-cover object-[66%_38%] md:object-[74%_20%] lg:object-[76%_26%]"
-          />
+    <section ref={ref} id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
+      {/* The stage: the photo in its true colour with the words on its calm side. Nothing sits on her face or hands. */}
+      <div className="relative isolate flex flex-col lg:min-h-[calc(100svh-10rem)]">
+        {/* Phones and tablets: the photo on its own at the top, her face clear, the words on ink below it.
+            Large screens: the full frame behind the words, her face to the right of the headline. */}
+        <div aria-hidden="true" className="relative h-[40svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+          <div ref={photo} className="absolute inset-0 will-change-transform">
+            <Photo
+              photo={tambourine}
+              sizes="(max-width: 639px) 165vw, 100vw"
+              priority
+              extraWidths={[1200]}
+              decorative
+              style={{ objectPosition: undefined }}
+              className="h-full w-full object-cover object-[74%_30%] lg:h-[106%] lg:object-[0%_30%]"
+            />
+          </div>
+          {/* Phones: a short band of shade under the header so its words read on the bright ceiling */}
+          <span className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[rgb(9_7_10/0.55)] to-transparent lg:hidden" />
+        </div>
+
+        {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
+            words in the lower left. Her face and hands stay clean. */}
+        <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10 hidden lg:block" />
+
+        <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-7 sm:pt-10 lg:pb-10 lg:pt-28">
+          <p className="hero-fade eyebrow is-lit" style={delay(0)}>
+            <span>
+              Jos, Nigeria
+              <span className="hidden sm:inline"> · {SITE.tagline}</span>
+            </span>
+          </p>
+
+          <h1
+            id="hero-title"
+            className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] lg:text-[min(var(--text-step-7),13svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
+          >
+            <Line i={0}>New Wine</Line>
+            <Line i={1}>School of the</Line>
+            <Line i={2} className="-mt-[0.06em] ml-[0.55em]">
+              <em className="pr-[0.06em] text-champagne-300">Spirit</em>
+            </Line>
+          </h1>
+
+          <div className="mt-8">
+            <div>
+              {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
+              <p className="hero-nudge max-w-xl" style={delay(0.5)}>
+                <span className="block font-heading text-step-3 font-medium leading-none tracking-[-0.015em] text-fg-strong">
+                  Come thirsty. Be filled.
+                </span>
+                <span className="mt-4 block text-step-0 leading-relaxed text-fg sm:text-step-1">
+                  Sundays we leap, Mondays we learn. In Jos or online, there is a seat for you.
+                </span>
+              </p>
+              <div className="hero-fade mt-7 grid grid-cols-2 gap-3 sm:flex sm:items-center" style={delay(0.6)}>
+                <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-44">
+                  Plan your visit
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-secondary px-4 sm:min-w-40">
+                  <Youtube className="h-4 w-4" aria-hidden="true" />
+                  Watch online
+                </a>
+                {/* On phones Give is in the bottom action bar */}
+                <a href="#give" onClick={onAnchorClick} className="link-quiet hidden min-h-11 items-center px-3 text-sm sm:inline-flex">
+                  Give
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
-          headline in the lower left. The faces and hands stay clean. */}
-      <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
-
-      <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-24 sm:pt-28 lg:pb-12 lg:pt-32">
-        <p className="hero-fade eyebrow is-lit" style={delay(0)}>
-          <span>
-            Jos, Nigeria<span className="hidden sm:inline"> · {SITE.tagline}</span>
-          </span>
-        </p>
-
-        <h1
-          id="hero-title"
-          className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
-        >
-          <Line i={0}>New Wine</Line>
-          <Line i={1}>School of the</Line>
-          <Line i={2} className="-mt-[0.06em] ml-[0.55em]">
-            <em className="pr-[0.06em] text-champagne-300">Spirit</em>
-          </Line>
-        </h1>
-
-        <div className="mt-8 grid gap-9 lg:mt-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
-            <p className="hero-nudge max-w-xl" style={delay(0.5)}>
-              <span className="block font-heading text-step-3 font-medium leading-none tracking-[-0.015em] text-fg-strong">
-                Come thirsty. Be filled.
-              </span>
-              <span className="mt-4 block text-step-0 leading-relaxed text-fg sm:text-step-1">
-                Sundays we leap, Mondays we learn. In Jos or online, there is a seat for you.
-              </span>
-            </p>
-            <div className="hero-fade mt-7 grid grid-cols-2 gap-3 sm:flex sm:items-center" style={delay(0.6)}>
-              <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-44">
-                Plan your visit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-secondary px-4 sm:min-w-40">
-                <Youtube className="h-4 w-4" aria-hidden="true" />
-                Watch online
-              </a>
-              {/* On phones Give is in the bottom action bar */}
-              <a href="#give" onClick={onAnchorClick} className="link-quiet hidden min-h-11 items-center px-3 text-sm sm:inline-flex">
-                Give
-              </a>
-            </div>
-          </div>
-
-          {/* The two weekly meetings as large numerals, under a thread of champagne light */}
-          <div className="hero-fade lg:min-w-[30rem]" style={delay(0.55)}>
-            {/* The thread of light draws itself in after the numerals arrive */}
-            <div aria-hidden="true" className="light-rule thread-draw" style={delay(0.8)} />
-            <dl className="grid grid-cols-2 gap-6 pt-5 sm:gap-12">
+      {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
+      <div className="theme-dark relative border-t border-line">
+        <div className="container-x py-7 lg:py-6">
+          <div className="hero-fade grid gap-5 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16" style={delay(0.55)}>
+            <dl className="grid grid-cols-2 gap-6 sm:gap-12">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
                 const [hh, mm] = time.split(':');
@@ -139,7 +143,7 @@ export function Hero() {
                   <div key={m.id}>
                     <dt className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{m.day}s</dt>
                     <dd className="mt-2">
-                      <span className="numeral text-[2.75rem] tracking-[-0.02em] sm:text-7xl">
+                      <span className="numeral text-[2.75rem] tracking-[-0.02em] sm:text-6xl">
                         {hh}
                         <span className="numeral-colon">:</span>
                         {mm}
@@ -147,13 +151,15 @@ export function Hero() {
                       <span className="ml-1.5 whitespace-nowrap text-sm font-bold text-fg-muted">
                         {ampm} {SITE.timezoneLabel}
                       </span>
-                      <span className="mt-1.5 block text-balance text-[0.8125rem] leading-snug text-fg sm:max-w-[13rem] sm:text-sm">{m.name}</span>
+                      <span className="mt-1.5 block text-balance text-[0.8125rem] leading-snug text-fg sm:max-w-[13rem] sm:text-sm">
+                        {m.name}
+                      </span>
                     </dd>
                   </div>
                 );
               })}
             </dl>
-            <p className="mt-5 text-sm leading-relaxed text-fg-muted">
+            <p className="text-sm leading-relaxed text-fg-muted lg:justify-self-end lg:text-right">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}
               </a>

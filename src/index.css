@@ -852,7 +852,6 @@ html.cv-off #main > section:not(#top) {
   .hero-scrim {
     background:
       radial-gradient(85% 78% at 0% 100%, rgb(9 7 10 / 0.9) 18%, rgb(9 7 10 / 0.55) 42%, rgb(9 7 10 / 0) 70%),
-      radial-gradient(42% 30% at 100% 100%, rgb(9 7 10 / 0.72) 20%, rgb(9 7 10 / 0) 100%),
       linear-gradient(180deg, rgb(9 7 10 / 0.55) 0%, rgb(9 7 10 / 0) 16%);
   }
 }
