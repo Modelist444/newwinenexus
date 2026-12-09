@@ -60,6 +60,26 @@ export function localTime(at: Date, withDay = true) {
   }).format(at);
 }
 
+/**
+ * How full the vessel is (docs/origin.md): 0 just after the last gathering ended, 1 as the next one starts, full
+ * while one is on. Linear in time, so it rises steadily through the week.
+ */
+export function fillLevel(now: Date, next: Upcoming): number {
+  if (next.live) return 1;
+  const WEEK = 7 * 864e5;
+  let lastEnd = next.start.getTime() - WEEK;
+  for (const meeting of SITE.meetings) {
+    let { end } = nextOccurrence(meeting, new Date(now.getTime() - WEEK));
+    let e = end.getTime();
+    while (e <= now.getTime()) {
+      lastEnd = Math.max(lastEnd, e);
+      e += WEEK;
+    }
+  }
+  const span = next.start.getTime() - lastEnd;
+  return span > 0 ? Math.min(Math.max((now.getTime() - lastEnd) / span, 0), 1) : 1;
+}
+
 /** The next gathering to start after a moment (never one already under way). */
 export function nextStart(from: Date): Upcoming {
   const u = upcoming(from);

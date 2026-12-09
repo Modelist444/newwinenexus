@@ -46,9 +46,14 @@ function DeferredMap() {
   }, []);
   return (
     <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[20rem]">
-      {/* Shown until the map has loaded (or if it never does): the hall itself, clean (the address is beside it),
-          never an empty box */}
-      <Photo photo={hallFromBack} sizes="(min-width: 1024px) 55vw, 100vw" decorative blur={false} className="absolute inset-0 h-full w-full object-cover" />
+      {/* Shown until the map has loaded (or if it never does): the pin and the place, never an empty box (the hall
+          itself is in the arch above) */}
+      <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-[radial-gradient(60%_60%_at_50%_45%,rgb(64_12_60/0.55),transparent_70%)]">
+        <span className="grid place-items-center gap-3 px-6 text-center">
+          <MapPin className="h-8 w-8 text-accent" />
+          <span className="font-heading text-xl text-fg-strong">{SITE.venue.short}</span>
+        </span>
+      </span>
       {show && (
         <iframe
           src={MAP_EMBED}
@@ -69,19 +74,29 @@ export function Visit() {
   return (
     <section id="visit" aria-labelledby="visit-title" className="theme-dark section-y scroll-mt-16 !pb-0">
       <div className="container-x">
-        <Reveal>
-          <SectionHeading
-            id="visit-title"
-            eyebrow="Visit and contact"
-            title={
-              <>
-                Come and <em>see</em> us
-              </>
-            }
-          >
-            <p>We would love to welcome you in person. Here is how to find us, and how to reach us.</p>
-          </SectionHeading>
-        </Reveal>
+        {/* Coming home (docs/origin.md): the hall seen through a doorway, the logo's ring opened into an arch */}
+        <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] lg:gap-20">
+          <Reveal>
+            <SectionHeading
+              id="visit-title"
+              eyebrow="Visit and contact"
+              title={
+                <>
+                  Come and <em>see</em> us
+                </>
+              }
+            >
+              <p>We would love to welcome you in person. Here is how to find us, and how to reach us.</p>
+            </SectionHeading>
+          </Reveal>
+          <Reveal className="mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:max-w-none">
+            <div className="home-arch relative">
+              <div className="home-arch-door relative aspect-[4/5] overflow-hidden">
+                <Photo photo={hallFromBack} sizes="(min-width: 1024px) 32vw, 90vw" blur={false} className="absolute inset-0 h-full w-full object-cover" />
+              </div>
+            </div>
+          </Reveal>
+        </div>
 
         {/* Map card: the address and directions beside the map (the times are in Plan your visit, just above) */}
         <Reveal className="mt-14">

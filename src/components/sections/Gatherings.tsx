@@ -4,12 +4,12 @@ import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
 import { EVENTS, armsWide, crowdHandsUp, kneelingPrayer, listening, purpleBanner, type Photo as PhotoData } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
-import { countdown, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
+import { countdown, fillLevel, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
-import { ActMark } from '../ui/Vessel';
+import { ActMark, Vessel } from '../ui/Vessel';
 
 /**
  * A photo for each special gathering, from the ministry's own photographs. Only the summit has photos of its own; the
@@ -36,6 +36,8 @@ function NextGathering() {
   const next = now ? upcoming(now) : nextStart(writtenAt);
   const live = !!(now && next.live);
   const left = now ? countdown(next.start, now) : null;
+  // The vessel fills toward the gathering: as of now in the browser, as of the build in the prerendered page
+  const level = fillLevel(now ?? writtenAt, next);
   const zone = now ? visitorZone(now) : null;
 
   // Visitors abroad see their own time in this slot; visitors on WAT (and the prerendered page) see the venue
@@ -128,8 +130,12 @@ function NextGathering() {
             </span>
           </a>
         ) : (
-          /* Countdown, to the minute: calm, nothing ticks every second. Before the time is known: the date and time. */
-          <dl className="flex gap-[clamp(1.5rem,4vw,3.5rem)] border-t border-line pt-6 md:max-w-md md:justify-between lg:max-w-none lg:justify-start lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" aria-hidden={left ? undefined : true}>
+          /* The countdown is the vessel filling toward the gathering (docs/origin.md): the ring's level is the time
+             passed since the last gathering ended, and the figures sit inside it. To the minute; nothing ticks every
+             second. Before the time is known: the date and time, and the level as of the build. */
+          <div className="countdown-vessel mx-auto lg:mx-0">
+          <Vessel level={level} className="countdown-ring">
+          <dl className="relative flex gap-[clamp(0.9rem,3.5vw,1.6rem)] text-center" aria-hidden={left ? undefined : true}>
             {(left
               ? [
                   ['Days', String(left.days).padStart(2, '0'), 'days'],
@@ -145,14 +151,19 @@ function NextGathering() {
               <div key={term}>
                 <dt className="sr-only">{term}</dt>
                 <dd>
-                  <span className="numeral block text-[clamp(2.5rem,12vw,3.5rem)] tabular-nums sm:text-[clamp(3rem,9vw,6rem)]">{value}</span>
-                  <span aria-hidden="true" className="mt-2 block text-xs font-bold uppercase tracking-[0.16em] text-accent">
+                  <span className="numeral block text-[clamp(2rem,9vw,2.65rem)] tabular-nums sm:text-[2.85rem] lg:text-[3.25rem]">{value}</span>
+                  <span aria-hidden="true" className="mt-1.5 block text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-fg">
                     {label}
                   </span>
                 </dd>
               </div>
             ))}
           </dl>
+          </Vessel>
+          <p aria-hidden="true" className="mt-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-accent">
+            {left ? 'Filling toward ' + next.meeting.day : 'The next gathering'}
+          </p>
+          </div>
         )}
       </div>
     </div>
