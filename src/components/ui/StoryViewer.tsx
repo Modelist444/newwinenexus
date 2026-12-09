@@ -20,10 +20,7 @@ export function StoryViewer({
   photos,
   start,
   onClose,
-  whole = false,
 }: {
-  /** Show each photo whole on portrait screens too (the library), not filling the screen as a story does */
-  whole?: boolean;
   title: string;
   when: string;
   photos: readonly PhotoData[];
@@ -144,7 +141,7 @@ export function StoryViewer({
       <div
         aria-hidden="true"
         className="absolute inset-0 scale-125 bg-cover bg-center opacity-70 blur-[40px] brightness-[0.55] saturate-[1.4]"
-        style={photo.placeholder ? { backgroundImage: `url(${photo.placeholder})` } : { backgroundColor: photo.tone }}
+        style={{ backgroundImage: `url(${photo.placeholder})` }}
       />
 
       {/* Track of the previous, current and next photo, moved by the finger and settling with a soft ease */}
@@ -176,12 +173,12 @@ export function StoryViewer({
                 // Portrait screens show the photo at full height, so it is as wide as the height times its shape
                 sizes={`(orientation: portrait) ${Math.ceil((p.width / p.height) * 108)}vh, 100vw`}
                 priority
-                className={`pointer-events-none max-h-[calc(100svh-13rem)] w-auto max-w-full rounded-none object-contain sm:rounded-panel ${whole ? 'portrait:h-auto portrait:max-h-full portrait:w-full portrait:rounded-none' : 'portrait:h-full portrait:max-h-none portrait:w-full portrait:rounded-none portrait:object-cover'} ${
+                className={`pointer-events-none max-h-[calc(100svh-13rem)] w-auto max-w-full rounded-none object-contain sm:rounded-panel portrait:h-full portrait:max-h-none portrait:w-full portrait:rounded-none portrait:object-cover ${
                   offset === 0 ? (index % 2 ? 'story-drift story-drift-left' : 'story-drift') : ''
                 }`}
                 style={{
                   backgroundImage: 'none',
-                  ...(height > width && !whole ? { objectPosition: portraitPosition(p) } : null),
+                  ...(height > width ? { objectPosition: portraitPosition(p) } : null),
                   ...(offset === 0 ? { animationPlayState: running ? 'running' : 'paused', animationDuration: `${SLIDE_MS + 800}ms` } : null),
                 }}
               />
@@ -206,9 +203,8 @@ export function StoryViewer({
               animationDuration: `${SLIDE_MS}ms`,
             }}
           />
-          {/* A faint gap every five photos, so the place in a story reads without counting (not in long runs, where the
-              gaps would read as a count of their own) */}
-          {Array.from({ length: count <= 20 ? Math.floor((count - 1) / 5) : 0 }, (_, k) => (
+          {/* A faint gap every five photos, so the place in the story reads without counting */}
+          {Array.from({ length: Math.floor((count - 1) / 5) }, (_, k) => (
             <span key={k} className="absolute inset-y-0 w-[3px] bg-ink-950" style={{ left: `calc(${(((k + 1) * 5) / count) * 100}% - 1.5px)` }} />
           ))}
         </div>
