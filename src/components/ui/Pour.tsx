@@ -2,25 +2,22 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
- * The Pour, as you read: a thread of champagne light down the left edge of the screen (clear of the scrollbar) that
- * fills as the page is scrolled, with a small glowing head. Transform only, updated once per frame while scrolling.
+ * The reading gauge (docs/origin.md): the ring around the logo in the header (SiteHeader) fills from the bottom as the
+ * page is read, empty at the top and full at the footer, on every screen. One transform per frame while scrolling.
+ * Still on the lite tier.
  */
-function ScrollThread() {
-  const fill = useRef<HTMLDivElement>(null);
-  const head = useRef<HTMLDivElement>(null);
-
+function useReadingGauge() {
   useEffect(() => {
+    const level = document.getElementById('read-gauge-level');
+    const gauge = level?.closest('svg');
+    if (!level || !gauge || document.documentElement.classList.contains('tier-lite')) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      if (fill.current) fill.current.style.transform = `scaleY(${p})`;
-      if (head.current) {
-        head.current.style.transform = `translate3d(0, ${p * (window.innerHeight - 6)}px, 0)`;
-        head.current.style.opacity = p > 0.002 ? '1' : '0';
-      }
+      level.style.transform = `translateY(${((1 - p) * 108).toFixed(2)}px)`;
+      gauge.classList.toggle('is-full', p > 0.985);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -34,14 +31,6 @@ function ScrollThread() {
       cancelAnimationFrame(frame);
     };
   }, []);
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 left-[18px] z-[45] hidden w-[1.5px] lg:block print:hidden">
-      <div className="absolute inset-0 bg-champagne-300/20" />
-      <div ref={fill} className="pour-thread absolute inset-0 origin-top" style={{ transform: 'scaleY(0)' }} />
-      <div ref={head} className="pour-thread-head absolute -left-[2.25px] top-0 h-1.5 w-1.5 rounded-full opacity-0" />
-    </div>
-  );
 }
 
 /**
@@ -112,8 +101,9 @@ function CursorLight() {
   return <div ref={orb} aria-hidden="true" className="cursor-light pointer-events-none fixed left-0 top-0 z-[44] opacity-0 print:hidden" />;
 }
 
-/** Both, for a mouse or trackpad only (on touch screens the browser shows its own position), rendered into <body>. */
+/** The reading gauge on every screen; the cursor light for a mouse or trackpad only, rendered into <body>. */
 export function Pour() {
+  useReadingGauge();
   const [ready, setReady] = useState<{ fine: boolean; cursor: boolean } | null>(null);
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(any-pointer: coarse)').matches;
@@ -121,12 +111,6 @@ export function Pour() {
     const full = document.documentElement.classList.contains('tier-full');
     setReady({ fine, cursor: fine && !still && full });
   }, []);
-  if (!ready?.fine) return null;
-  return createPortal(
-    <>
-      <ScrollThread />
-      {ready.cursor && <CursorLight />}
-    </>,
-    document.body,
-  );
+  if (!ready?.cursor) return null;
+  return createPortal(<CursorLight />, document.body);
 }

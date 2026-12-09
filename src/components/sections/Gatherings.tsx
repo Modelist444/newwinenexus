@@ -9,6 +9,7 @@ import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
+import { ActMark } from '../ui/Vessel';
 
 const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': listening } as const;
 
@@ -264,14 +265,15 @@ export function Gatherings() {
   const { share, status } = useShareFlyer();
 
   return (
-    <section id="gatherings" aria-labelledby="gatherings-title" className="theme-paper section-y scroll-mt-16">
+    <section id="gatherings" aria-labelledby="gatherings-title" className="theme-paper section-y scroll-mt-16 has-act">
       <div className="container-x">
+        {/* Movement II of the page (docs/origin.md): the vessel filling */}
+        <ActMark n="II" words="Be filled." level={0.56} className="act-band" />
         <Reveal>
           <SectionHeading
             split
             medium
             id="gatherings-title"
-            eyebrow="Gatherings"
             title={
               <>
                 Every Sunday, every <em>Monday</em>
