@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Mail, ShieldCheck } from 'lucide-react';
 import { ACCOUNT_NAME, BANK_ACCOUNTS } from '../../data/churchData';
-import { seatedInTheHall } from '../../data/photos';
+import { handsRaised, seatedInTheHall } from '../../data/photos';
 import { SITE } from '../../data/site';
 import { track } from '../../lib/analytics';
 import { REGIONS, guessRegion, type Region } from '../../lib/region';
@@ -236,6 +236,13 @@ export function Give() {
             >
               <p>Thank you for giving. Your tithes, offerings and gifts help us gather, teach and care for people in Jos and beyond.</p>
             </SectionHeading>
+          </Reveal>
+
+          {/* Large screens: poured out, a moment of worship beside the words */}
+          <Reveal className="order-3 hidden lg:mt-10 lg:block">
+            <div className="frame aspect-[4/3] overflow-hidden rounded-panel">
+              <Photo photo={handsRaised} focal={[68, 40]} sizes="26rem" className="h-full w-full object-cover" />
+            </div>
           </Reveal>
 
           <Reveal className="order-3 border-t rule pt-8 lg:mt-10">

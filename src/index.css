@@ -267,12 +267,15 @@ p {
     text-transform: uppercase;
     color: var(--accent);
   }
+  /* The eyebrow's rule is a fill line (docs/origin.md): a faint track, filled with the accent up to its level as it
+     comes into view (scroll-driven where the browser can; simply full elsewhere, and for reduced motion) */
   .eyebrow::before {
     content: "";
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.7;
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 1px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, currentColor var(--eyebrow-fill), color-mix(in srgb, currentColor 22%, transparent) var(--eyebrow-fill));
   }
 
   /* Section headlines: a big step above the body, so the scale contrast does the work */
@@ -1094,6 +1097,30 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     padding-left: calc(max(0px, (100% - 80rem) / 2) + 3rem);
     padding-right: calc(var(--frame-h) * 3113 / 2779 + 3rem);
     container-type: inline-size;
+  }
+}
+
+/* The eyebrow fill (see .eyebrow::before) */
+@property --eyebrow-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.tier-lite) .eyebrow:not(.is-lit)::before {
+      animation: eyebrow-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+@keyframes eyebrow-fill {
+  from {
+    --eyebrow-fill: 0%;
+  }
+  to {
+    --eyebrow-fill: 100%;
   }
 }
 

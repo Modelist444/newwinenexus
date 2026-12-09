@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { armsWide, listening } from '../../data/photos';
+import { EVENTS, armsWide, crowdHandsUp, kneelingPrayer, listening, purpleBanner, type Photo as PhotoData } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
 import { countdown, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
@@ -10,6 +10,16 @@ import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ActMark } from '../ui/Vessel';
+
+/**
+ * A photo for each special gathering, from the ministry's own photographs. Only the summit has photos of its own; the
+ * other two show moments from the summit and say so in a caption, so no photo passes for a gathering it is not from.
+ */
+const SPECIAL_PHOTOS: Record<string, { photo: PhotoData; focal?: readonly [number, number]; fromSummit?: boolean } | undefined> = {
+  'prayer-surges': { photo: kneelingPrayer, focal: [72, 45], fromSummit: true },
+  'healing-streams': { photo: crowdHandsUp, fromSummit: true },
+  'i-nwas': { photo: purpleBanner },
+};
 
 const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': listening } as const;
 
@@ -398,9 +408,24 @@ export function Gatherings() {
           <Reveal>
             <YearCalendar />
           </Reveal>
-          <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-10">
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id}>
+                {SPECIAL_PHOTOS[g.id] && (
+                  <figure className="mb-6">
+                    <div className="frame aspect-[4/3] overflow-hidden rounded-panel">
+                      <Photo
+                        photo={SPECIAL_PHOTOS[g.id]!.photo}
+                        focal={SPECIAL_PHOTOS[g.id]!.focal}
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs text-fg-muted">
+                      {SPECIAL_PHOTOS[g.id]!.fromSummit ? `At the ${EVENTS.inwas.title}, ${EVENTS.inwas.when}` : EVENTS.inwas.when}
+                    </figcaption>
+                  </figure>
+                )}
                 <span aria-hidden="true" className={`block h-1.5 w-12 rounded-full ${MARK[i]}`} />
                 <h4 className="mt-4 text-2xl sm:text-3xl">{g.title}</h4>
                 <p className="mt-2 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
