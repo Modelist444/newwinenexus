@@ -103,7 +103,7 @@ export function SiteHeader() {
                       onClick={onAnchorClick}
                       aria-current={isActive ? 'location' : undefined}
                       className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.9375rem] transition-colors ${
-                        isActive ? 'bg-white/10 text-ivory-50' : 'text-mist hover:text-ivory-50'
+                        isActive ? 'bg-white/10 text-ivory-50' : 'text-ivory-50/85 hover:text-ivory-50'
                       }`}
                     >
                       {item.label}

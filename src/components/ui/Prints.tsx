@@ -180,8 +180,7 @@ export function Prints({
       {n > 1 && (
         <div className="mt-6 flex items-center justify-between gap-4">
           <p className="text-sm text-fg">
-            <span className="hidden [@media(hover:hover)]:inline">Drag a print aside</span>
-            <span className="[@media(hover:hover)]:hidden">Swipe a print aside</span> to see the next, or open the story.
+            Swipe or drag to see the next photo, or press it to open the story.
           </p>
           <button
             type="button"

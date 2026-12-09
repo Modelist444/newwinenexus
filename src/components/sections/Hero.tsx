@@ -59,10 +59,10 @@ export function Hero() {
   return (
     <section ref={ref} id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
       {/* The stage: the photo in its true colour with the words on its calm side. Nothing sits on her face or hands. */}
-      <div className="relative isolate flex flex-col lg:min-h-[calc(100svh-10rem)]">
+      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-10rem)] lg:bg-transparent">
         {/* Phones and tablets: the photo on its own at the top, her face clear, the words on ink below it.
             Large screens: the full frame behind the words, her face to the right of the headline. */}
-        <div aria-hidden="true" className="relative h-[40svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+        <div aria-hidden="true" className="relative h-[36svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
           <div ref={photo} className="absolute inset-0 will-change-transform">
             <Photo
               photo={tambourine}
@@ -71,19 +71,20 @@ export function Hero() {
               extraWidths={[1200]}
               decorative
               style={{ objectPosition: undefined }}
-              className="h-full w-full object-cover object-[74%_30%] lg:h-[106%] lg:object-[0%_30%]"
+              className="h-full w-full object-cover object-[80%_30%] lg:h-[106%] lg:object-[0%_30%]"
             />
           </div>
           {/* Phones: a short band of shade under the header so its words read on the bright ceiling */}
-          <span className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[rgb(9_7_10/0.55)] to-transparent lg:hidden" />
+          <span className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[rgb(18_6_19/0.55)] to-transparent lg:hidden" />
+          <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-ink-900 to-transparent lg:hidden" />
         </div>
 
         {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
             words in the lower left. Her face and hands stay clean. */}
         <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10 hidden lg:block" />
 
-        <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-7 sm:pt-10 lg:pb-10 lg:pt-28">
-          <p className="hero-fade eyebrow is-lit" style={delay(0)}>
+        <div className="container-x flex flex-1 flex-col justify-end pb-6 pt-5 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
+          <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
             <span>
               Jos, Nigeria
               <span className="hidden sm:inline"> · {SITE.tagline}</span>
@@ -134,7 +135,7 @@ export function Hero() {
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
       <div className="theme-dark relative border-t border-line">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16" style={delay(0.55)}>
+          <div className="hero-fade grid gap-5 lg:grid-cols-[auto_auto] lg:items-center lg:justify-start lg:gap-20" style={delay(0.55)}>
             <dl className="grid grid-cols-2 gap-6 sm:gap-12">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
@@ -159,7 +160,7 @@ export function Hero() {
                 );
               })}
             </dl>
-            <p className="text-sm leading-relaxed text-fg-muted lg:justify-self-end lg:text-right">
+            <p className="text-sm leading-relaxed text-fg-muted lg:border-l lg:border-line lg:pl-10">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}
               </a>

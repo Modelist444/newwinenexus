@@ -236,10 +236,12 @@ export function Story() {
               </div>
 
               <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-0 xl:px-24">
-                <p className="eyebrow">
-                  <span>
-                    {c.n} · {c.label}
+                {/* Each chapter opens on its number, large, beside its name */}
+                <p className="flex items-end gap-4">
+                  <span aria-hidden="true" className="numeral text-6xl leading-none text-accent sm:text-7xl">
+                    {c.n}
                   </span>
+                  <span className="pb-1.5 text-sm font-bold uppercase tracking-[0.16em] text-fg-strong">{c.label}</span>
                 </p>
                 <Split as="h3" id={`story-${c.n}`} className="h-display story-title mt-5 max-w-[16ch] text-balance lg:max-w-none lg:text-[clamp(3.25rem,4.6vw,4.75rem)]">
                   {c.title}

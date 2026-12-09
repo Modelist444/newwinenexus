@@ -4,16 +4,15 @@ import { fullHall } from '../../data/photos';
 import { SITE, formatTime, telHref } from '../../data/site';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
-import { SectionHeading } from '../ui/SectionHeading';
 
 /** One step of the first-visit path: a big numeral, a short title, plain words. */
 function Step({ n, title, children, delay = 0 }: { n: string; title: string; children: ReactNode; delay?: number }) {
   return (
     <Reveal as="li" delay={delay} className="border-t border-line-strong pt-6">
-      <p className="numeral text-5xl text-accent sm:text-6xl" aria-hidden="true">
+      <p className="numeral text-4xl text-accent" aria-hidden="true">
         {n}
       </p>
-      <h3 className="mt-5 text-2xl sm:text-[1.75rem]">{title}</h3>
+      <h3 className="mt-4 text-2xl sm:text-[1.75rem]">{title}</h3>
       <div className="mt-3 space-y-3 text-fg">{children}</div>
     </Reveal>
   );
@@ -26,21 +25,14 @@ export function PlanVisit() {
     <section id="plan-visit" aria-labelledby="plan-visit-title" className="theme-dark section-y scroll-mt-16">
       <div className="container-x">
         <Reveal>
-          <SectionHeading
-            split
-            id="plan-visit-title"
-            eyebrow="Plan your visit"
-            title={
-              <>
-                New here? <em>Welcome</em> home.
-              </>
-            }
-          >
-            <p>
-              Whether it is your first Sunday or you have been away for a while, we would love to meet you. Here is everything
-              you need to know before you come.
-            </p>
-          </SectionHeading>
+          <p className="eyebrow">Plan your visit</p>
+          <h2 id="plan-visit-title" className="mt-6 max-w-[14ch] font-heading text-[clamp(3.25rem,1.6rem+7vw,8.5rem)] font-medium leading-[0.88] tracking-[-0.035em] text-fg-strong [word-spacing:0.06em]">
+            New here? <em>Welcome</em> home.
+          </h2>
+          <p className="lede mt-8 max-w-2xl">
+            Whether it is your first Sunday or you have been away for a while, we would love to meet you. Here is everything you
+            need to know before you come.
+          </p>
         </Reveal>
 
       </div>
@@ -59,14 +51,17 @@ export function PlanVisit() {
       </div>
 
       <div className="container-x">
-        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          <Step n="01" title="What to expect">
-              <p>
-                Heartfelt worship, teaching from the Word and time to pray together. Come as you are and bring your questions.
-                Nobody will put you on the spot.
-              </p>
-          </Step>
-          <Step n="02" delay={0.08} title="Where">
+        <Reveal className="mt-14 grid gap-6 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-16">
+          <h3 className="lg:pt-3">
+            <span className="font-body text-sm font-bold uppercase tracking-[0.16em] text-accent">What to expect</span>
+          </h3>
+          <p className="max-w-4xl font-heading text-step-3 font-medium leading-[1.12] tracking-[-0.015em] text-fg-strong">
+            Heartfelt worship, teaching from the Word and time to pray together. Come as you are and bring your questions.
+            Nobody will put you on the spot.
+          </p>
+        </Reveal>
+        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-3 lg:mt-20">
+          <Step n="01" title="Where">
               <p>
                 <strong className="font-bold text-fg-strong">{SITE.venue.name}</strong>
                 <br />
@@ -77,7 +72,7 @@ export function PlanVisit() {
                 Get directions
               </a>
           </Step>
-          <Step n="03" delay={0.16} title="When">
+          <Step n="02" delay={0.08} title="When">
               <ul className="space-y-3">
                 {SITE.meetings.map((m) => (
                   <li key={m.id}>
@@ -89,7 +84,7 @@ export function PlanVisit() {
                 ))}
               </ul>
           </Step>
-          <Step n="04" delay={0.24} title="Can't come yet?">
+          <Step n="03" delay={0.16} title="Can't come yet?">
               <p>Join us online and get to know us from home.</p>
               <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2">
                 <Youtube className="h-4 w-4" aria-hidden="true" />

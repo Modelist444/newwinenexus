@@ -223,6 +223,31 @@ function useShareFlyer() {
   return { share, status };
 }
 
+/** The mark for each special gathering, in the order of SPECIAL_GATHERINGS: champagne, plum, ink */
+const MARK = ['bg-champagne-400', 'bg-plum-3', 'bg-ink-900'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * The year at a glance: twelve months, each marked with the special gatherings it holds. A picture of the list
+ * below it (which carries the same facts in words), so it is hidden from screen readers.
+ */
+function YearCalendar() {
+  return (
+    <ol aria-hidden="true" className="mt-8 grid grid-cols-6 overflow-hidden rounded-card border border-line md:grid-cols-12">
+      {MONTHS.map((m, i) => (
+        <li key={m} className={`flex min-h-24 flex-col justify-between gap-3 p-3 sm:p-4 ${i % 6 ? 'border-l border-line' : ''} ${i >= 6 ? 'border-t border-line md:border-t-0' : ''} ${i === 6 ? 'md:border-l' : ''}`}>
+          <span className="font-heading text-lg font-medium text-fg-strong sm:text-xl">{m}</span>
+          <span className="flex flex-col gap-1.5">
+            {SPECIAL_GATHERINGS.map((g, j) =>
+              g.months.includes(i + 1) ? <span key={g.id} className={`block h-1.5 rounded-full ${MARK[j]} ${j === 0 ? 'w-1/2' : 'w-full'}`} /> : null,
+            )}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function Gatherings() {
   const { share, status } = useShareFlyer();
 
@@ -346,7 +371,7 @@ export function Gatherings() {
           </aside>
         </Reveal>
 
-        {/* Special gatherings: a ruled list instead of cards */}
+        {/* Special gatherings: the year as a calendar, then the gatherings themselves, keyed to its marks */}
         <div className="mt-20 md:mt-28">
           <Reveal>
             <h3 className="text-3xl sm:text-4xl">
@@ -354,11 +379,15 @@ export function Gatherings() {
             </h3>
             <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>
           </Reveal>
-          <ul className="mt-8 grid border-t rule md:grid-cols-3">
+          <Reveal>
+            <YearCalendar />
+          </Reveal>
+          <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
             {SPECIAL_GATHERINGS.map((g, i) => (
-              <li key={g.id} className={`border-b rule py-7 md:py-9 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i < 2 ? 'md:pr-8' : ''}`}>
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent md:min-h-[2lh]">{g.when}</p>
-                <h4 className="mt-3 text-2xl sm:text-3xl">{g.title}</h4>
+              <li key={g.id}>
+                <span aria-hidden="true" className={`block h-1.5 w-12 rounded-full ${MARK[i]}`} />
+                <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
+                <h4 className="mt-2 text-2xl sm:text-3xl">{g.title}</h4>
                 <p className="mt-2 text-fg-muted">{g.description}</p>
               </li>
             ))}
