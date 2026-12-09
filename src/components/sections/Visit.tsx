@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Facebook, Mail, MapPin, MessageCircle, Navigation, Phone, Youtube } from 'lucide-react';
-import { SITE, formatTime, telHref, whatsappLink } from '../../data/site';
+import { SITE, telHref, whatsappLink } from '../../data/site';
+import { hallFromBack } from '../../data/photos';
+import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { PrayerForm } from './PrayerForm';
@@ -44,7 +46,10 @@ function DeferredMap() {
   }, []);
   return (
     <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[28rem]">
-      {/* Shown until the map has loaded (or if it never does): the pin and the address, never an empty box */}
+      {/* Shown until the map has loaded (or if it never does): the hall itself, dimmed, with the pin and the address,
+          never an empty box */}
+      <Photo photo={hallFromBack} sizes="(min-width: 1024px) 55vw, 100vw" decorative className="absolute inset-0 h-full w-full object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-ink-950/70" />
       <div className="absolute inset-0 grid place-items-center p-8 text-center">
         <div>
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-champagne-300/70 text-accent shadow-[0_0_18px_rgb(254_218_182/0.3)]">
@@ -88,7 +93,7 @@ export function Visit() {
           </SectionHeading>
         </Reveal>
 
-        {/* Map card: address, times and directions beside the map */}
+        {/* Map card: the address and directions beside the map (the times are in Plan your visit, just above) */}
         <Reveal className="mt-14">
           <div className="surface-3 grid overflow-hidden lg:grid-cols-[1fr_1.4fr]">
             <div className="flex flex-col p-6 sm:p-10">
@@ -98,16 +103,6 @@ export function Visit() {
               </p>
               <h3 className="mt-4 text-3xl sm:text-4xl">{SITE.venue.name}</h3>
               <address className="mt-3 text-lg not-italic text-fg">{SITE.venue.address}</address>
-              <ul className="mt-6 space-y-2 border-t border-line pt-6">
-                {SITE.meetings.map((m) => (
-                  <li key={m.id} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="font-bold text-fg-strong">
-                      {m.day}s {formatTime(m.time)} {SITE.timezoneLabel}
-                    </span>
-                    <span className="text-fg-muted">{m.name}</span>
-                  </li>
-                ))}
-              </ul>
               <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
                 <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                   <Navigation className="h-4 w-4" aria-hidden="true" />
@@ -128,8 +123,9 @@ export function Visit() {
             <h3 className="text-3xl sm:text-4xl">
               Call or write
             </h3>
-            <p className="mt-3 text-fg-muted">Tap a number to call, or write to us.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <p className="mt-3 text-fg-muted">Call any of the numbers here, or write to us.</p>
+            <p className="mt-7 text-sm font-bold text-fg-strong">Email, for questions, prayer and gift receipts</p>
+            <div className="mt-3 flex flex-wrap gap-3">
               <a href={`mailto:${SITE.emails.primary}`} className="btn btn-secondary">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {SITE.emails.primary}

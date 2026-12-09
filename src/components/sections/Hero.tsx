@@ -65,10 +65,10 @@ export function Hero() {
   return (
     <section ref={ref} id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
       {/* The stage: the photo in its true colour with the words on its calm side. Nothing sits on her face or hands. */}
-      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-11rem)] lg:bg-transparent">
-        {/* Phones and tablets: the photo on its own at the top, her face clear, the words on ink below it.
-            Large screens: the full frame behind the words, her face to the right of the headline. */}
-        <div aria-hidden="true" className="relative h-[33svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-13.5rem)] lg:bg-transparent">
+        {/* Phones and tablets: the photo on its own just below the header (nothing over her head), her face clear, the
+            words on ink below it. Large screens: the full frame behind the words, her face to the right of the headline. */}
+        <div aria-hidden="true" className="relative mt-16 h-[30svh] overflow-hidden bg-ink-950 sm:mt-20 sm:h-[44svh] lg:absolute lg:inset-0 lg:-z-20 lg:mt-0 lg:h-auto">
           <div ref={photo} className="absolute inset-0 will-change-transform">
             <Photo
               photo={tambourineHero}
@@ -78,17 +78,17 @@ export function Hero() {
               crop={PHONE_CROP}
               decorative
               style={{ objectPosition: undefined }}
-              className="h-full w-full object-cover object-[50%_25%] sm:object-[50%_30%] lg:h-[106%] lg:object-[0%_30%]"
+              className="h-full w-full object-cover object-[50%_0%] lg:h-[106%] lg:object-[0%_30%]"
             />
           </div>
-          {/* Phones: a short band of shade under the header so its words read on the bright ceiling */}
-          <span className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[rgb(18_6_19/0.65)] to-transparent lg:hidden" />
           <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-ink-900 to-transparent lg:hidden" />
         </div>
 
         {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
             words in the lower left. Her face and hands stay clean. */}
         <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10 hidden lg:block" />
+        {/* Large screens: the photo eases into the strip of times below it rather than stopping at a hard edge */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 hidden h-28 bg-gradient-to-t from-[rgb(18_6_19/0.7)] to-transparent lg:block" />
 
         <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-5 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
           <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
@@ -102,8 +102,10 @@ export function Hero() {
             id="hero-title"
             className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] lg:text-[min(var(--text-step-7),13svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
           >
-            <Line i={0}>New Wine</Line>
-            <Line i={1}>School of the</Line>
+            {/* The spaces between the lines keep the heading's text whole for screen readers, search and copy:
+                "New Wine School of the Spirit". Spaces between block lines are not drawn. */}
+            <Line i={0}>New Wine</Line>{' '}
+            <Line i={1}>School of the</Line>{' '}
             <Line i={2} className="-mt-[0.06em] ml-[0.55em]">
               <em className="pr-[0.06em] text-champagne-300">Spirit</em>
             </Line>
@@ -113,7 +115,7 @@ export function Hero() {
             <div>
               {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
               <p className="hero-nudge max-w-xl" style={delay(0.5)}>
-                <span className="block font-heading text-step-3 font-medium leading-none tracking-[-0.015em] text-fg-strong">
+                <span className="block font-heading text-step-2 font-medium leading-none tracking-[-0.01em] text-fg-strong">
                   Come thirsty. Be filled.
                 </span>
                 <span className="mt-4 block text-step-0 leading-relaxed text-fg sm:text-step-1">

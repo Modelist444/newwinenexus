@@ -177,7 +177,7 @@
   --highlight: rgb(255 255 255 / 0.9);
   --surface-1: var(--color-ivory-50);
   --surface-2: var(--color-ivory-50);
-  --link-line: rgb(90 26 82 / 0.5);
+  --link-line: rgb(132 85 42 / 0.55);
   color: var(--fg);
   background-color: var(--color-ivory-100);
 }
@@ -748,15 +748,6 @@ html.cv-off #main > section:not(#top) {
   transform: translateY(-0.1em);
 }
 /* The week's thread of light (Gatherings panel) */
-.week-thread {
-  background: linear-gradient(90deg, rgb(243 214 176 / 0.15), #f3d6b0);
-  box-shadow: 0 0 12px rgb(254 218 182 / 0.6);
-}
-.week-head {
-  box-shadow:
-    0 0 6px 1px rgb(254 218 182 / 0.95),
-    0 0 18px 4px rgb(254 218 182 / 0.45);
-}
 /* The pour (Give): copying sends a comet of light across the row, bright at its leading edge and fading behind,
    travelling right through and out of the row (transform and opacity only) */
 .pour {
@@ -789,22 +780,6 @@ html.cv-off #main > section:not(#top) {
   100% {
     transform: translateX(100%);
     opacity: 0;
-  }
-}
-/* The featured giving card's top edge: a champagne thread that draws again each time the region changes */
-.give-rule {
-  position: relative;
-  z-index: 1;
-  height: 1.5px;
-  margin-inline: 1.5rem;
-  background: var(--color-champagne-300);
-  filter: drop-shadow(0 0 6px rgb(254 218 182 / 0.7));
-  transform-origin: left center;
-  animation: give-rule 0.9s var(--ease-out) both;
-}
-@keyframes give-rule {
-  from {
-    transform: scaleX(0);
   }
 }
 /* Story viewer: this photo's share of the progress line fills while it is shown (paused by the viewer when held) */

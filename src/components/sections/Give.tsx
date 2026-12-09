@@ -20,6 +20,15 @@ const GROUPS: { id: GivingAccount['group']; title: string; intro: string }[] = [
   },
 ];
 
+/**
+ * What each giving email is for, shown with it, so nobody writes to a payment address expecting a reply.
+ * (The addresses themselves live in src/data/churchData.ts and are not changed here.)
+ */
+const EMAIL_PURPOSE: Record<string, string> = {
+  'paypal-uk': 'PayPal email, for gifts only',
+  'zelle-us': 'Zelle email, for gifts only',
+};
+
 /** Bank-transfer currencies other than naira: a foreign bank usually needs more than the account number */
 const WIRE_IDS = new Set(['gtbank-usd', 'gtbank-eur', 'gtbank-gbp']);
 
@@ -116,7 +125,7 @@ function FeaturedRow({ account }: { account: GivingAccount }) {
         <p className="col-start-1 row-start-2 mt-1 text-sm font-bold uppercase tracking-[0.12em] text-accent sm:col-start-2 sm:row-start-1 sm:mt-0 sm:text-right">
           {account.label}
         </p>
-        <p className="col-span-2 row-start-3 mt-4 text-sm text-fg-muted sm:row-start-2">{account.detailLabel}</p>
+        <p className="col-span-2 row-start-3 mt-4 text-sm text-fg-muted sm:row-start-2">{EMAIL_PURPOSE[account.id] ?? account.detailLabel}</p>
         <p
           className={`col-span-2 row-start-4 mt-1 min-w-0 font-bold tabular-nums text-fg-strong sm:col-span-1 sm:row-start-3 ${
             isEmail
@@ -141,8 +150,8 @@ function FeaturedRow({ account }: { account: GivingAccount }) {
   );
 }
 
-/** A compact reference row for "All accounts". */
-function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove: boolean }) {
+/** A compact reference row for "Other accounts". */
+function LedgerRow({ account }: { account: GivingAccount }) {
   const { copied, pour, copy } = useCopy(account.value, account.id);
   const label = `${account.bankName} ${account.label} ${account.detailLabel.toLowerCase()}`;
   const isEmail = account.value.includes('@');
@@ -153,7 +162,7 @@ function LedgerRow({ account, shownAbove }: { account: GivingAccount; shownAbove
         <div className="min-w-0">
           <p className="text-sm text-fg">
             <span className="whitespace-nowrap font-bold text-fg-strong">{account.bankName}</span> · <span className="whitespace-nowrap">{account.label}</span>
-            {shownAbove && <span className="ml-2 text-xs font-bold uppercase tracking-[0.12em] text-accent">Shown above</span>}
+            {EMAIL_PURPOSE[account.id] && <span className="block text-fg-muted">{EMAIL_PURPOSE[account.id]}</span>}
           </p>
           <p className={`mt-0.5 font-bold tabular-nums text-fg-strong [overflow-wrap:anywhere] ${isEmail ? 'text-sm sm:text-base' : 'font-heading text-step-1 font-medium tracking-[0.04em]'}`}>
             {isEmail ? account.value : <Digits value={account.value} />}
@@ -213,6 +222,7 @@ export function Give() {
           <Reveal className="order-1">
             <SectionHeading
               id="give-title"
+              className="lg:[&_h2]:text-[clamp(2.75rem,4vw,4.25rem)]"
               eyebrow="Give"
               title={
                 <>
@@ -231,7 +241,7 @@ export function Give() {
                 <p className="font-bold text-fg-strong">
                   We never ask for money by direct message. If someone does, please don't send anything, and let us know.
                 </p>
-                <p className="text-fg-muted">
+                <p className="text-fg">
                   To confirm a gift or ask for a receipt, email{' '}
                   <a href={`mailto:${SITE.emails.primary}?subject=${encodeURIComponent('Gift confirmation')}`} className="link-quiet">
                     {SITE.emails.primary}
@@ -252,7 +262,7 @@ export function Give() {
           <Reveal className="order-2">
             <fieldset>
               <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
-              <div className="-mx-6 mt-3 flex gap-2 overflow-x-auto px-6 pb-1 [mask-image:linear-gradient(to_right,#000_82%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {REGIONS.map((r) => (
                   <label key={r.id} className="shrink-0 cursor-pointer">
                     <input
@@ -269,12 +279,11 @@ export function Give() {
                   </label>
                 ))}
               </div>
-              <p className="mt-3 min-h-5 text-sm text-fg-muted">{guessed ? "Picked from your time zone. Tap another if it's not right." : ''}</p>
+              <p className="mt-3 min-h-5 text-sm text-fg-muted">{guessed ? "Picked from your time zone. Choose another if it's not right." : ''}</p>
             </fieldset>
 
             {/* The one elevated object in the section */}
             <div className="theme-dark light relative mt-6 overflow-hidden rounded-card shadow-[var(--shadow-e4)]">
-              <div key={region} aria-hidden="true" className="give-rule" />
               <h3 className="px-5 pb-5 pt-6 text-2xl sm:px-8 sm:pt-8 sm:text-3xl">
                 For giving from {current.id === 'other' ? 'anywhere' : current.label}
               </h3>
@@ -296,20 +305,20 @@ export function Give() {
             </div>
           </Reveal>
 
-          {/* Every account, always: a compact reference list */}
+          {/* Every other account, each shown once on the page: the ones above are not repeated here */}
           <div className="order-4 space-y-8 lg:mt-16">
             <Reveal>
-              <h3 className="text-step-2">All accounts</h3>
+              <h3 className="text-step-2">Other accounts</h3>
             </Reveal>
-            {GROUPS.map((group) => (
+            {GROUPS.filter((group) => BANK_ACCOUNTS.some((a) => a.group === group.id && !featured.has(a.id))).map((group) => (
               <Reveal key={group.id}>
                 <div>
                   <h4 className="text-xl sm:text-2xl">{group.title}</h4>
-                  <p className="mt-1 max-w-[56ch] text-sm text-fg-muted">{group.intro}</p>
+                  <p className="mt-1 max-w-[56ch] text-sm text-fg">{group.intro}</p>
                 </div>
                 <ul className="surface-2 mt-3 overflow-hidden">
-                  {BANK_ACCOUNTS.filter((a) => a.group === group.id).map((account) => (
-                    <LedgerRow key={account.id} account={account} shownAbove={featured.has(account.id)} />
+                  {BANK_ACCOUNTS.filter((a) => a.group === group.id && !featured.has(a.id)).map((account) => (
+                    <LedgerRow key={account.id} account={account} />
                   ))}
                 </ul>
               </Reveal>
@@ -337,10 +346,10 @@ export function Give() {
               </h3>
               <div className="mt-5 space-y-4 text-fg">
                 <p>
-                  By God's grace, the Newwine Nexus Centre building is complete. We are now building more and finishing the
-                  inside, furnishing the halls and rooms so they are ready for everyone who comes through the doors.
+                  By God's grace, the main building of the Newwine Nexus Centre is complete. The inside is still being
+                  furnished, so that the halls and rooms are ready for everyone who comes through the doors.
                 </p>
-                <p className="text-fg-muted">
+                <p>
                   If you would like to be part of this, you can give through any of the accounts above. Thank you for standing
                   with us.
                 </p>

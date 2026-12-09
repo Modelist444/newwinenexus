@@ -2,42 +2,30 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { armsWide, handsRaisedRow } from '../../data/photos';
+import { armsWide, listening } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
-import { countdown, localTime, upcoming, useNow, visitorZone } from '../../lib/live';
+import { countdown, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
-const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': handsRaisedRow } as const;
-
-/** How far the week has run from the last meeting's end to the next one's start (0 to 1). */
-function weekProgress(now: Date, nextStart: Date) {
-  const lastEnd = Math.max(
-    ...SITE.meetings.map((m) => {
-      const { start } = nextOccurrence(m, new Date(now.getTime() - 7 * 86_400_000));
-      const end = start.getTime() + m.durationMinutes * 60_000;
-      return end <= now.getTime() ? end : end - 7 * 86_400_000;
-    }),
-  );
-  const span = nextStart.getTime() - lastEnd;
-  return span > 0 ? Math.min(Math.max((now.getTime() - lastEnd) / span, 0), 1) : 0;
-}
+const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': listening } as const;
 
 /**
  * The next gathering, live: a countdown in days, hours and minutes, the start in WAT and in the visitor's own time,
- * and a thread of light along the top filling as the week runs towards it. While a meeting is on it says so and
- * offers the live stream. Before the page hydrates the numbers are held invisible at their final size.
+ * While a meeting is on it says so and offers the live stream.
+ * Before the browser knows the time (the prerendered page, and visitors without JavaScript) it shows the next
+ * gathering as of the build: its name, day, date and time in WAT, never an empty countdown. Once the page is running
+ * that becomes the live countdown.
  */
 function NextGathering() {
   const now = useNow(30_000);
-  const next = now ? upcoming(now) : null;
-  const live = !!next?.live;
-  const left = next && now ? countdown(next.start, now) : { days: 0, hours: 0, minutes: 0 };
+  const writtenAt = useWrittenAt('next-gathering');
+  const next = now ? upcoming(now) : nextStart(writtenAt);
+  const live = !!(now && next.live);
+  const left = now ? countdown(next.start, now) : null;
   const zone = now ? visitorZone(now) : null;
-  const ready = next ? 'opacity-100' : 'opacity-0';
-  const progress = next && now ? (live ? 1 : weekProgress(now, next.start)) : 0;
 
   // Visitors abroad see their own time in this slot; visitors on WAT (and the prerendered page) see the venue
   const abroad = !!(next && zone && !zone.sameAsJos);
@@ -50,24 +38,10 @@ function NextGathering() {
   return (
     <div
       id="next-gathering"
+      data-from={writtenAt.toISOString()}
       className="theme-dark light relative isolate mt-12 scroll-mt-24 overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15"
       style={{ '--lx': '85%', '--ly': '0%', '--light-strength': '0.2' } as CSSProperties}
     >
-      {/* The week as a thread of light travelling from the last meeting to the next, with a glowing head */}
-      <div aria-hidden="true" className="relative h-[2px] bg-white/10">
-        <div
-          className="week-thread absolute inset-y-0 left-0 w-full origin-left transition-transform duration-1000 ease-[var(--ease-out)]"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-        {/* The head rides a full-width carrier moved by transform, so nothing animates layout */}
-        <span
-          className="absolute inset-0 transition-[transform,opacity] duration-1000 ease-[var(--ease-out)]"
-          style={{ transform: `translateX(${progress * 100}%)`, opacity: progress > 0 ? 1 : 0 }}
-        >
-          <span className="week-head absolute left-0 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-champagne-300" />
-        </span>
-      </div>
-
       <div className="grid gap-7 p-6 sm:gap-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
         <div aria-live="polite">
           {live ? (
@@ -80,11 +54,11 @@ function NextGathering() {
               <span>Next gathering</span>
             </p>
           )}
-          <h3 className={`mt-5 font-heading text-step-4 font-medium leading-[0.95] tracking-[-0.03em] text-fg-strong transition-opacity duration-500 ${ready}`}>
-            {next ? next.meeting.name : SITE.meetings[0].name}
+          <h3 className="mt-5 font-heading text-step-4 font-medium leading-[0.95] tracking-[-0.03em] text-fg-strong">
+            {next.meeting.name}
           </h3>
-          <p className={`mt-4 text-step-1 text-fg transition-opacity duration-500 ${ready}`}>
-            {next ? `${next.meeting.day} · ${formatTime(next.meeting.time)} ${SITE.timezoneLabel}` : ' '}
+          <p className="mt-4 text-step-1 text-fg">
+            {josDate(next.start)} · <span className="whitespace-nowrap">{formatTime(next.meeting.time)} {SITE.timezoneLabel}</span>
           </p>
           <p className="mt-2 min-h-7 text-step-0">
             {abroad ? (
@@ -104,9 +78,9 @@ function NextGathering() {
               </a>
             ) : (
               <a
-                href={meetingIcsUrl(next?.meeting ?? SITE.meetings[0])}
-                className={`btn btn-primary px-4 ${ready}`}
-                aria-label={`Add ${(next?.meeting ?? SITE.meetings[0]).name} to your calendar`}
+                href={meetingIcsUrl(next.meeting)}
+                className="btn btn-primary px-4"
+                aria-label={`Add ${next.meeting.name} to your calendar`}
               >
                 <CalendarPlus className="h-4 w-4" aria-hidden="true" />
                 Add to calendar
@@ -114,7 +88,7 @@ function NextGathering() {
             )}
             {live ? (
               <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-secondary px-4">
-                Plan a visit
+                Plan your visit
               </a>
             ) : (
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary px-4">
@@ -131,7 +105,7 @@ function NextGathering() {
             href={SITE.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Watch ${next!.meeting.name} live on YouTube`}
+            aria-label={`Watch ${next.meeting.name} live on YouTube`}
             className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 lg:mx-0"
           >
             <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-400 text-ink-900">
@@ -139,19 +113,24 @@ function NextGathering() {
             </span>
           </a>
         ) : (
-          /* Countdown, to the minute: calm, nothing ticks every second */
-          <dl className={`flex gap-[clamp(1.5rem,4vw,3.5rem)] md:max-w-md md:justify-between lg:max-w-none lg:justify-start border-t border-line pt-6 transition-opacity duration-500 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 ${ready}`} aria-hidden={!next}>
-            {(
-              [
-                ['days', left.days],
-                ['hours', left.hours],
-                ['minutes', left.minutes],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label}>
-                <dt className="sr-only">{label}</dt>
+          /* Countdown, to the minute: calm, nothing ticks every second. Before the time is known: the date and time. */
+          <dl className="flex gap-[clamp(1.5rem,4vw,3.5rem)] border-t border-line pt-6 md:max-w-md md:justify-between lg:max-w-none lg:justify-start lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0" aria-hidden={left ? undefined : true}>
+            {(left
+              ? [
+                  ['Days', String(left.days).padStart(2, '0'), 'days'],
+                  ['Hours', String(left.hours).padStart(2, '0'), 'hours'],
+                  ['Minutes', String(left.minutes).padStart(2, '0'), 'minutes'],
+                ]
+              : [
+                  // "14" over "December", then "9:30" over "AM WAT"
+                  ['Date', josDate(next.start, false).split(' ')[0], josDate(next.start, false).split(' ')[1]],
+                  ['Time', formatTime(next.meeting.time).split(' ')[0], `${formatTime(next.meeting.time).split(' ')[1]} ${SITE.timezoneLabel}`],
+                ]
+            ).map(([term, value, label]) => (
+              <div key={term}>
+                <dt className="sr-only">{term}</dt>
                 <dd>
-                  <span className="numeral block text-[clamp(2.5rem,12vw,3.5rem)] tabular-nums sm:text-[clamp(3rem,9vw,6rem)]">{String(value).padStart(2, '0')}</span>
+                  <span className="numeral block text-[clamp(2.5rem,12vw,3.5rem)] tabular-nums sm:text-[clamp(3rem,9vw,6rem)]">{value}</span>
                   <span aria-hidden="true" className="mt-2 block text-xs font-bold uppercase tracking-[0.16em] text-accent">
                     {label}
                   </span>
@@ -241,27 +220,48 @@ function YearCalendar() {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(new Date().getMonth()), []);
   return (
-    <ol aria-hidden="true" className="mt-10 grid grid-cols-6 overflow-hidden rounded-card border border-line md:grid-cols-12">
+    // Drawn for the eye only: the list below it says the same in words
+    <div aria-hidden="true" className="mt-10">
+    <ol className="grid grid-cols-6 overflow-hidden rounded-t-card border border-line md:grid-cols-12">
       {MONTHS.map((m, i) => {
         const j = SPECIAL_GATHERINGS.findIndex((g, k) => k !== everyMonth && g.months.includes(i + 1));
         const borders = `${i % 6 ? 'border-l border-line' : ''} ${i >= 6 ? 'border-t border-line md:border-t-0' : ''} ${i === 6 ? 'md:border-l' : ''}`;
         return (
           <li
             key={m}
-            className={`relative flex min-h-28 flex-col justify-between gap-2 p-2.5 pb-6 sm:min-h-32 sm:p-4 sm:pb-7 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
+            className={`relative flex min-h-24 flex-col justify-between gap-2 p-2.5 sm:min-h-28 sm:p-4 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
           >
-            <span className="relative font-heading text-lg font-medium sm:text-xl">
+            <span className="flex items-center gap-1.5 font-heading text-lg font-medium sm:text-xl">
               {m}
-              {now === i && <span className="absolute -right-2.5 top-1 h-1.5 w-1.5 rounded-full bg-current sm:-right-3" />}
+              {now === i && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />}
             </span>
             {j >= 0 && (
               <span className={`text-[0.625rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
             )}
-            {everyMonth >= 0 && <span className={`absolute inset-x-0 bottom-2.5 h-1 ${MARK[everyMonth]}`} />}
           </li>
         );
       })}
     </ol>
+    {/* The monthly gathering runs the whole year: one line under every month */}
+    {everyMonth >= 0 && <div className={`h-1.5 rounded-b-card ${MARK[everyMonth]}`} />}
+    {/* The key */}
+    <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-sm text-fg">
+      {SPECIAL_GATHERINGS.map((g, k) => (
+        <li key={g.id} className="flex items-center gap-2.5">
+          {k === everyMonth ? <span className={`h-1.5 w-7 rounded-full ${MARK[k]}`} /> : <span className={`h-4 w-4 rounded-[4px] ${MARK[k]}`} />}
+          <span>
+            <span className="font-bold text-fg-strong">{g.short ?? g.title}</span> · {g.when}
+          </span>
+        </li>
+      ))}
+      {now !== null && (
+        <li className="flex items-center gap-2.5">
+          <span className="grid w-4 place-items-center"><span className="h-1.5 w-1.5 rounded-full bg-fg-strong" /></span>
+          This month
+        </li>
+      )}
+    </ul>
+    </div>
   );
 }
 
@@ -321,7 +321,7 @@ export function Gatherings() {
                     <h3 id={`${meeting.id}-title`} className="mt-7 text-3xl sm:text-4xl">
                       {meeting.name}
                     </h3>
-                    <p className="mt-3 max-w-md text-fg-muted">{meeting.description}</p>
+                    <p className="mt-3 max-w-md text-fg">{meeting.description}</p>
                     <div className="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-6 text-sm">
                       <a
                         href={SITE.venue.directionsUrl}
@@ -395,7 +395,7 @@ export function Gatherings() {
             <h3 className="mt-5 text-4xl sm:text-6xl">
               Special gatherings
             </h3>
-            <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>
+            <p className="mt-2 text-fg">Held at {SITE.venue.name}.</p>
           </Reveal>
           <Reveal>
             <YearCalendar />
@@ -406,7 +406,7 @@ export function Gatherings() {
                 <span aria-hidden="true" className={`block h-1.5 w-12 rounded-full ${MARK[i]}`} />
                 <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
                 <h4 className="mt-2 text-2xl sm:text-3xl">{g.title}</h4>
-                <p className="mt-2 text-fg-muted">{g.description}</p>
+                <p className="mt-2 text-fg">{g.description}</p>
               </li>
             ))}
           </ul>

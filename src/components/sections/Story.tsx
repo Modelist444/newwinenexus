@@ -45,7 +45,7 @@ const CHAPTERS: Chapter[] = [
     label: 'What we do',
     title: (
       <>
-        Lifted on Sunday, taught on Monday
+        A church family, and a school of the Spirit
       </>
     ),
     photo: graduatesLookingUp,
@@ -63,6 +63,11 @@ const CHAPTERS: Chapter[] = [
           </blockquote>
           <figcaption>In our own words</figcaption>
         </figure>
+        {/* The same, plainly, for anyone new to these words */}
+        <p className="mt-6 text-fg">
+          In plain words: a place where believers are trained and equipped for prophetic and apostolic ministry, for God's
+          Kingdom.
+        </p>
       </>
     ),
   },
@@ -182,7 +187,7 @@ export function Story() {
               ))}
             </div>
             {/* A hard edge against the words' column; only a low scrim under the chapter rail */}
-            <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-1/4" />
+            <div aria-hidden="true" className="scrim-b absolute inset-x-0 bottom-0 h-2/5" />
 
 
             {/* Chapter rail: lines of light fill as the chapters pass (transform and opacity only) */}

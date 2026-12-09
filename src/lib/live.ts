@@ -59,3 +59,33 @@ export function localTime(at: Date, withDay = true) {
     minute: '2-digit',
   }).format(at);
 }
+
+/** The next gathering to start after a moment (never one already under way). */
+export function nextStart(from: Date): Upcoming {
+  const u = upcoming(from);
+  return u.live ? { ...upcoming(new Date(u.end.getTime() + 60_000)), live: false } : u;
+}
+
+/** A date as it falls in Jos, e.g. "Sunday 14 December" (WAT, whatever the visitor's own zone). */
+export function josDate(at: Date, withDay = true) {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: SITE.timezone,
+    weekday: withDay ? 'long' : undefined,
+    day: 'numeric',
+    month: 'long',
+  }).format(at);
+}
+
+/**
+ * The moment the page was written, for what it shows before the browser knows the time. The prerendered HTML
+ * computes it at build time and stores it on the element (data-from); in the browser the first render reads it back
+ * from there, so the first client render matches the HTML exactly (no hydration mismatch). Without JavaScript,
+ * that build-time view is what visitors see: a real date for the next gathering as of the last build.
+ */
+export function useWrittenAt(elementId: string): Date {
+  const [at] = useState(() => {
+    const saved = typeof document !== 'undefined' ? document.getElementById(elementId)?.getAttribute('data-from') : null;
+    return saved ? new Date(saved) : new Date();
+  });
+  return at;
+}

@@ -34,18 +34,12 @@ function mailtoHref(f: Fields): string {
 const inputClass =
   'mt-1.5 block min-h-12 w-full rounded-panel border border-ivory-300 bg-white px-4 py-3 text-base text-ink-900 shadow-[inset_0_1px_2px_rgb(18_6_19/0.06)] placeholder:text-dusk focus:border-plum-3';
 
+/** A field's label. Every field is needed except the ones marked "(optional)"; the inputs carry `required` too. */
 function Label({ htmlFor, children, required }: { htmlFor: string; children: string; required?: boolean }) {
   return (
     <label htmlFor={htmlFor} className="block text-sm font-bold text-fg-strong">
       {children}
-      {required ? (
-        <span className="text-wine-500" aria-hidden="true">
-          {' '}
-          *
-        </span>
-      ) : (
-        <span className="font-normal text-fg-muted"> (optional)</span>
-      )}
+      {!required && <span className="font-normal text-fg-muted"> (optional)</span>}
     </label>
   );
 }
@@ -136,9 +130,7 @@ export function PrayerForm() {
         <p className="mt-4 text-fg-muted">Your message goes to {SITE.emails.prayer}.</p>
       </div>
     <form onSubmit={onSubmit} className="space-y-5 bg-ivory-50 p-6 sm:p-10" aria-labelledby="prayer-form-title">
-      <p className="text-sm text-fg-muted">
-        Fields marked <span className="text-wine-500">*</span> are required.
-      </p>
+      <p className="text-sm text-fg-muted">Every field is needed except phone.</p>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>

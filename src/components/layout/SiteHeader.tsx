@@ -8,7 +8,8 @@ import { useScrollLock } from '../../hooks/useScrollLock';
 import { LogoMark } from '../ui/Logo';
 import { upcoming, useNow } from '../../lib/live';
 
-const NAV_IDS = NAV_ITEMS.map((item) => item.id);
+// Sections without a nav item are watched too, so passing through them (Plan your visit, Gallery) lights nothing up
+const NAV_IDS = [...NAV_ITEMS.map((item) => item.id), 'plan-visit', 'gallery'];
 
 /** While a meeting is on: a small "Live now" pill that opens the live stream (hidden the rest of the week). */
 function LiveNow() {
@@ -29,6 +30,9 @@ function LiveNow() {
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  // Past the hero: the header's button takes the champagne fill. Over the hero it is an outline, so the hero's own
+  // "Plan your visit" is the one filled button on the first screen.
+  const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(NAV_IDS);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -43,7 +47,10 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setPastHero(window.scrollY > window.innerHeight * 0.7);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -75,7 +82,7 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`transition-colors duration-300 border-b ${
-          solid ? 'bg-ink-900/92 backdrop-blur-md border-white/8 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)]' : 'bg-transparent border-transparent'
+          solid ? 'bg-ink-900/97 backdrop-blur-md border-white/8 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)]' : 'bg-transparent border-transparent'
         }`}
       >
         <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-20">
@@ -85,7 +92,7 @@ export function SiteHeader() {
             className="flex min-h-11 items-center gap-3 rounded-full pr-2"
           >
             <LogoMark size={40} />
-            <span className="font-heading font-medium text-ivory-50 leading-tight tracking-[-0.01em] text-base sm:text-lg">
+            <span className="font-heading font-medium text-ivory-50 leading-tight tracking-normal [word-spacing:0.08em] text-base sm:text-lg">
               <span className="sm:hidden">{SITE.shortName}</span>
               <span className="hidden sm:inline">{SITE.name}</span>
               <span className="sr-only">, back to top</span>
@@ -117,9 +124,9 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <LiveNow />
             {/* "Watch" is already in the nav (and "Live now" appears during meetings): the one button is for newcomers */}
-            <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary hidden !min-h-11 !py-2 lg:inline-flex">
+            <a href="#plan-visit" onClick={onAnchorClick} className={`btn ${pastHero ? 'btn-primary' : 'btn-secondary !border-ivory-50/40 text-ivory-50'} hidden !min-h-11 !py-2 lg:inline-flex`}>
               <MapPin className="h-4 w-4" aria-hidden="true" />
-              Plan a visit
+              Plan your visit
             </a>
             <button
               ref={toggleRef}
@@ -162,7 +169,7 @@ export function SiteHeader() {
             <div className="mt-8 space-y-4 border-t border-white/8 pt-6">
               <a href="#plan-visit" onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))} className="btn btn-primary w-full">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                Plan a visit
+                Plan your visit
               </a>
               <p className="text-sm text-mist">{SITE.venue.short}</p>
             </div>
