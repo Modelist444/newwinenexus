@@ -118,8 +118,12 @@ light marks edges (`.light-rule`), and framed photos get a champagne hairline at
   accessible).
 - Transform and opacity only. Nothing animates layout.
 - Reduced motion: every animation stops; content is simply there.
-- Tiers: `tier-full` gets the opening and the cursor light; `tier-lite` (slow connection,
-  Save-Data, low memory, reduced motion) gets a calm, fast page with the same content.
+- The opening plays on every page load for everyone, except when the browser reports reduced motion. Nothing is
+  stored, so nothing turns it off. `tier-lite` visitors (slow connection, Save-Data, low memory or few cores) get a
+  lighter one: the mark fading in on champagne light, gone by 0.8 s. Never make the connection a reason to skip it:
+  Chrome's estimate swings between "4g" and "3g" on ordinary connections.
+- Tiers: `tier-full` gets the cursor light and drifting photos; `tier-lite` gets a calm, fast page with the same
+  content.
 
 ## Photography
 

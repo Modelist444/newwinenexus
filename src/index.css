@@ -690,9 +690,9 @@ html.cv-off #main > section:not(#top) {
 
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------
    Full tier, on every page load: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
-   Gone by 1.25 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
+   Gone by 1.1 s after the page starts (about 1.4 s after the tap that opened it); any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
 .intro {
-  --intro-offset: 0.85s;
+  --intro-offset: 0.75s;
 }
 .intro.intro-skip {
   --intro-offset: 0s;
@@ -704,10 +704,37 @@ html.cv-off #main > section:not(#top) {
   display: grid !important;
   place-items: center;
   background: radial-gradient(40% 40% at 50% 50%, #2e0d36, #0c040d 75%);
-  animation: intro-out 0.4s var(--ease-in-out) 0.85s forwards;
+  animation: intro-out 0.35s var(--ease-in-out) 0.75s forwards;
 }
 .intro.intro-skip #intro {
   animation: intro-out 0.25s ease forwards;
+}
+/* The lighter opening (lite tier: Save-Data, a slow connection, a modest device): the mark fades in on a pool of
+   champagne light and the curtain lifts. No drawn ring, no filters, no scaling. Gone by 0.8 s. */
+.intro-lite {
+  --intro-offset: 0.45s;
+}
+.intro-lite.intro-skip {
+  --intro-offset: 0s;
+}
+.intro-lite #intro {
+  animation-duration: 0.3s;
+  animation-delay: 0.5s;
+}
+.intro-lite #intro svg {
+  display: none;
+}
+.intro-lite #intro::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: min(36vmin, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(254 218 182 / 0.3) 0%, rgb(254 218 182 / 0.1) 45%, transparent 70%);
+  animation: mark-in 0.4s var(--ease-out) both;
+}
+.intro-lite #intro img {
+  animation: mark-in 0.35s var(--ease-out) 0.05s both;
 }
 /* Once it has played: hidden, not display: none. The curtain is fixed and already invisible (intro-out), and taking
    it out of the layout tree made the browser lay the whole page out again in the middle of the first visit. */
@@ -735,14 +762,14 @@ html.cv-off #main > section:not(#top) {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   filter: drop-shadow(0 0 6px rgb(254 218 182 / 0.8));
-  animation: ring-draw 0.75s var(--ease-out) 0.08s forwards;
+  animation: ring-draw 0.65s var(--ease-out) 0.06s forwards;
 }
 #intro img {
   width: calc(min(36vmin, 260px) * 0.7);
   height: auto;
   animation:
     mark-in 0.45s var(--ease-out) 0.12s both,
-    mark-out 0.3s var(--ease-in-out) 0.8s forwards;
+    mark-out 0.3s var(--ease-in-out) 0.7s forwards;
 }
 /* While the opening plays the hero copy is under the curtain anyway: let it fade in after the name, not sit painted */
 .intro .hero-nudge {
@@ -942,7 +969,7 @@ html.cv-off #main > section:not(#top) {
 }
 /* Hand-off: the ring of light opens outward over the hero as the curtain lifts */
 .intro #intro svg {
-  animation: ring-open 0.6s var(--ease-in-out) 0.8s forwards;
+  animation: ring-open 0.55s var(--ease-in-out) 0.7s forwards;
 }
 /* The ring opens outward and is gone before it stops, so no circle lingers over the page. Kept to a modest scale:
    Chrome rasterises an animating layer at the largest scale it will reach, and a ring scaled ninefold stalled the
