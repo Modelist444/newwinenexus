@@ -5,6 +5,7 @@ import { graduatesLookingUp, joyfulWorshippers, kneelingPrayer, type Photo as Ph
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Split } from '../ui/Split';
+import { ActMark } from '../ui/Vessel';
 
 type Chapter = {
   n: string;
@@ -175,6 +176,10 @@ export function Story() {
       <h2 id="about-title" className="sr-only">
         About us
       </h2>
+      {/* Movement I of the page (docs/origin.md): the vessel almost empty */}
+      <div className="container-x act-band act-top">
+        <ActMark n="I" words="Come thirsty." level={0.18} />
+      </div>
       <div className="lg:grid lg:grid-cols-2">
         {/* Pinned photos (large screens) */}
         <div className="relative hidden lg:block">
