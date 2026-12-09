@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { BookOpen, Facebook, Headphones, Play, Search, Youtube } from 'lucide-react';
 import { SITE } from '../../data/site';
 import { track } from '../../lib/analytics';
-import { SERMONS, sermonThumbnail, type Sermon } from '../../data/sermons';
+import { SERMONS, VIDEO_KINDS, sermonThumbnail, videoKind, videoLength, type Sermon, type VideoKind } from '../../data/sermons';
 import { band } from '../../data/photos';
 import { Modal } from '../ui/Modal';
+import { LogoMark } from '../ui/Logo';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 
@@ -14,6 +15,18 @@ const UPLOADS_PLAYLIST = SITE.social.youtubeChannelId ? `UU${SITE.social.youtube
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Keeps " - 7th December 2026" in a title together, so a line never starts with the hyphen */
+const keepDate = (title: string) => title.replace(/ - /g, '\u00a0- ');
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+/** The day a gathering took place, as YouTube's own title gives it ("... - 7th December 2026"); none if it does not */
+function titleDay(title: string): { day: number; month: string } | null {
+  const m = title.match(/(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{4}/i);
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[2].toLowerCase());
+  return { day: +m[1], month: new Date(Date.UTC(2000, month, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) };
+}
 
 /** Click-to-load player for the channel's latest uploads: nothing loads from YouTube until it is pressed. */
 function LatestUploads() {
@@ -62,16 +75,17 @@ function LatestUploads() {
 }
 
 /**
- * The newest teaching with a YouTube video, large, at the top of the section: its own thumbnail, title and date, and
+ * The newest full-length video (not a short clip), large, at the top of the section: its own thumbnail, title and date, and
  * nothing loads from YouTube until it is pressed. Used once src/data/sermons.ts has a video; until then the channel's
  * latest uploads take this place (LatestUploads).
  */
 function LatestTeaching({ sermon }: { sermon: Sermon }) {
   const [loaded, setLoaded] = useState(false);
   const thumb = sermonThumbnail(sermon);
+  const length = videoLength(sermon);
   return (
-    <div className="relative h-full overflow-hidden">
-      <div className="relative aspect-video h-full bg-ink-950 lg:aspect-auto lg:min-h-[26rem]">
+    <div className="theme-dark flex h-full flex-col bg-ink-950">
+      <div className="relative aspect-video">
         {loaded ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${sermon.youtubeId}?autoplay=1`}
@@ -87,25 +101,33 @@ function LatestTeaching({ sermon }: { sermon: Sermon }) {
               track('video_play', { video: sermon.id });
               setLoaded(true);
             }}
-            className="theme-dark group absolute inset-0 block text-left"
+            aria-describedby="watch-latest-caption"
+            className="group absolute inset-0 block overflow-hidden"
           >
             {thumb && (
               <img src={thumb} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]" />
             )}
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[rgb(12_4_13/0.92)] to-transparent" />
-            <span className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-5 sm:gap-6 sm:p-8 lg:p-10">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-400 text-ink-900 transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
-                <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">Latest teaching · {formatDate(sermon.date)}</span>
-                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">{sermon.title}</span>
-                {sermon.speaker && <span className="mt-1 block text-sm text-fg">{sermon.speaker}</span>}
-                <span className="sr-only"> (plays here)</span>
-              </span>
+            <span className="absolute bottom-4 left-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-champagne-400 text-ink-900 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:bottom-6 sm:left-6 sm:h-16 sm:w-16">
+              <Play className="ml-1 h-6 w-6 fill-current" aria-hidden="true" />
+              <span className="sr-only">Play: {sermon.title}</span>
             </span>
           </button>
         )}
+      </div>
+      {/* The caption under the picture, never over the flyer's own lettering */}
+      <div id="watch-latest-caption" className="flex flex-1 flex-col justify-center gap-1.5 border-t border-champagne-300/20 px-5 py-5 sm:px-8 sm:py-6">
+        <p className="text-sm text-fg-muted">
+          <span className="font-bold uppercase tracking-[0.16em] text-accent">Latest</span>
+          <span aria-hidden="true"> · </span>
+          <span className="whitespace-nowrap">Uploaded {formatDate(sermon.date)}</span>
+          {length && (
+            <>
+              {' · '}
+              <span className="whitespace-nowrap">{length}</span>
+            </>
+          )}
+        </p>
+        <p className="font-heading text-xl font-medium leading-tight text-fg-strong [text-wrap:pretty] sm:text-2xl">{keepDate(sermon.title)}</p>
       </div>
     </div>
   );
@@ -151,14 +173,14 @@ function OnTheChannel() {
   return (
     <div className="mt-10">
       <p className="eyebrow">On the channel</p>
-      <ol className="mt-4 grid border-t border-line-strong sm:grid-cols-3">
+      <ol className="mt-4 grid border-t border-line-strong lg:grid-cols-3">
         {[...SITE.meetings.map((m) => ({ name: m.name, when: `${m.day}s` })), { name: 'Special gatherings', when: 'Through the year' }].map((x, i) => (
-          <li key={x.name} className="border-b border-line-strong sm:border-b-0 sm:[&+li]:border-l">
+          <li key={x.name} className="border-b border-line-strong lg:border-b-0 lg:[&+li]:border-l">
             <a
               href={SITE.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full items-center gap-5 py-5 transition-colors sm:px-6 sm:py-6 sm:first:pl-0 [@media(hover:hover)]:hover:bg-ivory-50"
+              className="group flex h-full items-center gap-5 py-5 transition-colors lg:px-6 lg:py-6 [@media(hover:hover)]:hover:bg-ivory-50"
             >
               <span aria-hidden="true" className="numeral w-10 shrink-0 text-4xl text-plum-3">
                 {String(i + 1).padStart(2, '0')}
@@ -182,28 +204,59 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
   const Icon = sermon.type === 'audio' ? Headphones : sermon.type === 'text' ? BookOpen : Play;
   const action = sermon.type === 'audio' ? 'Listen' : sermon.type === 'text' ? 'Read' : 'Watch';
   const isLink = sermon.type === 'text' && sermon.source;
+  const isVideo = sermon.type === 'video' && !!sermon.youtubeId;
+  const kind = isVideo ? videoKind(sermon) : null;
+  const length = videoLength(sermon);
+  // The weekly gatherings all share one flyer on YouTube: instead of the same picture again and again, the meeting and
+  // the day, both as YouTube's own title gives them
+  const meeting = isVideo ? SITE.meetings.find((m) => sermon.title.toLowerCase().includes(m.name.toLowerCase().split(' (')[0])) : undefined;
+  const day = meeting ? titleDay(sermon.title) : null;
   const body = (
     <>
       <div className="relative aspect-video overflow-hidden bg-ink-800">
-        {thumb && <img src={thumb} alt="" width={480} height={360} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-3 py-1 text-xs font-bold text-fg-strong">
+        {day ? (
+          <span aria-hidden="true" className="theme-dark absolute inset-0 flex flex-col justify-between bg-ink-900 p-5 [background-image:radial-gradient(80%_90%_at_100%_0%,rgb(96_26_92/0.45),transparent_70%)]">
+            <span className="flex items-start justify-between gap-3">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{meeting?.name}</span>
+              <span className="shrink-0 opacity-30">
+                <LogoMark size={36} />
+              </span>
+            </span>
+            <span className="display flex items-baseline gap-2 border-t border-champagne-300/40 pt-3">
+              <span className="numeral text-6xl leading-none text-fg-strong">{day.day}</span>
+              <em className="text-3xl text-champagne-300">{day.month}</em>
+            </span>
+          </span>
+        ) : (
+          thumb && <img src={thumb} alt="" width={480} height={360} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        )}
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-3 py-1 text-xs font-bold text-ivory-50">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           {action}
+          {length && (
+            <span className="whitespace-nowrap font-normal tabular-nums">
+              <span aria-hidden="true"> · </span>
+              <span className="sr-only">, </span>
+              {length}
+            </span>
+          )}
         </span>
       </div>
       <div className="p-5">
         <p className="text-sm text-fg-muted">
+          {kind && <>{VIDEO_KINDS.find((k) => k.id === kind)?.label} · </>}
+          {isVideo ? 'Uploaded ' : ''}
           {formatDate(sermon.date)}
           {sermon.series && <> · {sermon.series}</>}
         </p>
-        <h3 className="mt-1 text-lg text-fg-strong leading-snug">{sermon.title}</h3>
+        <h3 className="mt-1 line-clamp-3 text-lg leading-snug text-fg-strong [text-wrap:pretty]">{keepDate(sermon.title)}</h3>
         {(sermon.speaker || sermon.scripture) && (
           <p className="mt-1 text-sm text-fg-muted">{[sermon.speaker, sermon.scripture].filter(Boolean).join(' · ')}</p>
         )}
       </div>
     </>
   );
-  const cls = 'surface-1 block h-full w-full overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-line-strong';
+  const cls = 'surface-1 flex h-full w-full flex-col overflow-hidden text-left transition-colors [@media(hover:hover)]:hover:border-line-strong';
   return isLink ? (
     <a href={sermon.source} target="_blank" rel="noopener noreferrer" className={cls}>
       {body}
@@ -215,33 +268,50 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
   );
 }
 
+const PAGE = 9;
+
 function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
   const [query, setQuery] = useState('');
   const [series, setSeries] = useState('');
+  const [kind, setKind] = useState<VideoKind | ''>('');
+  const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<Sermon | null>(null);
   const allSeries = useMemo(() => [...new Set(sermons.map((s) => s.series).filter(Boolean) as string[])].sort(), [sermons]);
+  /** The kinds of video there are, from YouTube's own titles and lengths (videoKind), with their counts */
+  const kinds = useMemo(
+    () =>
+      VIDEO_KINDS.map((k) => ({ ...k, count: sermons.filter((s) => s.type === 'video' && s.youtubeId && videoKind(s) === k.id).length })).filter(
+        (k) => k.count > 0,
+      ),
+    [sermons],
+  );
 
-  const shown = useMemo(() => {
+  const matching = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sermons.filter(
       (s) =>
         (!series || s.series === series) &&
+        (!kind || (s.type === 'video' && !!s.youtubeId && videoKind(s) === kind)) &&
         (!q || [s.title, s.speaker, s.series, s.scripture, s.description].some((f) => f?.toLowerCase().includes(q))),
     );
-  }, [sermons, query, series]);
+  }, [sermons, query, series, kind]);
+  const shown = matching.slice(0, limit);
 
   return (
     <div className="mt-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="block flex-1">
-          <span className="mb-1.5 block text-sm font-bold text-fg">Search teachings</span>
+          <span className="mb-1.5 block text-sm font-bold text-fg">Search videos</span>
           <span className="relative block">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" aria-hidden="true" />
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Title, speaker or scripture"
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setLimit(PAGE);
+              }}
+              placeholder="Search by title"
               className="h-12 w-full rounded-full border border-line-strong bg-surface-1 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
@@ -265,8 +335,28 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
         )}
       </div>
 
+      {kinds.length > 1 && (
+        <div role="group" aria-label="Show videos of" className="chip-row -mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap sm:overflow-visible">
+          {[{ id: '' as const, label: 'All', count: sermons.length }, ...kinds].map((k) => (
+            <button
+              key={k.id || 'all'}
+              type="button"
+              aria-pressed={kind === k.id}
+              onClick={() => {
+                setKind(k.id);
+                setLimit(PAGE);
+              }}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong px-4 text-sm font-bold text-fg transition-colors aria-pressed:border-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-ivory-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-3"
+            >
+              {k.label}
+              <span className="font-normal tabular-nums opacity-80">{k.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       <p role="status" className="mt-4 text-sm text-fg-muted">
-        {shown.length === sermons.length ? `${sermons.length} ${sermons.length === 1 ? 'teaching' : 'teachings'}` : `${shown.length} of ${sermons.length} teachings`}
+        {matching.length === sermons.length ? `${sermons.length} ${sermons.length === 1 ? 'video' : 'videos'}` : `${matching.length} of ${sermons.length} videos`}
       </p>
 
       {shown.length ? (
@@ -278,7 +368,12 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 text-fg-muted">No teachings match your search.</p>
+        <p className="mt-6 text-fg-muted">No videos match your search.</p>
+      )}
+      {matching.length > shown.length && (
+        <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="btn btn-secondary mt-8">
+          Show {Math.min(PAGE, matching.length - shown.length)} more
+        </button>
       )}
 
       <Modal open={!!open} onClose={() => setOpen(null)} labelledBy="sermon-player-title">
@@ -319,17 +414,17 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 
 export function Watch() {
   const empty = SERMONS.length === 0;
-  const latest = SERMONS.find((s) => s.type === 'video' && s.youtubeId);
+  const latest = SERMONS.find((s) => s.type === 'video' && s.youtubeId && videoKind(s) !== 'clips') ?? SERMONS.find((s) => s.type === 'video' && s.youtubeId);
   return (
     <section id="watch" aria-labelledby="watch-title" className="theme-paper section-y scroll-mt-16 !pt-[calc(var(--space-section)*0.4)]">
       <div className="container-x">
         {/* A screen, not a template: the invitation on ink beside the video, the channel's gatherings below */}
         <Reveal>
           <div className="theme-dark grid overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="order-2 lg:order-1">
+            <div>
               <Invitation empty={empty} />
             </div>
-            <div className="order-1 lg:order-2">
+            <div>
               {latest ? <LatestTeaching sermon={latest} /> : <LatestUploads />}
             </div>
           </div>
