@@ -24,7 +24,7 @@ If something goes wrong, nothing reaches the live site until you ship, so you ca
 | Email addresses, phone numbers, social links | `src/data/churchData.ts` | `CONTACTS` |
 | WhatsApp number | `src/data/site.ts` | `whatsapp`: international format with no `+` or spaces, e.g. `'2348012345678'`. Empty `''` hides every WhatsApp button |
 | Prayer form sending | `src/data/site.ts` | `forms.web3formsAccessKey`: a free key from web3forms.com. While it is empty, the form opens the visitor's own email app instead of sending |
-| Videos in the Watch section | `src/data/sermons.ts` | run the import, or `MANUAL_SERMONS` and `HIDDEN_VIDEOS` (see "Videos" below) |
+| Teachings in the Watch section | `src/data/sermons.ts` | `MANUAL_SERMONS`, or run the import (see "Teachings" below) |
 | Our leadership | `src/data/leadership.ts` | Fill in `title`, `bio` and `photo`. A person appears only once they have a bio or a photo |
 | What we believe | `src/data/beliefs.ts` | Add one entry per belief, in the ministry's approved words. The section appears with the first entry |
 | Before you come (questions and answers) | `src/data/faq.ts` | Write an answer between the quotes of any waiting question. Questions with no answer stay hidden |
@@ -51,30 +51,18 @@ a job for a developer. Two things you can do yourself:
 
 Never add a photo of anyone under 18 without the ministry's approval.
 
-### Videos (the Watch section)
+### Teachings
 
-The Watch section lists the channel's videos: the newest full-length one large at the top (it plays only when
-pressed, from youtube-nocookie.com), and the rest below, nine at a time, with a search box and four kinds to choose
-from. The list lives in `src/data/sermons.ts`. To bring it up to date, run this in a terminal in the project folder:
+Hand-written entries go in `MANUAL_SERMONS` in `src/data/sermons.ts`. To bring in the latest videos from the YouTube
+channel, run this in a terminal in the project folder:
 
 ```bash
-npm run import:youtube -- --dry-run   # shows what would change, writes nothing
-npm run import:youtube                # writes the IMPORTED VIDEOS block in src/data/sermons.ts
+node scripts/import-youtube.mjs --dry-run   # shows what would be added, changes nothing
+node scripts/import-youtube.mjs --limit 10  # adds them to src/data/sermons.imported.json
 ```
 
-It takes every video the old website featured and the channel's recent uploads from YouTube itself (with a YouTube API
-key in `YOUTUBE_API_KEY` it can read the channel's full history), checks that each one is still public, and keeps
-YouTube's own title, date, description and length. Dashes in titles become hyphens. Then:
-
-- **Hide a video:** add its YouTube id (the part after `v=` in its link) to `HIDDEN_VIDEOS` in `src/data/sermons.ts`.
-  It stays hidden even when the import finds it again.
-- **Add one by hand:** put it in `MANUAL_SERMONS` in the same file. A hand-written entry wins over an imported one
-  with the same id. Never add a preacher, series or scripture the ministry has not given.
-- **The kinds** come only from YouTube's own titles and lengths (`videoKind`): under four minutes is a clip, a title
-  naming the summit is Summit, a title naming Supernatural Quantum Leap or School of the Spirit is Gatherings, and
-  everything else is Teachings.
-- Search engines get each video's details from the page itself (VideoObject structured data, written at build time
-  from the same list), so nothing else needs updating.
+Check the titles in `src/data/sermons.imported.json` afterwards. The newest video teaching is shown large at the top
+of the Watch section; the rest appear in a searchable list below it.
 
 ## Preview
 
