@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Play, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
 import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { EVENTS, armsWide, crowdHandsUp, kneelingPrayer, listening, purpleBanner, type Photo as PhotoData } from '../../data/photos';
+import { EVENTS, armsWide, crowdHandsUp, listening, purpleBanner, stolePrayer, type Photo as PhotoData } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
 import { countdown, fillLevel, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
@@ -16,7 +16,7 @@ import { ActMark, Vessel } from '../ui/Vessel';
  * other two show moments from the summit and say so in a caption, so no photo passes for a gathering it is not from.
  */
 const SPECIAL_PHOTOS: Record<string, { photo: PhotoData; focal?: readonly [number, number]; fromSummit?: boolean } | undefined> = {
-  'prayer-surges': { photo: kneelingPrayer, focal: [72, 45], fromSummit: true },
+  'prayer-surges': { photo: stolePrayer, fromSummit: true },
   'healing-streams': { photo: crowdHandsUp, fromSummit: true },
   'i-nwas': { photo: purpleBanner },
 };
