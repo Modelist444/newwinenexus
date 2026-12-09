@@ -23,10 +23,9 @@
             (n.deviceMemory && n.deviceMemory <= 2) ||
             (n.hardwareConcurrency && n.hardwareConcurrency <= 2);
           d.classList.add(lite ? 'tier-lite' : 'tier-full');
-          // The opening: full tier only, once per browser session, never when arriving at a #section link
-          var seen = sessionStorage.getItem('nw-intro');
-          if (!lite && !seen && !location.hash) {
-            sessionStorage.setItem('nw-intro', '1');
+          // The opening: on every page load and visit (reloads, new tabs, offline visits), full tier only. It runs once
+          // per load from this script, so scrolling, in-page links and the offline worker never play it again.
+          if (!lite) {
             d.classList.add('intro');
             var skip = function () {
               d.classList.add('intro-skip');
@@ -36,10 +35,10 @@
             addEventListener('keydown', skip, { once: true });
             addEventListener('wheel', skip, { once: true, passive: true });
             addEventListener('touchmove', skip, { once: true, passive: true });
-            // Cleared after the curtain has gone (index.css: intro-out ends at 1.05 s + 0.55 s, ring-open at 1.75 s)
+            // Cleared after the curtain has gone (index.css: intro-out ends at 0.95 s + 0.45 s, ring-open at 1.6 s)
             setTimeout(function () {
               d.classList.add('intro-done');
-            }, 1900);
+            }, 1650);
           }
         } catch (e) {
           d.classList.add('tier-lite');

@@ -663,10 +663,10 @@ html.cv-off #main > section:not(#top) {
 }
 
 /* ---------- The opening (markup in index.html, switched on by its head script) ----------
-   Full tier, once per session: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
-   About 1.5 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
+   Full tier, on every page load: the logo's ring is drawn in champagne light, the mark resolves, the curtain lifts.
+   Gone by 1.4 s; any tap, key or scroll skips it. --intro-offset holds the hero entrance back until it lifts. */
 .intro {
-  --intro-offset: 1.05s;
+  --intro-offset: 0.95s;
 }
 .intro.intro-skip {
   --intro-offset: 0s;
@@ -678,7 +678,7 @@ html.cv-off #main > section:not(#top) {
   display: grid !important;
   place-items: center;
   background: radial-gradient(40% 40% at 50% 50%, #2e0d36, #0c040d 75%);
-  animation: intro-out 0.55s var(--ease-in-out) 1.05s forwards;
+  animation: intro-out 0.45s var(--ease-in-out) 0.95s forwards;
 }
 .intro.intro-skip #intro {
   animation: intro-out 0.25s ease forwards;
@@ -716,14 +716,14 @@ html.cv-off #main > section:not(#top) {
   height: auto;
   animation:
     mark-in 0.5s var(--ease-out) 0.15s both,
-    mark-out 0.35s var(--ease-in-out) 0.95s forwards;
+    mark-out 0.35s var(--ease-in-out) 0.9s forwards;
 }
 /* While the opening plays the hero copy is under the curtain anyway: let it fade in after the name, not sit painted */
 .intro .hero-nudge {
   animation-name: hero-fade;
 }
 /* ...but the headline is the page's largest text (its LCP): it sits set under the curtain, and the opening ring
-   reveals it. The line-by-line rise plays on later visits in the session. */
+   reveals it. The line-by-line rise plays when the opening does not. */
 .intro .hero-rise {
   animation: none;
 }
@@ -945,7 +945,7 @@ html.cv-off #main > section:not(#top) {
 }
 /* Hand-off: the ring of light opens outward over the hero as the curtain lifts */
 .intro #intro svg {
-  animation: ring-open 0.8s var(--ease-in-out) 0.95s forwards;
+  animation: ring-open 0.7s var(--ease-in-out) 0.9s forwards;
 }
 /* The ring opens outward and is gone before it stops, so no circle lingers over the page. Kept to a modest scale:
    Chrome rasterises an animating layer at the largest scale it will reach, and a ring scaled ninefold stalled the
