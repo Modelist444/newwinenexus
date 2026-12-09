@@ -48,7 +48,7 @@ function LatestUploads() {
             />
             {/* The words and the play mark sit on the dark curtain above the band, on a soft shade; the players stay clear */}
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[rgb(12_4_13/0.8)] to-transparent" />
-            <span className="absolute inset-x-0 top-0 flex flex-row-reverse items-center justify-end gap-4 p-5 sm:gap-6 sm:p-8 lg:p-10">
+            <span className="absolute inset-x-0 top-0 flex flex-row-reverse items-center justify-end gap-4 p-7 sm:gap-6 sm:p-8 lg:p-10">
               <span>
                 <span className="hidden text-xs font-bold uppercase tracking-[0.16em] text-accent sm:block">YouTube</span>
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
@@ -118,7 +118,7 @@ function LatestTeaching({ sermon }: { sermon: Sermon }) {
 function Invitation({ empty }: { empty: boolean }) {
   return (
     <div className="flex h-full flex-col p-7 sm:p-10 lg:p-12">
-      <p className="eyebrow">Services and teachings online</p>
+      <p className="eyebrow">Watch online</p>
       <h2 id="watch-title" className="mt-5 font-heading text-step-4 font-medium leading-[0.95] text-fg-strong">
         {empty ? 'Join us live on YouTube' : 'Our YouTube channel'}
       </h2>
@@ -154,7 +154,7 @@ function OnTheChannel() {
               rel="noopener noreferrer"
               className="group flex h-full items-center gap-4 p-5 transition-colors sm:p-6 [@media(hover:hover)]:hover:bg-ivory-100"
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-plum-3 text-ivory-50 transition-transform [@media(hover:hover)]:group-hover:scale-105">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-champagne-700/50 text-champagne-700 transition-transform [@media(hover:hover)]:group-hover:scale-105">
                 <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
               </span>
               <span>

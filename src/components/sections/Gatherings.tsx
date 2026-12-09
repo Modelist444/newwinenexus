@@ -58,7 +58,11 @@ function NextGathering() {
             {next.meeting.name}
           </h3>
           <p className="mt-4 text-step-1 text-fg">
-            {josDate(next.start)} · <span className="whitespace-nowrap">{formatTime(next.meeting.time)} {SITE.timezoneLabel}</span>
+            {/* Phones: the time on its own line, with no dot left at a line's end or start */}
+            {josDate(next.start)} <span aria-hidden="true" className="hidden sm:inline">· </span>
+            <span className="block whitespace-nowrap sm:inline">
+              {formatTime(next.meeting.time)} {SITE.timezoneLabel}
+            </span>
           </p>
           <p className="mt-2 min-h-7 text-step-0">
             {abroad ? (
@@ -236,14 +240,18 @@ function YearCalendar() {
               {now === i && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />}
             </span>
             {j >= 0 && (
-              <span className={`text-[0.625rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
+              <span className={`text-[0.6875rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
             )}
           </li>
         );
       })}
     </ol>
-    {/* The monthly gathering runs the whole year: one line under every month */}
-    {everyMonth >= 0 && <div className={`h-1.5 rounded-b-card ${MARK[everyMonth]}`} />}
+    {/* The monthly gathering runs the whole year: one labelled band under every month */}
+    {everyMonth >= 0 && (
+      <div className={`flex min-h-9 items-center rounded-b-card px-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ivory-50 sm:px-4 sm:text-xs ${MARK[everyMonth]}`}>
+        {SPECIAL_GATHERINGS[everyMonth].short ?? SPECIAL_GATHERINGS[everyMonth].title} · {SPECIAL_GATHERINGS[everyMonth].when}
+      </div>
+    )}
     {/* The key */}
     <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-sm text-fg">
       {SPECIAL_GATHERINGS.map((g, k) => (
@@ -274,11 +282,12 @@ export function Gatherings() {
         <Reveal>
           <SectionHeading
             split
+            medium
             id="gatherings-title"
             eyebrow="Gatherings"
             title={
               <>
-                Meet with us every week
+                Every Sunday, every <em>Monday</em>
               </>
             }
           >
@@ -404,8 +413,8 @@ export function Gatherings() {
             {SPECIAL_GATHERINGS.map((g, i) => (
               <li key={g.id}>
                 <span aria-hidden="true" className={`block h-1.5 w-12 rounded-full ${MARK[i]}`} />
-                <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
-                <h4 className="mt-2 text-2xl sm:text-3xl">{g.title}</h4>
+                <h4 className="mt-4 text-2xl sm:text-3xl">{g.title}</h4>
+                <p className="mt-2 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
                 <p className="mt-2 text-fg">{g.description}</p>
               </li>
             ))}

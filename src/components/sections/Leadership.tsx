@@ -13,7 +13,7 @@ export function Leadership() {
       <div className="container-x">
         <Reveal>
           <p className="eyebrow">Our leadership</p>
-          <h2 id="leadership-title" className="h-display mt-5">
+          <h2 id="leadership-title" className="h-display is-medium mt-5">
             The people who <em>serve</em> you
           </h2>
         </Reveal>

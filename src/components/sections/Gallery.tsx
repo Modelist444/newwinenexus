@@ -66,7 +66,7 @@ export function Gallery() {
                   onOpen={(i) => setOpen({ story: s, start: i })}
                   onIntent={loadViewer}
                 >
-                  <span className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                  <span className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
                     <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">
                       {s.when} · {s.photos.length} photos
                     </span>

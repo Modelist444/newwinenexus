@@ -46,19 +46,9 @@ function DeferredMap() {
   }, []);
   return (
     <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[28rem]">
-      {/* Shown until the map has loaded (or if it never does): the hall itself, dimmed, with the pin and the address,
+      {/* Shown until the map has loaded (or if it never does): the hall itself, clean (the address is beside it),
           never an empty box */}
       <Photo photo={hallFromBack} sizes="(min-width: 1024px) 55vw, 100vw" decorative className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-ink-950/70" />
-      <div className="absolute inset-0 grid place-items-center p-8 text-center">
-        <div>
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-champagne-300/70 text-accent shadow-[0_0_18px_rgb(254_218_182/0.3)]">
-            <MapPin className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <p className="mt-4 font-heading text-xl font-medium text-fg-strong">{SITE.venue.name}</p>
-          <p className="mt-1 text-sm text-fg-muted">{SITE.venue.address}</p>
-        </div>
-      </div>
       {show && (
         <iframe
           src={MAP_EMBED}
@@ -103,7 +93,7 @@ export function Visit() {
               </p>
               <h3 className="mt-4 text-3xl sm:text-4xl">{SITE.venue.name}</h3>
               <address className="mt-3 text-lg not-italic text-fg">{SITE.venue.address}</address>
-              <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
                 <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                   <Navigation className="h-4 w-4" aria-hidden="true" />
                   Get directions

@@ -113,7 +113,7 @@ export function Prints({
   };
 
   return (
-    <div className="prints relative">
+    <div className="prints relative mx-[4%]">
       <div className="relative aspect-[4/5] sm:aspect-[5/6] lg:aspect-[5/4]">
         {pile.map((p, i) => {
           const depth = (i - top + n) % n;

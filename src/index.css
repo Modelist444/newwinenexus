@@ -274,11 +274,16 @@ p {
   }
 
   /* Section headlines: a big step above the body, so the scale contrast does the work */
+  /* Two heading sizes: large for the dark chapter sections, medium (.is-medium) for the ivory ones */
   .h-display {
     font-size: clamp(2.75rem, 1.4rem + 5vw, 6.5rem);
     line-height: 0.92;
     letter-spacing: -0.026em;
     word-spacing: 0.08em;
+  }
+  .h-display.is-medium {
+    font-size: clamp(2.5rem, 1rem + 3vw, 3.75rem);
+    line-height: 0.96;
   }
   /* Editorial pull quote: the ministry's own words only, in the serif, with a hanging mark */
   .pullquote {
@@ -421,8 +426,15 @@ p {
     max-width: 38rem;
   }
   /* On ivory, body copy is set in full ink (about 14:1), not the muted plum-grey, so it reads firmly */
+  /* Ledes read in the full text colour, one weight up on ivory */
+  .theme-dark .lede,
+  .theme-plum .lede,
+  .theme-photo .lede {
+    color: var(--fg);
+  }
   .theme-paper .lede {
     color: var(--fg);
+    font-weight: 500;
   }
   @media (min-width: 768px) {
     .lede {
@@ -539,6 +551,15 @@ p {
 /* Mobile action bar steps aside while the menu is open */
 html[data-menu-open] .mobile-bar {
   display: none;
+}
+/* Hidden (and out of the tab order) until the hero's buttons have scrolled away; see MobileActionBar */
+.js .mobile-bar {
+  transition: transform 0.4s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), visibility 0s linear 0s;
+}
+.js .mobile-bar:not([data-shown]) {
+  transform: translateY(calc(100% + 1rem));
+  visibility: hidden;
+  transition: transform 0.3s ease-in, visibility 0s linear 0.3s;
 }
 
 /* ---------- Scrollbar ---------- */

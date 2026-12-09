@@ -28,7 +28,7 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
   const anchor = onHome ? onAnchorClick : undefined;
 
   return (
-    <footer className="theme-dark relative overflow-hidden pb-28 pt-20 lg:pb-12">
+    <footer className="theme-dark relative overflow-hidden border-t border-line pb-28 pt-28 lg:pb-12 lg:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne-300/40 to-transparent" />
       <div className="container-x">
         {/* Large wordmark */}
@@ -39,9 +39,7 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
             School of the <em className="font-serif font-normal italic tracking-[-0.01em] text-champagne-300">Spirit</em>
           </p>
           <div className="flex items-center gap-5">
-            <span className="shrink-0 rounded-full shadow-[0_0_40px_6px_rgb(254_218_182/0.18)]">
-              <LogoMark size={88} />
-            </span>
+            <LogoMark size={88} />
             {/* One word per line: "Faith / Prophecy / Miracles", never a stray dot at a line end */}
             <ul className="text-sm font-bold uppercase leading-relaxed tracking-[0.18em] text-accent">
               {SITE.tagline.split('·').map((w) => (
@@ -151,7 +149,7 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
           <p>
             © <span suppressHydrationWarning>{year}</span> {SITE.name}. Jos, Plateau State, Nigeria.
           </p>
-          <a href="#top" onClick={anchor} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong">
+          <a href="#top" onClick={anchor} className="inline-flex min-h-11 items-center self-start text-base font-bold text-fg-strong hover:text-accent">
             Back to top
           </a>
         </div>

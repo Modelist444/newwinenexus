@@ -93,7 +93,10 @@ export function SiteHeader() {
           >
             <LogoMark size={40} />
             <span className="font-heading font-medium text-ivory-50 leading-tight tracking-normal [word-spacing:0.08em] text-base sm:text-lg">
-              <span className="sm:hidden">{SITE.shortName}</span>
+              {/* Phones: the full name, on two short lines */}
+              <span className="block text-[0.9375rem] leading-[1.08] sm:hidden">
+                <span className="block">New Wine</span> <span className="block">School of the Spirit</span>
+              </span>
               <span className="hidden sm:inline">{SITE.name}</span>
               <span className="sr-only">, back to top</span>
             </span>

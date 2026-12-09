@@ -226,7 +226,7 @@ export function Story() {
               }}
               data-i={i}
               aria-labelledby={`story-${c.n}`}
-              className="relative flex flex-col lg:min-h-[80svh] lg:justify-center lg:py-[8svh]"
+              className="relative flex flex-col lg:min-h-[68svh] lg:justify-center lg:py-[7svh]"
             >
               {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
               <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">
@@ -243,7 +243,7 @@ export function Story() {
               <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-0 xl:px-24">
                 {/* Each chapter opens on its number, large, beside its name */}
                 <p className="flex items-end gap-4">
-                  <span aria-hidden="true" className="numeral text-6xl leading-none text-accent sm:text-7xl">
+                  <span aria-hidden="true" className="numeral text-6xl leading-none text-plum-3 sm:text-7xl">
                     {c.n}
                   </span>
                   <span className="pb-1.5 text-sm font-bold uppercase tracking-[0.16em] text-fg-strong">{c.label}</span>

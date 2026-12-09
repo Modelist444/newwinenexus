@@ -90,7 +90,7 @@ export function Hero() {
         {/* Large screens: the photo eases into the strip of times below it rather than stopping at a hard edge */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 hidden h-28 bg-gradient-to-t from-[rgb(18_6_19/0.7)] to-transparent lg:block" />
 
-        <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-5 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
+        <div className="container-x flex flex-1 flex-col justify-end pb-8 pt-3 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
           <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
             <span>
               Jos, Nigeria
@@ -106,7 +106,7 @@ export function Hero() {
                 "New Wine School of the Spirit". Spaces between block lines are not drawn. */}
             <Line i={0}>New Wine</Line>{' '}
             <Line i={1}>School of the</Line>{' '}
-            <Line i={2} className="-mt-[0.06em] ml-[0.55em]">
+            <Line i={2} className="-mt-[0.06em]">
               <em className="pr-[0.06em] text-champagne-300">Spirit</em>
             </Line>
           </h1>
@@ -126,7 +126,7 @@ export function Hero() {
               <p aria-hidden="true" className="hero-fade mt-5 text-sm font-bold text-accent sm:hidden" style={delay(0.55)}>
                 {SITE.meetings.map((m) => `${m.day}s ${formatTime(m.time)}`).join(' · ')} {SITE.timezoneLabel}
               </p>
-              <div className="hero-fade mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:items-center" style={delay(0.6)}>
+              <div id="hero-actions" className="hero-fade mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:items-center" style={delay(0.6)}>
                 <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-44">
                   Plan your visit
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -148,7 +148,7 @@ export function Hero() {
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
       <div className="theme-dark relative border-t border-line">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5 lg:grid-cols-[2fr_1fr] lg:items-center lg:gap-10" style={delay(0.55)}>
+          <div className="hero-fade grid gap-5 lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-10" style={delay(0.55)}>
             <dl className="grid grid-cols-2 gap-6 sm:gap-12">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
@@ -165,7 +165,7 @@ export function Hero() {
                       <span className="ml-1.5 whitespace-nowrap text-sm font-bold text-fg-muted">
                         {ampm} {SITE.timezoneLabel}
                       </span>
-                      <span className="mt-1.5 block text-balance text-[0.8125rem] leading-snug text-fg sm:max-w-[13rem] sm:text-sm">
+                      <span className="mt-1.5 block text-balance text-[0.8125rem] leading-snug text-fg sm:max-w-[15rem] sm:text-[0.9375rem]">
                         {m.name}
                       </span>
                     </dd>
@@ -173,11 +173,11 @@ export function Hero() {
                 );
               })}
             </dl>
-            <p className="text-sm leading-relaxed text-fg-muted lg:border-l lg:border-line lg:pl-10">
+            <p className="text-sm leading-relaxed text-fg-muted lg:border-l lg:border-line lg:pb-1 lg:pl-10 lg:text-[0.9375rem]">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}
               </a>
-              <span className="whitespace-nowrap"> · {SITE.timezoneLabel} is UTC+1</span>
+              <span className="whitespace-nowrap max-lg:before:content-['_·_'] lg:mt-1 lg:block">{SITE.timezoneLabel} is UTC+1</span>
             </p>
           </div>
         </div>

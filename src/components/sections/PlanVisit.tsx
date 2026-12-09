@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock, MapPin, Navigation, Phone, Youtube, type LucideIco
 import type { ReactNode } from 'react';
 import { singingTogether } from '../../data/photos';
 import { SITE, formatTime, telHref } from '../../data/site';
+import { onAnchorClick } from '../../lib/scroll';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 
@@ -27,7 +28,8 @@ export function PlanVisit() {
     <section id="plan-visit" aria-labelledby="plan-visit-title" className="theme-dark section-y scroll-mt-16">
       {/* The welcome on the left; beside it, where, when and how to join from home: the practical facts first */}
       <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-        <Reveal>
+        {/* Large screens: the welcome stays beside the steps as they pass */}
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Plan your visit</p>
           <h2 id="plan-visit-title" className="mt-6 max-w-[14ch] font-heading text-[clamp(3.25rem,1.6rem+5.4vw,7.25rem)] font-medium leading-[0.88] tracking-[-0.035em] text-fg-strong [word-spacing:0.06em]">
             New here? <em>Welcome</em> home.
@@ -50,23 +52,21 @@ export function PlanVisit() {
               </a>
           </Step>
           <Step icon={Clock} delay={0.08} title="When">
-              <ul className="space-y-5">
-                {SITE.meetings.map((m) => {
-                  const [time, ampm] = formatTime(m.time).split(' ');
-                  return (
-                    <li key={m.id}>
-                      <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">{m.day}s</span>
-                      <span className="mt-1 block text-fg-strong">
-                        <span className="numeral text-4xl sm:text-5xl">{time}</span>
-                        <span className="ml-1.5 text-sm font-bold text-fg-muted">
-                          {ampm} {SITE.timezoneLabel}
-                        </span>
-                      </span>
-                      <span className="mt-1 block">{m.name}</span>
-                    </li>
-                  );
-                })}
-              </ul>
+              {/* The times in one line; the full detail and the countdown are in Gatherings */}
+              <p>
+                {SITE.meetings.map((m, i) => (
+                  <span key={m.id}>
+                    {i > 0 && ' and '}
+                    <strong className="font-bold text-fg-strong">
+                      {m.day}s at {formatTime(m.time)}
+                    </strong>
+                  </span>
+                ))}
+                , West Africa Time.
+              </p>
+              <a href="#next-gathering" onClick={onAnchorClick} className="link-quiet inline-flex min-h-11 items-center gap-2">
+                See the next gathering
+              </a>
           </Step>
           <Step icon={Youtube} delay={0.16} title="Can't come yet?">
               <p>Join us online and get to know us from home.</p>
