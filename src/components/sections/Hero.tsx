@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { ArrowRight, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
-import { tambourine } from '../../data/photos';
+import { tambourineHero } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo, type PhotoCrop } from '../ui/Photo';
 
@@ -51,8 +51,11 @@ function useHeroParallax(section: RefObject<HTMLElement | null>, layer: RefObjec
   }, [section, layer]);
 }
 
-/** Phones: the part of the photo a phone shows (her face and hands), in a lighter file of its own */
-const PHONE_CROP: PhotoCrop = { id: 'inwas-tambourine-phone', widths: [800, 1100], media: '(max-width: 639px)', sizes: '100vw' };
+/**
+ * Phones and tablets: the part of the photo they show (her face and hands), cropped right of the tambourine so nothing
+ * glints at the frame's edge, in a lighter file of its own. Large screens use the retouched full frame (tambourineHero).
+ */
+const PHONE_CROP: PhotoCrop = { id: 'inwas-tambourine-phone', widths: [800, 1100, 1600], media: '(max-width: 1023px)', sizes: '100vw' };
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -68,14 +71,14 @@ export function Hero() {
         <div aria-hidden="true" className="relative h-[33svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
           <div ref={photo} className="absolute inset-0 will-change-transform">
             <Photo
-              photo={tambourine}
+              photo={tambourineHero}
               sizes="100vw"
               priority
               extraWidths={[1200]}
               crop={PHONE_CROP}
               decorative
               style={{ objectPosition: undefined }}
-              className="h-full w-full object-cover object-[50%_25%] sm:object-[80%_30%] lg:h-[106%] lg:object-[0%_30%]"
+              className="h-full w-full object-cover object-[50%_25%] sm:object-[50%_30%] lg:h-[106%] lg:object-[0%_30%]"
             />
           </div>
           {/* Phones: a short band of shade under the header so its words read on the bright ceiling */}

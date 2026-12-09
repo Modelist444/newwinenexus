@@ -53,7 +53,7 @@ function LatestUploads() {
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
                 <span className="mt-1 block text-sm text-fg-muted">Watch here</span>
               </span>
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-300 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-400 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
             </span>
@@ -77,7 +77,7 @@ function Invitation({ empty }: { empty: boolean }) {
         {empty ? 'Subscribe to be there when we go live, and catch up whenever suits you.' : 'Services, teachings and live streams.'}
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-10">
-        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
           <Youtube className="h-4 w-4" aria-hidden="true" />
           Subscribe on YouTube
         </a>

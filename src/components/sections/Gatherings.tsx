@@ -49,7 +49,8 @@ function NextGathering() {
 
   return (
     <div
-      className="theme-dark light relative isolate mt-12 overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15"
+      id="next-gathering"
+      className="theme-dark light relative isolate mt-12 scroll-mt-24 overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15"
       style={{ '--lx': '85%', '--ly': '0%', '--light-strength': '0.2' } as CSSProperties}
     >
       {/* The week as a thread of light travelling from the last meeting to the next, with a glowing head */}
@@ -133,7 +134,7 @@ function NextGathering() {
             aria-label={`Watch ${next!.meeting.name} live on YouTube`}
             className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 lg:mx-0"
           >
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-300 text-ink-900">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-400 text-ink-900">
               <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
             </span>
           </a>

@@ -601,6 +601,18 @@ export const tambourine: Photo = {
   placeholder: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JZACdMoHgA5/9SgBT+8PdKuX1uQqAAPcASdAhUYDzNSM9Zg+yxKXPUnfwR06q6ve+VGEhJUyAW+uu1ZZQGvbyH5KCVuhU422YN8/SsDtjHYIkzi39hVx06mi23YLjeXYkD1CeFq/jQ8ChTkVAAA==",
 };
 
+/**
+ * The hero's own version of the tambourine photo for large screens: the tambourine and the hand holding it at the
+ * bottom-left edge are retouched out (filled with the blurred hall), so nothing glints behind the words. The gallery
+ * shows the untouched photo above. Phones and tablets use a plain crop instead (Hero.tsx, inwas-tambourine-phone).
+ */
+export const tambourineHero: Photo = {
+  ...tambourine,
+  id: "inwas-tambourine-hero",
+  alt: "A woman worships with her face lifted and one hand raised",
+  use: "hero",
+};
+
 export const reachingOut: Photo = {
   id: "inwas-reaching-out",
   width: 2400,
@@ -641,5 +653,6 @@ export const openHand: Photo = {
 };
 
 /** Gallery stories, one per event, in viewing order */
-export const GALLERY_INWAS: readonly Photo[] = [youngMenSinging, handOnHeart, reachingUp, whiteBanners, violinist, bandAndJoy, handsRaised, handOnHeartReaching, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, crowdHandsUp, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
-export const GALLERY_GRADUATION: readonly Photo[] = [graduatesLookingUp, rowsOfGraduates, seatedInTheHall, certificateGoldHat, certificateSmile, embrace, handshake, armsOpen, singers, hallFromGallery, prayer, handsRaisedRow, joy, worshipWide, celebrate];
+// The first prints of each pile are photos no other section shows, so no photo is seen twice on the page.
+export const GALLERY_INWAS: readonly Photo[] = [youngMenSinging, handOnHeart, reachingUp, violinist, bandAndJoy, handsRaised, handOnHeartReaching, whiteBanners, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, crowdHandsUp, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
+export const GALLERY_GRADUATION: readonly Photo[] = [rowsOfGraduates, certificateGoldHat, certificateSmile, embrace, handshake, armsOpen, graduatesLookingUp, seatedInTheHall, singers, hallFromGallery, prayer, handsRaisedRow, joy, worshipWide, celebrate];

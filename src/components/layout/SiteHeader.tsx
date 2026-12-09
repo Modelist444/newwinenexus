@@ -19,7 +19,7 @@ function LiveNow() {
       href={SITE.liveUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-champagne-300 px-4 text-xs font-bold uppercase tracking-[0.14em] text-ink-900"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-champagne-400 px-4 text-xs font-bold uppercase tracking-[0.14em] text-ink-900 hover:bg-champagne-300"
     >
       <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-wine-500" />
       Live now
@@ -117,7 +117,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <LiveNow />
             {/* "Watch" is already in the nav (and "Live now" appears during meetings): the one button is for newcomers */}
-            <a href="#plan-visit" onClick={onAnchorClick} className="btn hidden !min-h-11 bg-ivory-100 !py-2 text-ink-900 hover:bg-white lg:inline-flex">
+            <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary hidden !min-h-11 !py-2 lg:inline-flex">
               <MapPin className="h-4 w-4" aria-hidden="true" />
               Plan a visit
             </a>
@@ -160,7 +160,7 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-8 space-y-4 border-t border-white/8 pt-6">
-              <a href="#plan-visit" onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))} className="btn w-full bg-ivory-100 text-ink-900">
+              <a href="#plan-visit" onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))} className="btn btn-primary w-full">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
                 Plan a visit
               </a>

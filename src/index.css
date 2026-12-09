@@ -149,9 +149,6 @@
   --line: rgb(233 216 244 / 0.13);
   --line-strong: rgb(233 216 244 / 0.3);
   --highlight: rgb(255 255 255 / 0.07);
-  --btn-bg: var(--color-ivory-100);
-  --btn-fg: var(--color-ink-900);
-  --btn-bg-hover: #ffffff;
   --link-line: rgb(217 191 234 / 0.55);
   color: var(--fg);
 }
@@ -180,9 +177,6 @@
   --highlight: rgb(255 255 255 / 0.9);
   --surface-1: var(--color-ivory-50);
   --surface-2: var(--color-ivory-50);
-  --btn-bg: var(--color-plum-3);
-  --btn-fg: var(--color-ivory-50);
-  --btn-bg-hover: var(--color-plum-4);
   --link-line: rgb(90 26 82 / 0.5);
   color: var(--fg);
   background-color: var(--color-ivory-100);
@@ -426,6 +420,10 @@ p {
     color: var(--fg-muted);
     max-width: 38rem;
   }
+  /* On ivory, body copy is set in full ink (about 14:1), not the muted plum-grey, so it reads firmly */
+  .theme-paper .lede {
+    color: var(--fg);
+  }
   @media (min-width: 768px) {
     .lede {
       font-size: 1.25rem;
@@ -488,30 +486,27 @@ p {
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
+  /*
+   * One primary button across the site, on dark and on ivory alike: a champagne fill with ink words and a fine
+   * bronze edge, so it keeps its shape on ivory. The secondary button is an outline with no fill.
+   */
   .btn-primary {
-    background-color: var(--btn-bg);
-    color: var(--btn-fg);
-    box-shadow: var(--shadow-e1);
+    background-color: var(--color-champagne-400);
+    color: var(--color-ink-900);
+    box-shadow: inset 0 0 0 1px rgb(132 85 42 / 0.4), var(--shadow-e1);
   }
   .btn-secondary {
     border: 1px solid var(--line-strong);
     color: var(--fg-strong);
     background-color: transparent;
   }
-  .btn-accent {
-    background-color: var(--color-champagne-300);
-    color: var(--color-ink-900);
-    box-shadow: var(--shadow-e1);
-  }
   @media (hover: hover) {
     .btn-primary:hover {
-      background-color: var(--btn-bg-hover);
+      background-color: var(--color-champagne-300);
     }
     .btn-secondary:hover {
       border-color: var(--fg-strong);
-    }
-    .btn-accent:hover {
-      background-color: var(--color-champagne-400);
+      background-color: var(--highlight);
     }
   }
   /* Pressed: a small give under the finger; busy or unavailable: quiet and not clickable */
@@ -568,6 +563,14 @@ html[data-menu-open] .mobile-bar {
 .theme-paper :focus-visible {
   outline-color: var(--color-plum-3);
   box-shadow: 0 0 0 5px rgb(253 250 245 / 0.8);
+}
+/* One keyboard focus ring for every button, primary and secondary: an ink band inside a champagne line, clear on
+   dark and on ivory alike */
+.btn:focus-visible,
+.theme-paper .btn:focus-visible {
+  outline: 2px solid var(--color-champagne-400);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-ink-900);
 }
 /* A field the visitor has left wrong is marked in the logo's wine, with its message from the browser */
 :is(input, textarea, select):user-invalid {

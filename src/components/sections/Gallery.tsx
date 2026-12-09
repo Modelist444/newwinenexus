@@ -136,7 +136,7 @@ function Film() {
               />
               <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
                 <span className="grid h-24 w-24 place-items-center rounded-full border border-champagne-300/80 shadow-[0_0_40px_rgb(254_218_182/0.35)] transition-transform duration-500 group-hover:scale-110 sm:h-32 sm:w-32">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-champagne-300 text-ink-900 sm:h-20 sm:w-20">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-champagne-400 text-ink-900 sm:h-20 sm:w-20">
                     <Play className="ml-1 h-7 w-7 fill-current" />
                   </span>
                 </span>

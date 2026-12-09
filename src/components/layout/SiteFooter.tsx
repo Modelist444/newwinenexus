@@ -90,7 +90,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-lg">Give</h2>
             <p className="mt-4 text-fg-muted">Support the work of the ministry in Jos and beyond.</p>
-            <a href="#give" onClick={onAnchorClick} className="btn btn-accent mt-5">
+            <a href="#give" onClick={onAnchorClick} className="btn btn-primary mt-5">
               Ways to give
             </a>
           </div>
