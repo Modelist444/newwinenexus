@@ -119,9 +119,9 @@ light marks edges (`.light-rule`), and framed photos get a champagne hairline at
 - Transform and opacity only. Nothing animates layout.
 - Reduced motion: every animation stops; content is simply there.
 - The opening plays on every page load for everyone, except when the browser reports reduced motion. Nothing is
-  stored, so nothing turns it off. `tier-lite` visitors (slow connection, Save-Data, low memory or few cores) get a
-  lighter one: the mark fading in on champagne light, gone by 0.8 s. Never make the connection a reason to skip it:
-  Chrome's estimate swings between "4g" and "3g" on ordinary connections.
+  stored, so nothing turns it off. `tier-lite` visitors (a 2g or slower connection, Save-Data, 2 GB of memory or less, or 2 cores
+  or fewer) get a lighter one: the mark fading in on champagne light, gone by 0.8 s. A "3g" reading gets the full
+  opening: Chrome gives that label to ordinary connections. Never make the connection a reason to skip it.
 - Tiers: `tier-full` gets the cursor light and drifting photos; `tier-lite` gets a calm, fast page with the same
   content.
 

@@ -7,11 +7,11 @@
     <meta name="theme-color" content="#120613" />
     <!--
       Before first paint: mark that JavaScript runs (.js), and pick the experience tier.
-      tier-lite: reduced motion, Save-Data, a 2g/3g connection, 2 GB memory or less, or 2 CPU cores or fewer.
+      tier-lite: reduced motion, Save-Data, a 2g (or slower) connection, 2 GB memory or less, or 2 CPU cores or fewer.
+      A "3g" reading is full tier: Chrome gives it to ordinary connections (about 250 ms round trip).
       Everything else is tier-full. The lite tier skips the cursor light and drifting photos.
       The opening plays on every load for everyone, except when the browser reports prefers-reduced-motion: reduce.
-      On the lite tier it is a lighter, shorter one (.intro-lite). Chrome's connection estimate swings between
-      "4g" and "3g" on ordinary connections, so the connection must never be a reason to skip it.
+      On the lite tier it is a lighter, shorter one (.intro-lite). The connection is never a reason to skip it.
     -->
     <script>
       (function () {
@@ -22,7 +22,7 @@
           var lite =
             matchMedia('(prefers-reduced-motion: reduce)').matches ||
             c.saveData === true ||
-            /(^|slow-)2g|3g/.test(c.effectiveType || '') ||
+            /(^|slow-)2g/.test(c.effectiveType || '') ||
             (n.deviceMemory && n.deviceMemory <= 2) ||
             (n.hardwareConcurrency && n.hardwareConcurrency <= 2);
           d.classList.add(lite ? 'tier-lite' : 'tier-full');
