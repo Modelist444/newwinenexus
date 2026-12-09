@@ -442,34 +442,6 @@ p {
     transform: translateY(110%);
   }
 
-  /* ---------- Variable weight ----------
-     Headings come in 400, 500 and 700. */
-  .weight-settle {
-    animation: weight-settle 1.6s var(--ease-out) both;
-    animation-delay: calc(var(--d, 0ms) + var(--delay, 0s) + var(--intro-offset, 0s));
-  }
-  .wght-200 { font-weight: 200; }
-  .wght-300 { font-weight: 300; }
-  .wght-400 { font-weight: 400; }
-  .wght-500 { font-weight: 500; }
-  .wght-600 { font-weight: 600; }
-  @media (hover: hover) {
-    .wght-hover {
-      transition: font-weight 0.45s var(--ease-out);
-    }
-    .wght-hover:hover {
-      font-weight: 600;
-    }
-  }
-
-  /* Scroll-driven reveal where the browser supports it (no JavaScript); elsewhere content is simply visible */
-  @supports (animation-timeline: view()) {
-    .reveal-scroll {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 28%;
-    }
-  }
   .lede {
     font-size: 1.125rem;
     line-height: 1.6;
@@ -922,22 +894,6 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .scrim-b {
   pointer-events: none;
   background: linear-gradient(to top, rgb(9 7 10 / 0.86) 0%, rgb(9 7 10 / 0.6) 28%, rgb(9 7 10 / 0.18) 66%, rgb(9 7 10 / 0) 100%);
-}
-/* The hero's words: a band under the header and a soft pool behind the headline, lower left. Phones put the words
-   over the lower half, so the pool reaches further up there. */
-.hero-scrim {
-  pointer-events: none;
-  background:
-    radial-gradient(120% 62% at 0% 100%, rgb(9 7 10 / 0.88) 22%, rgb(9 7 10 / 0.5) 48%, rgb(9 7 10 / 0) 74%),
-    linear-gradient(180deg, rgb(9 7 10 / 0.5) 0%, rgb(9 7 10 / 0) 18%, rgb(9 7 10 / 0) 62%, rgb(9 7 10 / 0.7) 100%);
-}
-@media (min-width: 640px) {
-  .hero-scrim {
-    background:
-      radial-gradient(100% 85% at 0% 100%, rgb(18 6 19 / 0.92) 22%, rgb(18 6 19 / 0.62) 46%, rgb(18 6 19 / 0) 74%),
-      linear-gradient(90deg, rgb(18 6 19 / 0.5) 0%, rgb(18 6 19 / 0.22) 34%, rgb(18 6 19 / 0) 56%),
-      linear-gradient(180deg, rgb(18 6 19 / 0.6) 0%, rgb(18 6 19 / 0) 18%);
-  }
 }
 /* The hero (Hero.tsx). The stage is ink, with faint plum light behind the words and up to the photo's edge; the
    photo's frame covers it wherever the two meet, so no colour ever falls on the photo. */
@@ -1506,17 +1462,6 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     opacity: 0.35;
   }
 }
-/* The hero's thread of light (the rule above the meeting times) draws in from the left */
-.thread-draw {
-  transform-origin: left center;
-  animation: thread-draw 0.9s var(--ease-out-expo) both;
-  animation-delay: calc(var(--delay, 0s) + var(--intro-offset, 0s));
-}
-@keyframes thread-draw {
-  from {
-    transform: scaleX(0);
-  }
-}
 /* Hand-off: the ring of light opens outward over the hero as the curtain lifts */
 .intro #intro svg {
   animation: ring-open 0.55s var(--ease-in-out) 0.7s forwards;
@@ -1575,18 +1520,6 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 @keyframes split-rise {
   from {
     transform: translateY(110%);
-  }
-}
-@keyframes weight-settle {
-  from {
-    font-weight: 200;
-    letter-spacing: 0.005em;
-  }
-}
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(2.5rem);
   }
 }
 /* Respect the visitor's "reduce motion" setting. framer-motion follows it via MotionConfig. */
