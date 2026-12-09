@@ -163,3 +163,14 @@ and cannot be cropped away without cutting the tambourine. On the page it is cov
 wrist so it never covers her hand or the instrument (the very lowest edge of the wrist meets its top). The card and
 the photo share one box, so the photo has no parallax. The earlier retouched file and the phone crop that left out
 the tambourine are gone.
+
+## The photo library (origin-v1, item 4, round A, December 2026)
+
+Every approved photo from both source folders, in Gallery's library (Library.tsx; the manifest is the LIBRARY block in
+src/data/photos.ts). Each original was reviewed on contact sheets; near-duplicates, soft frames and anything showing a
+bank account on a screen, the sponsor backdrop or land on a screen were left out. 186 new photos joined the 46 already
+on the site (the held photo stays hidden), in the ministry's seven groups: Worship, Prophetic moments, Flags and dance,
+The hall, Fellowship, Graduation, The building. Files: public/images/library/lib-{g|i}{n}-{800,1600}.{avif,webp}, sRGB,
+with no metadata, the bottom cropped to clear the photographer's stamp (0.77 of the height for the summit, 0.82 for the
+graduation). "All" deals the groups out in proportion to their size. Twelve frames that may show someone under 18 are
+not exported until the ministry approves them.

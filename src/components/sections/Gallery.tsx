@@ -6,6 +6,7 @@ import { track } from '../../lib/analytics';
 import { Prints } from '../ui/Prints';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
+import { Library } from './Library';
 
 // The full-screen viewer is its own chunk: fetched when a visitor points at, focuses or taps a story, not with the page
 const loadViewer = () => import('../ui/StoryViewer');
@@ -50,7 +51,7 @@ export function Gallery() {
               </>
             }
           >
-            <p>Two gatherings, told in pictures. Open a story to see it full screen.</p>
+            <p>Two gatherings, told in pictures. Open a story to see it full screen, or browse every photo below.</p>
           </SectionHeading>
         </Reveal>
 
@@ -83,6 +84,12 @@ export function Gallery() {
           ))}
         </div>
 
+        <Library
+          onOpen={(title, photos, start) =>
+            setOpen({ story: { id: 'library', title, when: `${photos.length} photos`, cover: photos[0], photos }, start })
+          }
+        />
+
         <Film />
       </div>
 
@@ -93,6 +100,7 @@ export function Gallery() {
             when={open.story.when}
             photos={open.story.photos}
             start={open.start}
+            whole={open.story.id === 'library'}
             onClose={() => setOpen(null)}
           />
         </Suspense>
