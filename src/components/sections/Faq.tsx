@@ -1,0 +1,68 @@
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { ANSWERED_FAQ } from '../../data/faq';
+import { onAnchorClick } from '../../lib/scroll';
+import { Reveal } from '../ui/Reveal';
+
+/**
+ * "Before you come": answered questions from src/data/faq.ts, in their groups. Questions without an answer, and
+ * groups without an answered question, are not shown; with none answered the section is not rendered at all.
+ * Each answer opens in place (a native details element, so it works without JavaScript too).
+ */
+export function Faq() {
+  if (ANSWERED_FAQ.length === 0) return null;
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="theme-paper section-y scroll-mt-16">
+      <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <p className="eyebrow">Questions</p>
+          <h2 id="faq-title" className="h-display mt-5">
+            Before you <em>come</em>
+          </h2>
+          <p className="lede mt-6">A few things worth knowing before your first visit. Something else on your mind? Call or write to us; we are glad to help.</p>
+        </Reveal>
+
+        <div className="space-y-14">
+          {ANSWERED_FAQ.map((group, g) => (
+            <Reveal key={group.id} delay={g * 0.05}>
+              <h3>
+                <span className="font-body text-sm font-bold uppercase tracking-[0.16em] text-accent">{group.title}</span>
+              </h3>
+              <ul className="mt-4 border-t border-line-strong">
+                {group.items.map((item) => (
+                  <li key={item.id} className="border-b border-line-strong">
+                    <details className="faq group/faq">
+                      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-heading text-xl font-medium leading-snug text-fg-strong sm:text-2xl [&::-webkit-details-marker]:hidden">
+                        {item.question}
+                        <span
+                          aria-hidden="true"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-fg-strong transition-transform duration-300 group-open/faq:rotate-45"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </span>
+                      </summary>
+                      <div className="max-w-2xl pb-7 pr-14 text-fg">
+                        <p>{item.answer}</p>
+                        {item.link &&
+                          (item.link.external ? (
+                            <a href={item.link.href} target="_blank" rel="noopener noreferrer" className="link-quiet mt-3 inline-flex min-h-11 items-center gap-1.5">
+                              {item.link.label}
+                              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          ) : (
+                            <a href={item.link.href} onClick={onAnchorClick} className="link-quiet mt-3 inline-flex min-h-11 items-center">
+                              {item.link.label}
+                            </a>
+                          ))}
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

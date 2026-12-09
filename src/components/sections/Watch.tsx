@@ -64,6 +64,56 @@ function LatestUploads() {
   );
 }
 
+/**
+ * The newest teaching with a YouTube video, large, at the top of the section: its own thumbnail, title and date, and
+ * nothing loads from YouTube until it is pressed. Used once src/data/sermons.ts has a video; until then the channel's
+ * latest uploads take this place (LatestUploads).
+ */
+function LatestTeaching({ sermon }: { sermon: Sermon }) {
+  const [loaded, setLoaded] = useState(false);
+  const thumb = sermonThumbnail(sermon);
+  return (
+    <div className="relative h-full overflow-hidden">
+      <div className="relative aspect-video h-full bg-ink-950 lg:aspect-auto lg:min-h-[26rem]">
+        {loaded ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${sermon.youtubeId}?autoplay=1`}
+            title={sermon.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              track('video_play', { video: sermon.id });
+              setLoaded(true);
+            }}
+            className="theme-dark group absolute inset-0 block text-left"
+          >
+            {thumb && (
+              <img src={thumb} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]" />
+            )}
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[rgb(12_4_13/0.92)] to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-5 sm:gap-6 sm:p-8 lg:p-10">
+              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-400 text-ink-900 transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
+                <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">Latest teaching · {formatDate(sermon.date)}</span>
+                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">{sermon.title}</span>
+                {sermon.speaker && <span className="mt-1 block text-sm text-fg">{sermon.speaker}</span>}
+                <span className="sr-only"> (plays here)</span>
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** The invitation to the channel: join live, subscribe, and what you will find there. */
 function Invitation({ empty }: { empty: boolean }) {
   return (
@@ -210,7 +260,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
       </div>
 
       <p role="status" className="mt-4 text-sm text-fg-muted">
-        {shown.length === sermons.length ? `${sermons.length} teachings` : `${shown.length} of ${sermons.length} teachings`}
+        {shown.length === sermons.length ? `${sermons.length} ${sermons.length === 1 ? 'teaching' : 'teachings'}` : `${shown.length} of ${sermons.length} teachings`}
       </p>
 
       {shown.length ? (
@@ -263,6 +313,7 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 
 export function Watch() {
   const empty = SERMONS.length === 0;
+  const latest = SERMONS.find((s) => s.type === 'video' && s.youtubeId);
   return (
     <section id="watch" aria-labelledby="watch-title" className="theme-paper section-y scroll-mt-16 !pt-[calc(var(--space-section)*0.4)]">
       <div className="container-x">
@@ -273,7 +324,7 @@ export function Watch() {
               <Invitation empty={empty} />
             </div>
             <div className="order-1 lg:order-2">
-              <LatestUploads />
+              {latest ? <LatestTeaching sermon={latest} /> : <LatestUploads />}
             </div>
           </div>
         </Reveal>

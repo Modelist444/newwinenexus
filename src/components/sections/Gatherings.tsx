@@ -389,7 +389,7 @@ export function Gatherings() {
         </Reveal>
 
         {/* Special gatherings: the year as a calendar, then the gatherings themselves, keyed to its marks */}
-        <div className="mt-28 md:mt-36">
+        <div id="special-gatherings" className="mt-28 scroll-mt-24 md:mt-36">
           <Reveal>
             <p className="eyebrow">Through the year</p>
             <h3 className="mt-5 text-4xl sm:text-6xl">

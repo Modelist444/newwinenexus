@@ -5,7 +5,9 @@
  *   npm run import:youtube              -> latest uploads from the YouTube channel RSS
  *   npm run import:wordpress -- <url>   -> posts from a WordPress blog
  * Both write src/data/sermons.imported.json, which is merged in below. While the list is empty the
- * Watch section shows "New teachings are coming" with the YouTube channel instead.
+ * Watch section invites people to join live on YouTube and plays the channel's latest uploads. Once there is a
+ * teaching with a YouTube video, the newest one is shown large at the top of the section (click to play), with
+ * the full library below it.
  */
 import imported from './sermons.imported.json';
 

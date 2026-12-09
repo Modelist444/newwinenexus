@@ -99,87 +99,9 @@
     <!-- The page is prerendered with scroll-reveal sections still at their hidden start state; without JavaScript, show them. -->
     <noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
 
-    <!-- Structured data. Keep in step with src/data/site.ts (times, venue, links). -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Church",
-        "@id": "https://newwinenexus.com/#church",
-        "name": "New Wine School of the Spirit",
-        "alternateName": "New Wine SOTS",
-        "url": "https://newwinenexus.com/",
-        "logo": "https://newwinenexus.com/android-chrome-512x512.png",
-        "image": "https://newwinenexus.com/og-image.jpg",
-        "description": "A ministry in Jos, Plateau State, Nigeria, led by Apostle Babs Adewunmi.",
-        "email": "newwinesots@gmail.com",
-        "telephone": "+234 806 557 0604",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Newwine Nexus Centre, Opposite New Government House, Rayfield",
-          "addressLocality": "Jos",
-          "addressRegion": "Plateau State",
-          "addressCountry": "NG"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 9.8315183,
-          "longitude": 8.8924294
-        },
-        "hasMap": "https://maps.app.goo.gl/zDfZkh1VrspoHJgk9",
-        "sameAs": [
-          "https://www.youtube.com/@NewWineSchooloftheSpirit",
-        "https://www.facebook.com/holyspiritagency/"
-        ],
-        "event": [
-          {
-            "@type": "Event",
-            "name": "Supernatural Quantum Leap",
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "location": {
-              "@type": "Place",
-              "name": "Newwine Nexus Centre",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Newwine Nexus Centre, Opposite New Government House, Rayfield",
-                "addressLocality": "Jos",
-                "addressRegion": "Plateau State",
-                "addressCountry": "NG"
-              }
-            },
-            "eventSchedule": {
-              "@type": "Schedule",
-              "repeatFrequency": "P1W",
-              "byDay": "https://schema.org/Sunday",
-              "startTime": "09:30:00",
-              "scheduleTimezone": "Africa/Lagos"
-            }
-          },
-          {
-            "@type": "Event",
-            "name": "School of the Spirit (SOTS)",
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "location": {
-              "@type": "Place",
-              "name": "Newwine Nexus Centre",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Newwine Nexus Centre, Opposite New Government House, Rayfield",
-                "addressLocality": "Jos",
-                "addressRegion": "Plateau State",
-                "addressCountry": "NG"
-              }
-            },
-            "eventSchedule": {
-              "@type": "Schedule",
-              "repeatFrequency": "P1W",
-              "byDay": "https://schema.org/Monday",
-              "startTime": "16:30:00",
-              "scheduleTimezone": "Africa/Lagos"
-            }
-          }
-        ]
-      }
-    </script>
+    <!-- Structured data (the church, its gatherings and the answered questions): written here by the build from
+         src/lib/structuredData.ts, which reads the site's own data -->
+    <!--structured-data-->
   </head>
   <body>
     <!-- The opening (styles in index.css, played only when the head script sets .intro): the logo's ring drawn in light -->

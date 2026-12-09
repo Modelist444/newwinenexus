@@ -5,6 +5,7 @@ import * as photos from './data/photos';
 import type { Photo } from './data/photos';
 import { meetingIcs } from './lib/calendar';
 import { serviceWorkerSource } from './lib/serviceWorker';
+import { structuredData } from './lib/structuredData';
 
 /**
  * Build-time only (see scripts/prerender.mjs): render the full page to HTML, waiting for any lazy sections.
@@ -17,6 +18,13 @@ export async function render(): Promise<string> {
   const html = await new Response(prelude).text();
   if (/\$R[A-Z]=|hidden id="S:|<template id="B:/.test(html)) throw new Error('prerender: a section was still written out of order');
   return html;
+}
+
+/** Build-time only: the JSON-LD script tags for the page head (see src/lib/structuredData.ts). */
+export function structuredDataTags(): string {
+  return structuredData(new Date())
+    .map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`)
+    .join('');
 }
 
 /** Build-time only: dist/sw.js, on or off by SITE.offline (the kill switch). */

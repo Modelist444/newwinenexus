@@ -21,7 +21,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars, serviceWorker, heldPhotoIds } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
 // 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
@@ -33,6 +33,11 @@ let html = fs.readFileSync(indexPath, 'utf8');
 const marker = '<div id="root"></div>';
 if (!html.includes(marker)) throw new Error(`prerender: ${marker} not found in dist/index.html`);
 html = html.replace(marker, () => `<div id="root">${appHtml}</div>`);
+
+// 1b. Structured data (src/lib/structuredData.ts), from the same data as the page
+const ldMarker = '<!--structured-data-->';
+if (!html.includes(ldMarker)) throw new Error(`prerender: ${ldMarker} not found in dist/index.html`);
+html = html.replace(ldMarker, () => structuredDataTags());
 
 const cssLink = html.match(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/);
 if (!cssLink) throw new Error('prerender: stylesheet link not found in dist/index.html');
