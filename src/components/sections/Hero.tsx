@@ -1,7 +1,7 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { ArrowRight, Youtube } from 'lucide-react';
+import { type CSSProperties, type ReactNode } from 'react';
+import { ArrowRight, ArrowUpRight, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
-import { tambourineHero } from '../../data/photos';
+import { tambourineFull } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo, type PhotoCrop } from '../ui/Photo';
 
@@ -24,83 +24,94 @@ function Line({ children, i, className = '' }: { children: ReactNode; i: number;
 }
 
 /**
- * Photo parallax: drifts down to 16% of its height as the hero scrolls away. Transform only, one write per frame,
- * off for reduced motion and the lite tier.
+ * The photo, whole (item 3 of the master queue): her lifted face, her hand and the tambourine, all in view, never
+ * retouched. Large screens show a frame of the full file (12% to 92% across, all of its height) through object-fit
+ * and object-position alone; phones and tablets get a lighter file cropped 8% to 92% across and 6% to 96% down.
+ *
+ * The photographer's stamp sits at 39 to 61% across and 77 to 95% down the original, just below her wrist. A solid card
+ * with the meeting times covers exactly that corner, stepped down beside her wrist so it never covers her hand or the
+ * instrument. Its place in each frame is that box mapped into the frame's own percentages (.hero-card in index.css).
+ * The card and the photo share one box, so they can never drift apart: no parallax on this photo.
  */
-function useHeroParallax(section: RefObject<HTMLElement | null>, layer: RefObject<HTMLDivElement | null>) {
-  useEffect(() => {
-    const s = section.current;
-    const el = layer.current;
-    const root = document.documentElement;
-    if (!s || !el || root.classList.contains('tier-lite') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const progress = Math.min(Math.max(window.scrollY / s.offsetHeight, 0), 1);
-      el.style.transform = `translate3d(0, ${(progress * 16).toFixed(2)}%, 0)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [section, layer]);
-}
-
-/**
- * Phones and tablets: the part of the photo they show (her face and hands), cropped right of the tambourine so nothing
- * glints at the frame's edge, in a lighter file of its own. Large screens use the retouched full frame (tambourineHero).
- */
-const PHONE_CROP: PhotoCrop = { id: 'inwas-tambourine-phone', widths: [800, 1100, 1600], media: '(max-width: 1023px)', sizes: '100vw' };
+const PHONE_CROP: PhotoCrop = { id: 'inwas-tambourine-frame', widths: [800, 1100, 1600], media: '(max-width: 1023px)', sizes: '100vw' };
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const photo = useRef<HTMLDivElement>(null);
-  useHeroParallax(ref, photo);
-
   return (
-    <section ref={ref} id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
-      {/* The stage: the photo in its true colour with the words on its calm side. Nothing sits on her face or hands. */}
-      <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-13.5rem)] lg:bg-transparent">
-        {/* Phones and tablets: the photo on its own just below the header (nothing over her head), her face clear, the
-            words on ink below it. Large screens: the full frame behind the words, her face to the right of the headline. */}
-        <div aria-hidden="true" className="relative mt-16 h-[30svh] overflow-hidden bg-ink-950 sm:mt-20 sm:h-[44svh] lg:absolute lg:inset-0 lg:-z-20 lg:mt-0 lg:h-auto">
-          <div ref={photo} className="absolute inset-0 will-change-transform">
-            <Photo
-              photo={tambourineHero}
-              sizes="100vw"
-              priority
-              extraWidths={[1200]}
-              crop={PHONE_CROP}
-              decorative
-              style={{ objectPosition: undefined }}
-              className="h-full w-full object-cover object-[50%_0%] lg:h-[106%] lg:object-[0%_30%]"
-            />
+    <section id="top" aria-labelledby="hero-title" className="theme-photo relative isolate overflow-hidden">
+      {/* The stage: words on ink, the photo whole in its own frame beside them (below the header on phones). Nothing
+          sits on her face, her hands or the tambourine. */}
+      <div className="hero-stage relative isolate flex flex-col lg:min-h-[max(37rem,calc(100svh-13.5rem))]">
+        <div className="hero-frame relative mt-16 sm:mt-20 lg:absolute lg:right-0 lg:top-20 lg:mt-0">
+          <Photo
+            photo={tambourineFull}
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            priority
+            extraWidths={[1200]}
+            crop={PHONE_CROP}
+            decorative
+            style={{ objectPosition: undefined }}
+            className="absolute inset-0 h-full w-full object-cover object-[50%_0%] lg:object-[60%_0%]"
+          />
+          {/* Over the photographer's stamp. Phones and tablets: the times at a glance (the strip below is under the fold).
+              Large screens, where the strip is in view: where to find us, so nothing is said twice. */}
+          <div className="hero-card theme-dark">
+            <div className="hero-card-body">
+            <p aria-hidden="true" className="hero-card-times">
+              {SITE.meetings.map((m) => {
+                const [time, ampm] = formatTime(m.time).split(' ');
+                return (
+                  <span key={m.id} className="contents">
+                    <span className="hero-card-day">{m.day}s</span>
+                    <span className="numeral">{time}</span>
+                    <span className="hero-card-ampm">
+                      {ampm} {SITE.timezoneLabel}
+                    </span>
+                  </span>
+                );
+              })}
+            </p>
+            <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="hero-card-place group">
+              <span className="hero-card-name">
+                {SITE.venue.name.split(' ').slice(0, -1).join(' ')}{' '}
+                <span className="whitespace-nowrap">
+                  {SITE.venue.name.split(' ').slice(-1)}
+                  <ArrowUpRight className="ml-1 inline h-[0.8em] w-[0.8em] align-baseline text-accent transition-transform [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </span>
+              <span className="hero-card-where">Rayfield, Jos · West Africa Time (UTC+1)</span>
+              <span className="sr-only"> (directions, opens in a new tab)</span>
+            </a>
+            </div>
           </div>
-          <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-ink-900 to-transparent lg:hidden" />
+          {/* The card's edge, one fill line: the ledge beside her wrist, up, over, and down along her arm like a jug's lip */}
+          <svg aria-hidden="true" className="hero-card-edge" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="hero-edge" x1="0" x2="100" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#f8e4c6" stopOpacity="0.4" />
+                <stop offset="0.12" stopColor="#fbeedb" />
+                <stop offset="1" stopColor="#f8e4c6" stopOpacity="0.55" />
+              </linearGradient>
+            </defs>
+            <g className="hero-edge-under">
+              <polyline className="hero-edge-sm" points="0,19.53 15.15,19.53 15.15,0.4 28.03,0.4 42.23,14.42 100,14.42" />
+              <polyline className="hero-edge-lg" points="0,16.47 15.15,16.47 15.15,0.4 28.03,0.4 42.23,12.16 100,12.16" />
+            </g>
+            <polyline className="hero-edge-sm" points="0,19.53 15.15,19.53 15.15,0.4 28.03,0.4 42.23,14.42 100,14.42" />
+            <polyline className="hero-edge-lg" points="0,16.47 15.15,16.47 15.15,0.4 28.03,0.4 42.23,12.16 100,12.16" />
+          </svg>
         </div>
 
-        {/* Scrims, neutral ink and only where words sit: a short band under the header, and a soft pool behind the
-            words in the lower left. Her face and hands stay clean. */}
-        <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10 hidden lg:block" />
-        {/* Large screens: the photo eases into the strip of times below it rather than stopping at a hard edge */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 hidden h-28 bg-gradient-to-t from-[rgb(18_6_19/0.7)] to-transparent lg:block" />
-
-        <div className="container-x flex flex-1 flex-col justify-end pb-8 pt-3 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
+        <div className="container-x hero-words flex flex-1 flex-col justify-end pb-8 pt-8 sm:pb-10 sm:pt-7 lg:pb-9 lg:pt-28">
           <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
             <span>
               Jos, Nigeria
-              <span className="hidden sm:inline"> · {SITE.tagline}</span>
+              <span className="hidden sm:inline lg:hidden xl:inline"> · {SITE.tagline}</span>
             </span>
           </p>
 
           <h1
             id="hero-title"
-            className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] lg:text-[min(var(--text-step-7),12svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
+            className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] sm:text-[min(var(--text-step-7),8.5svh)] lg:text-[min(var(--text-step-7),11svh,15.6cqi)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
           >
             {/* The spaces between the lines keep the heading's text whole for screen readers, search and copy:
                 "New Wine School of the Spirit". Spaces between block lines are not drawn. */}
@@ -111,7 +122,7 @@ export function Hero() {
             </Line>
           </h1>
 
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-6 sm:mt-6 lg:mt-8">
             <div>
               {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
               <p className="hero-nudge max-w-xl" style={delay(0.5)}>
@@ -121,10 +132,6 @@ export function Hero() {
                 <span className="mt-4 block text-step-0 leading-relaxed text-fg sm:text-step-1">
                   Sundays we leap, Mondays we learn. In Jos or online, there is a seat for you.
                 </span>
-              </p>
-              {/* Phones: the times in one line, above the fold; the strip below gives them in full */}
-              <p aria-hidden="true" className="hero-fade mt-5 text-sm font-bold text-accent sm:hidden" style={delay(0.55)}>
-                {SITE.meetings.map((m) => `${m.day}s ${formatTime(m.time)}`).join(' · ')} {SITE.timezoneLabel}
               </p>
               <div id="hero-actions" className="hero-fade mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:items-center" style={delay(0.6)}>
                 <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-44">
@@ -142,10 +149,10 @@ export function Hero() {
       </div>
 
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
-      <div className="theme-dark relative border-t border-line">
+      <div className="hero-strip theme-dark relative">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5 lg:grid-cols-[2fr_1fr] lg:items-end lg:gap-10" style={delay(0.55)}>
-            <dl className="grid grid-cols-2 gap-6 sm:gap-12">
+          <div className="hero-fade grid gap-5" style={delay(0.55)}>
+            <dl className="grid grid-cols-2 gap-6 sm:gap-12 lg:max-w-[42rem]">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
                 const [hh, mm] = time.split(':');
@@ -169,7 +176,7 @@ export function Hero() {
                 );
               })}
             </dl>
-            <p className="text-sm leading-relaxed text-fg-muted lg:border-l lg:border-line lg:pb-1 lg:pl-10 lg:text-[0.9375rem]">
+            <p className="text-sm leading-relaxed text-fg-muted sm:hidden">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}
               </a>

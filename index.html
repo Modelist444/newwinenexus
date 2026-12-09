@@ -86,13 +86,14 @@
     <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Hero photo (the largest image): fetch it early at the right size. Phones and tablets get their own lighter crop. -->
+    <!-- Hero photo (the largest image): fetch it early at the right size. Phones and tablets get their own lighter crop.
+         The sizes match the hero <img> exactly (Hero.tsx), so it is never fetched twice. -->
     <link
       rel="preload"
       as="image"
       type="image/avif"
       media="(max-width: 1023px)"
-      imagesrcset="/images/photos/inwas-tambourine-phone-800.avif 800w, /images/photos/inwas-tambourine-phone-1100.avif 1100w, /images/photos/inwas-tambourine-phone-1600.avif 1600w"
+      imagesrcset="/images/photos/inwas-tambourine-frame-800.avif 800w, /images/photos/inwas-tambourine-frame-1100.avif 1100w, /images/photos/inwas-tambourine-frame-1600.avif 1600w"
       imagesizes="100vw"
       fetchpriority="high"
     />
@@ -101,8 +102,8 @@
       as="image"
       type="image/avif"
       media="(min-width: 1024px)"
-      imagesrcset="/images/photos/inwas-tambourine-hero-400.avif 400w, /images/photos/inwas-tambourine-hero-800.avif 800w, /images/photos/inwas-tambourine-hero-1200.avif 1200w, /images/photos/inwas-tambourine-hero-1600.avif 1600w, /images/photos/inwas-tambourine-hero-2400.avif 2400w"
-      imagesizes="100vw"
+      imagesrcset="/images/photos/inwas-tambourine-full-400.avif 400w, /images/photos/inwas-tambourine-full-800.avif 800w, /images/photos/inwas-tambourine-full-1200.avif 1200w, /images/photos/inwas-tambourine-full-1600.avif 1600w, /images/photos/inwas-tambourine-full-2400.avif 2400w"
+      imagesizes="(min-width: 1024px) 62vw, 100vw"
       fetchpriority="high"
     />
     <!-- The page is prerendered with scroll-reveal sections still at their hidden start state; without JavaScript, show them. -->

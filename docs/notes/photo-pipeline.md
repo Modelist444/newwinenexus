@@ -151,3 +151,15 @@ shortlist of five tested behind the real layout at 390 and 1440, and the choice:
 (`inwas-tambourine`), a woman singing with a tambourine, sharp, in natural light, with the calm blurred hall on
 the left for the headline. It was exported again from the original at the high-quality ladder within the 150 KB
 cap, with a 1200 px file for narrow phones (AVIF 80 KB, WebP 88 KB). No metadata is kept.
+
+## The whole tambourine (origin-v1, item 3, December 2026)
+
+The hero now shows the photo whole: her face, her hand and the tambourine, nothing retouched. Two files from the
+original: `inwas-tambourine-full` (all of it; 400 to 2400 px) for large screens, framed 12% to 92% across with
+object-position alone, and `inwas-tambourine-frame` (8% to 92% across, 6% to 96% down; 800 to 1600 px) for phones and
+tablets. The photographer's stamp sits at 39 to 61% across and 77 to 95% down the original, just under her wrist,
+and cannot be cropped away without cutting the tambourine. On the page it is covered by the hero's times card
+(Hero.tsx, `.hero-card` in index.css), which is solid ink, mapped to that box in each frame, and stepped down beside her
+wrist so it never covers her hand or the instrument (the very lowest edge of the wrist meets its top). The card and
+the photo share one box, so the photo has no parallax. The earlier retouched file and the phone crop that left out
+the tambourine are gone.

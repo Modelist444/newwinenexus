@@ -882,6 +882,219 @@ html.cv-off #main > section:not(#top) {
       linear-gradient(180deg, rgb(18 6 19 / 0.6) 0%, rgb(18 6 19 / 0) 18%);
   }
 }
+/* The hero (Hero.tsx). The stage is ink, with faint plum light behind the words and up to the photo's edge; the
+   photo's frame covers it wherever the two meet, so no colour ever falls on the photo. */
+.hero-stage {
+  background:
+    radial-gradient(60% 55% at 12% 78%, rgb(96 26 92 / 0.32), rgb(96 26 92 / 0) 70%),
+    var(--color-ink-900);
+}
+@media (min-width: 1024px) {
+  .hero-stage {
+    background:
+      radial-gradient(42% 60% at 18% 58%, rgb(96 26 92 / 0.34), rgb(96 26 92 / 0) 72%),
+      radial-gradient(30% 75% at 50% 60%, rgb(96 26 92 / 0.26), rgb(96 26 92 / 0) 75%),
+      var(--color-ink-900);
+  }
+}
+/* The photo's frame. Phones: the 8-92% by 6-96% crop at full width under the header. Tablets: the same, narrowed when
+   the screen is short so the invitation comes up with it. Large screens: the 12-92% frame of the full file on the
+   right, just below the header (if the words need more room, the ink runs on below it). Only its height or width is ever set, never both, so it keeps its
+   exact shape and the card stays exactly on the stamp. */
+.hero-frame {
+  aspect-ratio: 3268 / 2501;
+  overflow: hidden;
+  background: var(--color-ink-950);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-frame {
+    width: clamp(52%, (100svh - 41rem) * 3268 / 2501, 100% - 4rem);
+    margin-left: 2rem;
+  }
+}
+.hero-stage {
+  --frame-max: 54vw;
+  --frame-h: min(max(37rem, 100svh - 13.5rem) - 5rem, var(--frame-max) * 2779 / 3113);
+}
+@media (min-width: 1280px) {
+  .hero-stage {
+    --frame-max: 60vw;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-frame {
+    aspect-ratio: 3113 / 2779;
+    height: var(--frame-h);
+  }
+}
+/* The card over the stamp. In the original, the stamp is 39.2 to 61% across and 77.4 to 95% down, under her wrist and
+   arm. The card's outline, in the original's own terms: a ledge at 78.7% beside her wrist (to 47.2% across), up to 74.5%
+   over the curls of her hair (to 54%), then down along her forearm to 77.6% (at 61.5%), and level to the frame's
+   right edge. Mapped into each frame below; solid ink, so the stamp never shows. */
+.hero-card,
+.hero-card-edge {
+  position: absolute;
+  left: 37.14%;
+  top: 76.11%;
+  right: 0;
+  bottom: 0;
+}
+.hero-card {
+  --ledge: 19.53%;
+  --level: 14.42%;
+  clip-path: polygon(0 var(--ledge), 15.15% var(--ledge), 15.15% 0, 28.03% 0, 42.23% var(--level), 100% var(--level), 100% 100%, 0 100%);
+  background: var(--color-ink-900);
+}
+.hero-card-body {
+  position: absolute;
+  left: 15.15%;
+  right: 0;
+  top: var(--ledge);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem 0 0.75rem;
+}
+.hero-card-edge {
+  width: 62.86%;
+  height: 23.89%;
+  left: auto;
+  top: auto;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: url(#hero-edge);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.hero-card-edge polyline {
+  vector-effect: non-scaling-stroke;
+}
+/* A soft ink line under the champagne, so the edge still reads over her light curls */
+.hero-edge-under {
+  stroke: rgb(9 7 10 / 0.55);
+  stroke-width: 3px;
+}
+/* The strip's top rule: a fill line, lit toward the photo */
+.hero-strip::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-line, rgb(255 255 255 / 0.1)) 30%, rgb(248 228 198 / 0.55));
+}
+.hero-edge-lg {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hero-card,
+  .hero-card-edge {
+    left: 34%;
+    top: 74.5%;
+  }
+  .hero-card {
+    --ledge: 16.47%;
+    --level: 12.16%;
+  }
+  .hero-card-body {
+    padding: 0.5rem 1.25rem 0 1.25rem;
+  }
+  .hero-card-edge {
+    width: 66%;
+    height: 25.5%;
+  }
+  .hero-edge-sm {
+    display: none;
+  }
+  .hero-edge-lg {
+    display: inline;
+  }
+}
+/* Phones: the times on a grid, day labels right, numbers on one left edge, tabular figures */
+.hero-card-times {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  row-gap: 0.15rem;
+  color: var(--fg-strong);
+  line-height: 1;
+}
+.hero-card-day {
+  justify-self: end;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.hero-card-times .numeral {
+  font-size: clamp(1.125rem, 4.2vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+.hero-card-ampm {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+/* Large screens: where to find us (the strip under the hero, in view there, has the times) */
+.hero-card-place {
+  display: none;
+  padding-block: 0.25rem;
+  border-radius: 0.25rem;
+}
+/* Only when the strip's times are in view too (wide and tall enough); otherwise the card keeps the times */
+@media (min-width: 1024px) and (min-height: 820px) {
+  .hero-card-times {
+    display: none;
+  }
+  .hero-card-place {
+    display: block;
+  }
+}
+.hero-card-place:focus-visible {
+  outline: 2px solid var(--color-champagne-300);
+  outline-offset: 2px;
+}
+.hero-card-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(1.0625rem, 2.6vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+}
+.hero-card-where {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: max(0.875rem, 0.62vw);
+  line-height: 1.35;
+  color: var(--fg);
+}
+@media (min-width: 1024px) {
+  .hero-card-name {
+    font-size: clamp(1rem, 1.6vw, 2.25rem);
+  }
+  .hero-card-where {
+    margin-top: 0.3rem;
+    font-size: clamp(0.875rem, 0.85vw, 1.125rem);
+  }
+}
+/* Large screens: the words on the ink left of the frame, on the header's own left edge */
+@media (min-width: 1024px) {
+  .hero-words {
+    max-width: none;
+    margin: 0;
+    padding-left: calc(max(0px, (100% - 80rem) / 2) + 3rem);
+    padding-right: calc(var(--frame-h) * 3113 / 2779 + 3rem);
+    container-type: inline-size;
+  }
+}
+
 /* Brand around a photo, never on it: a champagne hairline at the very edge, and a deep plum glow behind */
 .frame {
   position: relative;

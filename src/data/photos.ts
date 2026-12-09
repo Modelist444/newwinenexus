@@ -602,15 +602,19 @@ export const tambourine: Photo = {
 };
 
 /**
- * The hero's own version of the tambourine photo for large screens: the tambourine and the hand holding it at the
- * bottom-left edge are retouched out (filled with the blurred hall), so nothing glints behind the words. The gallery
- * shows the untouched photo above. Phones and tablets use a plain crop instead (Hero.tsx, inwas-tambourine-phone).
+ * The hero (Hero.tsx): the whole frame of the tambourine photo, untouched, with the instrument, her hand and her face
+ * all in view. The photographer's stamp near the bottom is covered on the page by the hero's times card, never
+ * retouched out. Phones and tablets use a crop of it (inwas-tambourine-frame); see Hero.tsx for the geometry.
  */
-export const tambourineHero: Photo = {
+export const tambourineFull: Photo = {
   ...tambourine,
-  id: "inwas-tambourine-hero",
-  alt: "A woman worships with her face lifted and one hand raised",
+  id: "inwas-tambourine-full",
+  width: 2400,
+  height: 1714,
+  focal: [60, 0],
   use: "hero",
+  why: "Sound and joy, the whole moment: her lifted face, her hand and the tambourine.",
+  placeholder: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JaACdMoRwFf/gOf0lOzAnRQAA+IPbr47zaBFnhKk97KTh3d9LFE47wa9vvfUIuJWRF8YsD8dYKovzcnGrHsED0ioYqSWoIYYmtRoKpMZyohurm7S8NdQ9TFH+ooHQxLllx3KPsLp1q6vrvYvjhjqxEThqVqTrseiAAA==",
 };
 
 export const reachingOut: Photo = {
