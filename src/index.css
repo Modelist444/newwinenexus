@@ -714,8 +714,9 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .intro.intro-skip #intro {
   animation: intro-out 0.25s ease forwards;
 }
-/* The lighter opening (lite tier: Save-Data, a slow connection, a modest device): the mark fades in on a pool of
-   champagne light and the curtain lifts. No drawn ring, no filters, no scaling. Gone by 0.8 s. */
+/* The lighter opening (lite tier: Save-Data, a slow connection, a modest device): the still version of the full one.
+   The ring stands already drawn, holding its first level of light, with the mark inside it; it fades in and the
+   curtain lifts. Opacity only: no drawing, no rising light, no filters, no scaling. Gone by 0.8 s. */
 .intro-lite {
   --intro-offset: 0.45s;
 }
@@ -727,19 +728,26 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   animation-delay: 0.5s;
 }
 .intro-lite #intro svg {
-  display: none;
+  will-change: auto;
+  animation: fade-in 0.3s ease both;
 }
-.intro-lite #intro::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: min(36vmin, 260px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(254 218 182 / 0.3) 0%, rgb(254 218 182 / 0.1) 45%, transparent 70%);
-  animation: mark-in 0.4s var(--ease-out) both;
+.intro-lite #intro .ring {
+  animation: none;
+}
+.intro-lite #intro .intro-liquid {
+  transform: translateY(26px);
+  animation: none;
+}
+.intro-lite #intro .intro-glow {
+  filter: none;
 }
 .intro-lite #intro img {
-  animation: mark-in 0.35s var(--ease-out) 0.05s both;
+  animation: fade-in 0.3s ease 0.05s both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 /* Once it has played: hidden, not display: none. The curtain is fixed and already invisible (intro-out), and taking
    it out of the layout tree made the browser lay the whole page out again in the middle of the first visit. */
@@ -974,6 +982,23 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 }
 .hero-card-edge polyline {
   vector-effect: non-scaling-stroke;
+}
+/* The hand-off (docs/origin.md): as the opening's ring opens over the hero, its light runs on into the hero's own fill
+   lines, the card's edge and the strip, drawn in from the left. Full opening only; still everywhere else. */
+.intro:not(.intro-lite) .hero-card-edge {
+  animation: edge-draw 0.9s var(--ease-out) calc(var(--intro-offset, 0s) + 0.1s) both;
+}
+.intro:not(.intro-lite) .hero-strip::before {
+  transform-origin: left center;
+  animation: thread-draw 0.9s var(--ease-out) calc(var(--intro-offset, 0s) + 0.25s) both;
+}
+@keyframes edge-draw {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0 -4px 0);
+  }
 }
 /* A soft ink line under the champagne, so the edge still reads over her light curls */
 .hero-edge-under {

@@ -43,7 +43,9 @@ Be filled.") and the natural end of filling ("Poured out").
 ## Where it appears (and nowhere else)
 
 1. **The opening.** The ring is drawn, and liquid light rises inside it behind the mark; then the ring opens
-   over the hero. Gone by 1.25 s, skipped on any tap, key or scroll.
+   over the hero and its light runs on into the hero's fill lines (the eyebrow's thread, the card's edge and the
+   strip), drawn in from the left. Gone by 1.25 s, skipped on any tap, key or scroll. On the lite tier it is the
+   still version: the ring already drawn and holding its first level of light, faded in and out.
 2. **The reading gauge.** The ring around the logo in the header fills from the bottom as the page is read:
    empty at the top, full at the footer. On every screen size. It replaces the thread down the left edge.
 3. **The three movement marks.** Movement I opens About, movement II opens Gatherings, movement III opens the
@@ -59,7 +61,7 @@ Be filled.") and the natural end of filling ("Poured out").
 ## For everyone
 
 - **Reduced motion, Save-Data, slow connections, low memory or few cores** (the lite tier set in
-  index.html): no opening, no flowing pour, no fill animation. Every ring shows its level, still. The reading
+  index.html): no flowing pour, no fill animation; reduced motion has no opening, and the lite tier has the still one. Every ring shows its level, still. The reading
   gauge stays still on the lite tier.
 - **Without JavaScript**: every ring is drawn at its level in the prerendered page; the countdown ring shows the
   level as of the build.
