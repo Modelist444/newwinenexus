@@ -62,7 +62,7 @@ export function Hero() {
       <div className="relative isolate flex flex-col bg-ink-900 lg:min-h-[calc(100svh-10rem)] lg:bg-transparent">
         {/* Phones and tablets: the photo on its own at the top, her face clear, the words on ink below it.
             Large screens: the full frame behind the words, her face to the right of the headline. */}
-        <div aria-hidden="true" className="relative h-[36svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
+        <div aria-hidden="true" className="relative h-[33svh] overflow-hidden bg-ink-950 sm:h-[48svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
           <div ref={photo} className="absolute inset-0 will-change-transform">
             <Photo
               photo={tambourine}
@@ -83,7 +83,7 @@ export function Hero() {
             words in the lower left. Her face and hands stay clean. */}
         <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10 hidden lg:block" />
 
-        <div className="container-x flex flex-1 flex-col justify-end pb-6 pt-5 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
+        <div className="container-x flex flex-1 flex-col justify-end pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-5 sm:pb-10 sm:pt-10 lg:pb-10 lg:pt-28">
           <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
             <span>
               Jos, Nigeria
@@ -102,7 +102,7 @@ export function Hero() {
             </Line>
           </h1>
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <div>
               {/* Likely LCP element: slides up but stays opaque, so it counts as painted on the first frame */}
               <p className="hero-nudge max-w-xl" style={delay(0.5)}>
@@ -113,7 +113,11 @@ export function Hero() {
                   Sundays we leap, Mondays we learn. In Jos or online, there is a seat for you.
                 </span>
               </p>
-              <div className="hero-fade mt-7 grid grid-cols-2 gap-3 sm:flex sm:items-center" style={delay(0.6)}>
+              {/* Phones: the times in one line, above the fold; the strip below gives them in full */}
+              <p aria-hidden="true" className="hero-fade mt-5 text-sm font-bold text-accent sm:hidden" style={delay(0.55)}>
+                {SITE.meetings.map((m) => `${m.day}s ${formatTime(m.time)}`).join(' · ')} {SITE.timezoneLabel}
+              </p>
+              <div className="hero-fade mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:items-center" style={delay(0.6)}>
                 <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-primary px-4 sm:min-w-44">
                   Plan your visit
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -135,7 +139,7 @@ export function Hero() {
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
       <div className="theme-dark relative border-t border-line">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5 lg:grid-cols-[auto_auto] lg:items-center lg:justify-start lg:gap-20" style={delay(0.55)}>
+          <div className="hero-fade grid gap-5 lg:grid-cols-[2fr_1fr] lg:items-center lg:gap-10" style={delay(0.55)}>
             <dl className="grid grid-cols-2 gap-6 sm:gap-12">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');

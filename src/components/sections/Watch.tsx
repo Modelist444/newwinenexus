@@ -21,7 +21,7 @@ function LatestUploads() {
   if (!UPLOADS_PLAYLIST) return null;
   return (
     <div className="relative h-full overflow-hidden">
-      <div className="relative aspect-[4/3] h-full bg-ink-950 sm:aspect-video lg:aspect-auto lg:min-h-[26rem]">
+      <div className="relative aspect-square h-full bg-ink-950 sm:aspect-video lg:aspect-auto lg:min-h-[26rem]">
         {loaded ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/videoseries?list=${UPLOADS_PLAYLIST}&autoplay=1`}
@@ -41,13 +41,13 @@ function LatestUploads() {
           >
             <Photo
               photo={band}
-              focal={[50, 0]}
+              focal={[30, 0]}
               sizes="(min-width: 1024px) 56vw, 100vw"
               decorative
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[rgb(9_7_10/0.55)] to-transparent" />
-            <span className="absolute inset-x-0 top-0 flex flex-row-reverse items-center justify-end gap-4 p-5 sm:gap-6 sm:p-8">
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[rgb(12_4_13/0.85)] to-transparent" />
+            <span className="absolute inset-x-0 bottom-0 flex flex-row-reverse items-center justify-end gap-4 p-5 sm:gap-6 sm:p-8 lg:p-10">
               <span>
                 <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">YouTube</span>
                 <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
@@ -70,26 +70,22 @@ function Invitation({ empty }: { empty: boolean }) {
     <div className="flex h-full flex-col p-7 sm:p-10 lg:p-12">
       <p className="eyebrow">Watch</p>
       <h2 id="watch-title" className="mt-5 font-heading text-step-4 font-medium leading-[0.95] text-fg-strong">
-        Services and teachings online
+        {empty ? 'Join us live on YouTube' : 'Our YouTube channel'}
       </h2>
-      <p className="mb-10 mt-5 max-w-md text-fg">Can't be with us in person? Watch on our YouTube channel, wherever you are.</p>
-      <div className="border-t border-line pt-6 lg:mt-auto">
-        <h3 className="text-xl text-fg-strong sm:text-2xl">{empty ? 'Join us live on YouTube' : 'Our YouTube channel'}</h3>
-        <p className="mt-2 max-w-md text-fg-muted">
-          {empty
-            ? 'Subscribe to the channel to be there when we go live, and to watch our services and teachings any time.'
-            : 'Services, teachings and live streams.'}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
-            <Youtube className="h-4 w-4" aria-hidden="true" />
-            Subscribe on YouTube
-          </a>
-          <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-            <Facebook className="h-4 w-4" aria-hidden="true" />
-            Facebook
-          </a>
-        </div>
+      <p className="mt-4 font-heading text-xl font-medium text-champagne-300">Services and teachings online</p>
+      <p className="mt-5 max-w-md text-fg">Can't be with us in person? Watch on our YouTube channel, wherever you are.</p>
+      <p className="mt-3 max-w-md text-fg-muted">
+        {empty ? 'Subscribe to be there when we go live, and catch up whenever suits you.' : 'Services, teachings and live streams.'}
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-10">
+        <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+          <Youtube className="h-4 w-4" aria-hidden="true" />
+          Subscribe on YouTube
+        </a>
+        <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2 text-sm">
+          <Facebook className="h-4 w-4" aria-hidden="true" />
+          Also on Facebook
+        </a>
       </div>
     </div>
   );
@@ -115,7 +111,7 @@ function OnTheChannel() {
               <span>
                 <span className="block font-heading text-lg font-medium leading-tight text-fg-strong">{x.name}</span>
                 <span className="mt-0.5 block text-sm text-fg-muted">
-                  {x.when} · on YouTube<span className="sr-only"> (opens in a new tab)</span>
+                  {x.when}<span className="sr-only"> on YouTube (opens in a new tab)</span>
                 </span>
               </span>
             </a>

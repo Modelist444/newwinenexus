@@ -225,25 +225,35 @@ function useShareFlyer() {
 
 /** The mark for each special gathering, in the order of SPECIAL_GATHERINGS: champagne, plum, ink */
 const MARK = ['bg-champagne-400', 'bg-plum-3', 'bg-ink-900'];
+/** How a month holding that gathering is filled on the calendar (the monthly one is a line instead) */
+const FILL = ['', 'bg-plum-3 text-ivory-50', 'bg-ink-900 text-champagne-300'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /**
- * The year at a glance: twelve months, each marked with the special gatherings it holds. A picture of the list
- * below it (which carries the same facts in words), so it is hidden from screen readers.
+ * The year at a glance: twelve months. A gathering held every month runs as a line along the bottom; the others
+ * fill the months they fall in, with their names. A picture of the list below it (which carries the same facts in
+ * words), so it is hidden from screen readers.
  */
 function YearCalendar() {
+  const everyMonth = SPECIAL_GATHERINGS.findIndex((g) => g.months.length === 12);
   return (
-    <ol aria-hidden="true" className="mt-8 grid grid-cols-6 overflow-hidden rounded-card border border-line md:grid-cols-12">
-      {MONTHS.map((m, i) => (
-        <li key={m} className={`flex min-h-24 flex-col justify-between gap-3 p-3 sm:p-4 ${i % 6 ? 'border-l border-line' : ''} ${i >= 6 ? 'border-t border-line md:border-t-0' : ''} ${i === 6 ? 'md:border-l' : ''}`}>
-          <span className="font-heading text-lg font-medium text-fg-strong sm:text-xl">{m}</span>
-          <span className="flex flex-col gap-1.5">
-            {SPECIAL_GATHERINGS.map((g, j) =>
-              g.months.includes(i + 1) ? <span key={g.id} className={`block h-1.5 rounded-full ${MARK[j]} ${j === 0 ? 'w-1/2' : 'w-full'}`} /> : null,
+    <ol aria-hidden="true" className="mt-10 grid grid-cols-6 overflow-hidden rounded-card border border-line md:grid-cols-12">
+      {MONTHS.map((m, i) => {
+        const j = SPECIAL_GATHERINGS.findIndex((g, k) => k !== everyMonth && g.months.includes(i + 1));
+        const borders = `${i % 6 ? 'border-l border-line' : ''} ${i >= 6 ? 'border-t border-line md:border-t-0' : ''} ${i === 6 ? 'md:border-l' : ''}`;
+        return (
+          <li
+            key={m}
+            className={`relative flex min-h-28 flex-col justify-between gap-2 p-2.5 pb-6 sm:min-h-32 sm:p-4 sm:pb-7 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
+          >
+            <span className="font-heading text-lg font-medium sm:text-xl">{m}</span>
+            {j >= 0 && (
+              <span className="text-[0.6875rem] font-bold leading-tight sm:text-sm">{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
             )}
-          </span>
-        </li>
-      ))}
+            {everyMonth >= 0 && <span className={`absolute inset-x-0 bottom-2.5 h-1 ${MARK[everyMonth]}`} />}
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -372,9 +382,9 @@ export function Gatherings() {
         </Reveal>
 
         {/* Special gatherings: the year as a calendar, then the gatherings themselves, keyed to its marks */}
-        <div className="mt-20 md:mt-28">
+        <div className="mt-28 md:mt-36">
           <Reveal>
-            <h3 className="text-3xl sm:text-4xl">
+            <h3 className="text-4xl sm:text-6xl">
               Special gatherings
             </h3>
             <p className="mt-2 text-fg-muted">Held at {SITE.venue.name}.</p>

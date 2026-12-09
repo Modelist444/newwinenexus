@@ -9,6 +9,8 @@ export interface SpecialGathering {
   when: string;
   /** The same, as months of the year (1 = January), for the year calendar. Must agree with `when`. */
   months: number[];
+  /** Optional short name for the year calendar, where space is tight */
+  short?: string;
   description: string;
 }
 
@@ -32,6 +34,7 @@ export const SPECIAL_GATHERINGS: SpecialGathering[] = [
     title: 'International New Wine Apostolic Summit (I-NWAS)',
     when: 'Every August',
     months: [8],
+    short: 'I-NWAS',
     description: 'Our yearly summit, bringing together ministers and believers from Nigeria and beyond.',
   },
 ];

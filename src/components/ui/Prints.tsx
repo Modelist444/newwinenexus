@@ -178,9 +178,9 @@ export function Prints({
         </button>
       </div>
       {n > 1 && (
-        <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="mt-10 flex items-center justify-between gap-4">
           <p className="text-sm text-fg">
-            Swipe or drag to see the next photo, or press it to open the story.
+            Swipe or drag to see the next photo.
           </p>
           <button
             type="button"

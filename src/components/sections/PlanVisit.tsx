@@ -1,18 +1,18 @@
-import { ArrowUpRight, Navigation, Phone, Youtube } from 'lucide-react';
+import { ArrowUpRight, Clock, MapPin, Navigation, Phone, Youtube, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { fullHall } from '../../data/photos';
 import { SITE, formatTime, telHref } from '../../data/site';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 
-/** One step of the first-visit path: a big numeral, a short title, plain words. */
-function Step({ n, title, children, delay = 0 }: { n: string; title: string; children: ReactNode; delay?: number }) {
+/** One part of the first visit: an icon in a ring, a short title, plain words. */
+function Step({ icon: Icon, title, children, delay = 0 }: { icon: LucideIcon; title: string; children: ReactNode; delay?: number }) {
   return (
     <Reveal as="li" delay={delay} className="border-t border-line-strong pt-6">
-      <p className="numeral text-4xl text-accent" aria-hidden="true">
-        {n}
-      </p>
-      <h3 className="mt-4 text-2xl sm:text-[1.75rem]">{title}</h3>
+      <span className="grid h-12 w-12 place-items-center rounded-full border border-champagne-300/40 text-accent" aria-hidden="true">
+        <Icon className="h-5 w-5" />
+      </span>
+      <h3 className="mt-5 text-2xl sm:text-[1.75rem]">{title}</h3>
       <div className="mt-3 space-y-3 text-fg">{children}</div>
     </Reveal>
   );
@@ -61,7 +61,7 @@ export function PlanVisit() {
           </p>
         </Reveal>
         <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-3 lg:mt-20">
-          <Step n="01" title="Where">
+          <Step icon={MapPin} title="Where">
               <p>
                 <strong className="font-bold text-fg-strong">{SITE.venue.name}</strong>
                 <br />
@@ -72,19 +72,26 @@ export function PlanVisit() {
                 Get directions
               </a>
           </Step>
-          <Step n="02" delay={0.08} title="When">
-              <ul className="space-y-3">
-                {SITE.meetings.map((m) => (
-                  <li key={m.id}>
-                    <span className="block font-bold text-fg-strong">
-                      {m.day}s, {formatTime(m.time)} {SITE.timezoneLabel}
-                    </span>
-                    {m.name}
-                  </li>
-                ))}
+          <Step icon={Clock} delay={0.08} title="When">
+              <ul className="space-y-5">
+                {SITE.meetings.map((m) => {
+                  const [time, ampm] = formatTime(m.time).split(' ');
+                  return (
+                    <li key={m.id}>
+                      <span className="block text-xs font-bold uppercase tracking-[0.16em] text-accent">{m.day}s</span>
+                      <span className="mt-1 block text-fg-strong">
+                        <span className="numeral text-5xl">{time}</span>
+                        <span className="ml-1.5 text-sm font-bold text-fg-muted">
+                          {ampm} {SITE.timezoneLabel}
+                        </span>
+                      </span>
+                      <span className="mt-1 block">{m.name}</span>
+                    </li>
+                  );
+                })}
               </ul>
           </Step>
-          <Step n="03" delay={0.16} title="Can't come yet?">
+          <Step icon={Youtube} delay={0.16} title="Can't come yet?">
               <p>Join us online and get to know us from home.</p>
               <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
