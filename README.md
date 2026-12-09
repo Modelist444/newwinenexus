@@ -44,6 +44,8 @@ Don't change the deploy workflow, `public/CNAME` or `public/404.html` unless you
 
 ## Editing content
 
+A plain guide for non-developers, covering every content file, previewing and shipping: [docs/EDITING.md](docs/EDITING.md).
+
 Most changes are text edits in `src/data/`:
 
 | What | Where |
@@ -60,17 +62,17 @@ Things that switch themselves on when you fill them in (in `src/data/site.ts`):
 - `forms.web3formsAccessKey`: a free key from https://web3forms.com. Until it is set the prayer
   form offers "Email us" instead of sending.
 
-If meeting times, the venue or links change, also update `index.html`: the page description, the
-share tags and the JSON-LD block repeat them so search engines and link previews see them without
-running JavaScript. The share image is `public/og-image.jpg` (1200×630).
+If meeting times, the venue or links change, also update `index.html`: the page description and the
+share tags repeat them so link previews see them without running JavaScript. The structured data
+(JSON-LD) is written by the build from the site's own data (`src/lib/structuredData.ts`). The share image is `public/og-image.jpg` (1200×630).
 
 ### Teachings (Watch section)
 
 Teachings live in `src/data/sermons.ts` (typed: id, title, speaker, date, series, scripture,
 type video/audio/text, youtubeId, audioUrl, thumbnail, description, source). While the list is
-empty the page shows "New teachings are coming", the YouTube channel and a click-to-load player
-for the latest uploads. As soon as there is at least one teaching, a searchable list with a
-series filter appears on its own.
+empty the page invites people to join live and subscribe, with a click-to-load player for the
+channel's latest uploads. As soon as there is a teaching, the newest video is shown large at the
+top, and a searchable list with a series filter appears on its own.
 
 Two import scripts fill `src/data/sermons.imported.json`. They only run when you run them:
 

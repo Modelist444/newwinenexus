@@ -55,12 +55,15 @@ async function trim(cache, max) {
 
 async function page(event) {
   const cache = await caches.open(PAGES);
+  // Each page is kept under its own path (the home page under "/"), so another page never replaces the home page
+  const path = new URL(event.request.url).pathname;
+  const key = path === '/index.html' ? '/' : path;
   try {
     const response = (await event.preloadResponse) || (await fetch(event.request));
-    if (response.ok && response.type === 'basic') cache.put('/', response.clone());
+    if (response.ok && response.type === 'basic') cache.put(key, response.clone());
     return response;
   } catch (error) {
-    return (await cache.match('/')) || Response.error();
+    return (await cache.match(key)) || (await cache.match('/')) || Response.error();
   }
 }
 

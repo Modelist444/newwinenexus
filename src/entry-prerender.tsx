@@ -1,4 +1,7 @@
 import { prerender } from 'react-dom/static';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Privacy, PRIVACY_META } from './pages/Privacy';
+import { Accessibility, ACCESSIBILITY_META } from './pages/Accessibility';
 import { Root } from './Root.tsx';
 import { SITE } from './data/site';
 import * as photos from './data/photos';
@@ -25,6 +28,14 @@ export function structuredDataTags(): string {
   return structuredData(new Date())
     .map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`)
     .join('');
+}
+
+/** Build-time only: the site's plain pages (no JavaScript), written to dist/<path>/index.html by the build. */
+export function pages(): { path: string; title: string; description: string; body: string }[] {
+  return [
+    { ...PRIVACY_META, body: renderToStaticMarkup(<Privacy />) },
+    { ...ACCESSIBILITY_META, body: renderToStaticMarkup(<Accessibility />) },
+  ];
 }
 
 /** Build-time only: dist/sw.js, on or off by SITE.offline (the kill switch). */

@@ -1,13 +1,31 @@
 import { Facebook, Mail, MapPin, MessageCircle, Youtube } from 'lucide-react';
 import { SITE, formatTime, whatsappLink } from '../../data/site';
 import { onAnchorClick } from '../../lib/scroll';
+import { siteMap } from '../../data/nav';
+import { SHOWN_LEADERS } from '../../data/leadership';
+import { BELIEFS } from '../../data/beliefs';
+import { ANSWERED_FAQ } from '../../data/faq';
+import { SHOWN_TESTIMONIES } from '../../data/testimonies';
 import { LogoMark } from '../ui/Logo';
 
 const linkClass = 'inline-flex min-h-11 items-center gap-2 text-fg transition-colors hover:text-fg-strong';
 
-export function SiteFooter() {
+const MAP = siteMap({
+  leadership: SHOWN_LEADERS.length > 0,
+  beliefs: BELIEFS.length > 0,
+  faq: ANSWERED_FAQ.length > 0,
+  testimonies: SHOWN_TESTIMONIES.length > 0,
+});
+
+/**
+ * The footer, on the home page and on the other pages (privacy, accessibility). There, `home` is "/", so links to the
+ * home page's sections lead back to it, and the current page is marked in the site map.
+ */
+export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: string } = {}) {
   const whatsapp = whatsappLink();
   const year = new Date().getFullYear();
+  const onHome = home === '';
+  const anchor = onHome ? onAnchorClick : undefined;
 
   return (
     <footer className="theme-dark relative overflow-hidden pb-28 pt-20 lg:pb-12">
@@ -20,11 +38,16 @@ export function SiteFooter() {
             <br />
             School of the <em className="font-serif font-normal italic tracking-[-0.01em] text-champagne-300">Spirit</em>
           </p>
-          <div className="flex items-center gap-4">
-            <span className="rounded-full shadow-[0_0_40px_6px_rgb(254_218_182/0.18)]">
-              <LogoMark size={96} />
+          <div className="flex items-center gap-5">
+            <span className="shrink-0 rounded-full shadow-[0_0_40px_6px_rgb(254_218_182/0.18)]">
+              <LogoMark size={88} />
             </span>
-            <p className="eyebrow whitespace-nowrap">{SITE.tagline}</p>
+            {/* One word per line: "Faith / Prophecy / Miracles", never a stray dot at a line end */}
+            <ul className="text-sm font-bold uppercase leading-relaxed tracking-[0.18em] text-accent">
+              {SITE.tagline.split('·').map((w) => (
+                <li key={w}>{w.trim()}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -90,17 +113,45 @@ export function SiteFooter() {
           <div>
             <h2 className="text-lg">Give</h2>
             <p className="mt-4 text-fg-muted">Support the work of the ministry in Jos and beyond.</p>
-            <a href="#give" onClick={onAnchorClick} className="btn btn-primary mt-5">
+            <a href={`${home}#give`} onClick={anchor} className="btn btn-primary mt-5">
               Ways to give
             </a>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-line pt-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* Site map: every part of the home page, and the site's other pages */}
+        <nav aria-label="Site map" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <h2 className="text-lg">{onHome ? 'On this page' : 'On the home page'}</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-4">
+              {MAP.sections.map((s) => (
+                <li key={s.id}>
+                  <a href={`${home}#${s.id}`} onClick={anchor} className={linkClass}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-lg">About this site</h2>
+            <ul className="mt-3">
+              {MAP.pages.map((p) => (
+                <li key={p.href}>
+                  <a href={p.href} aria-current={current === p.href ? 'page' : undefined} className={`${linkClass} aria-[current=page]:font-bold aria-[current=page]:text-fg-strong`}>
+                    {p.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <span suppressHydrationWarning>{year}</span> {SITE.name}. Jos, Plateau State, Nigeria.
           </p>
-          <a href="#top" onClick={onAnchorClick} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong">
+          <a href="#top" onClick={anchor} className="inline-flex min-h-11 items-center self-start font-bold text-fg hover:text-fg-strong">
             Back to top
           </a>
         </div>

@@ -21,7 +21,7 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags, pages } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
 // 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
@@ -53,6 +53,54 @@ html = html.replace(
 );
 
 fs.writeFileSync(indexPath, html);
+
+// 4b. The plain pages (privacy, accessibility): static HTML with the same inlined stylesheet, no JavaScript
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const sitemapUrls = [];
+for (const p of pages()) {
+  const dir = path.join(dist, p.path);
+  fs.mkdirSync(dir, { recursive: true });
+  const url = `https://newwinenexus.com${p.path}`;
+  fs.writeFileSync(
+    path.join(dir, 'index.html'),
+    `<!doctype html>
+<html lang="en" style="background-color: #0d0512; color-scheme: dark;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#120613" />
+    <title>${esc(p.title)}</title>
+    <meta name="description" content="${esc(p.description)}" />
+    <link rel="canonical" href="${url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="${esc(p.title)}" />
+    <meta property="og:description" content="${esc(p.description)}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="https://newwinenexus.com/og-image.jpg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <style>${css}</style>
+  </head>
+  <body>${p.body}</body>
+</html>
+`,
+  );
+  sitemapUrls.push(url);
+}
+// The sitemap: the home page and the plain pages
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['https://newwinenexus.com/', ...sitemapUrls].map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+);
 
 // 5. The service worker
 const version = crypto.createHash('sha256').update(html).digest('hex').slice(0, 10);
