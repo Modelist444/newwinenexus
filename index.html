@@ -115,14 +115,7 @@
   <body>
     <!-- The opening (styles in index.css, played only when the head script sets .intro): the logo's ring drawn in light -->
     <div id="intro" style="display: none" aria-hidden="true">
-      <svg viewBox="0 0 120 120" width="148" height="148">
-        <defs>
-          <clipPath id="intro-cup"><circle cx="60" cy="60" r="53" /></clipPath>
-          <linearGradient id="intro-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c995" stop-opacity=".5" /><stop offset=".55" stop-color="#c79be6" stop-opacity=".34" /><stop offset="1" stop-color="#9a6cc8" stop-opacity=".3" /></linearGradient><linearGradient id="intro-lead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3c0" stop-opacity="0" /><stop offset=".6" stop-color="#fbe3c0" stop-opacity=".3" /><stop offset="1" stop-color="#fbe3c0" stop-opacity=".15" /></linearGradient>
-        </defs>
-        <g clip-path="url(#intro-cup)"><g class="intro-liquid"><rect class="intro-glow" x="-4" y="-12" width="128" height="20" fill="url(#intro-lead)" /><path d="M-4 0H124V130H-4Z" fill="url(#intro-light)" /></g></g>
-        <circle class="ring" cx="60" cy="60" r="57" />
-      </svg>
+      <svg viewBox="0 0 120 120" width="148" height="148"><circle cx="60" cy="60" r="57" pathLength="1" /></svg>
       <img src="/brand/logo-mark-192.webp" width="104" height="104" alt="" />
     </div>
     <div id="root"></div>

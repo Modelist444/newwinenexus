@@ -10,7 +10,6 @@ import { LogoMark } from '../ui/Logo';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
-import { ActMark } from '../ui/Vessel';
 
 const GROUPS: { id: GivingAccount['group']; title: string; intro: string }[] = [
   { id: 'naira', title: 'Naira', intro: 'For transfers within Nigeria.' },
@@ -215,11 +214,7 @@ export function Give() {
   const wireCurrencies = wires.map((a) => a.id.slice(-3).toUpperCase()).join('/');
 
   return (
-    <section id="give" aria-labelledby="give-title" className="theme-paper section-y has-act scroll-mt-16">
-      {/* Movement III of the page (docs/origin.md): full, running over; giving is the pouring out */}
-      <div className="container-x act-band">
-        <ActMark n="III" words="Poured out." level={1} spill />
-      </div>
+    <section id="give" aria-labelledby="give-title" className="theme-paper section-y scroll-mt-16">
       {/* Phones: heading, then the accounts straight away, then the safety note, then every account.
           Large screens: the words in a sticky column on the left, the accounts on the right. */}
       <div className="container-x flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-x-20 lg:gap-y-0">
@@ -228,6 +223,7 @@ export function Give() {
             <SectionHeading
               id="give-title"
               medium
+              eyebrow="Give"
               title={
                 <>
                   Support the <em>ministry</em>

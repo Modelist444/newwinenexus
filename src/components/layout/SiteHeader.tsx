@@ -91,21 +91,7 @@ export function SiteHeader() {
             onClick={(e) => onAnchorClick(e, () => setMenuOpen(false))}
             className="flex min-h-11 items-center gap-3 rounded-full pr-2"
           >
-            {/* The reading gauge (docs/origin.md): the logo's ring fills from the bottom as the page is read. Drawn
-                empty here; ui/Pour.tsx moves the level. */}
-            <span className="relative grid shrink-0 place-items-center">
-              <LogoMark size={40} />
-              <svg aria-hidden="true" viewBox="0 0 100 100" className="read-gauge pointer-events-none absolute -inset-[5px] h-[50px] w-[50px] overflow-visible">
-                <defs>
-                  <clipPath id="read-gauge-clip">
-                    <rect id="read-gauge-level" x="-4" y="-4" width="108" height="108" style={{ transform: 'translateY(108px)' }} />
-                  </clipPath>
-                </defs>
-                <circle cx="50" cy="50" r="48" className="read-gauge-wall" />
-                <circle cx="50" cy="50" r="44.5" className="read-gauge-liquid" clipPath="url(#read-gauge-clip)" />
-                <circle cx="50" cy="50" r="48" className="read-gauge-lit" clipPath="url(#read-gauge-clip)" />
-              </svg>
-            </span>
+            <LogoMark size={40} />
             <span className="font-heading font-medium text-ivory-50 leading-tight tracking-normal [word-spacing:0.08em] text-base sm:text-lg">
               {/* Phones: the full name, on two short lines */}
               <span className="block text-[0.9375rem] leading-[1.08] sm:hidden">
