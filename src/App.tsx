@@ -1,12 +1,14 @@
 import { lazy, Suspense } from 'react';
 import { SiteHeader } from './components/layout/SiteHeader';
-import { SiteFooter } from './components/layout/SiteFooter';
 import { Hero } from './components/sections/Hero';
 import { MobileActionBar } from './components/layout/MobileActionBar';
 
 // Sections below the hero: a separate chunk. The build prerenders them into the HTML,
 // so they are visible straight away and hydrate once this chunk arrives.
 const BelowFold = lazy(() => import('./BelowFold'));
+// The footer too (with the content files its site map reads): it is prerendered like the rest, and the first
+// script stays as small as the hero needs
+const SiteFooter = lazy(() => import('./components/layout/SiteFooter').then((m) => ({ default: m.SiteFooter })));
 
 export default function App() {
   return (
@@ -23,7 +25,9 @@ export default function App() {
         </Suspense>
       </main>
 
-      <SiteFooter />
+      <Suspense fallback={null}>
+        <SiteFooter />
+      </Suspense>
       <MobileActionBar />
     </div>
   );

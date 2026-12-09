@@ -45,10 +45,10 @@ function DeferredMap() {
     };
   }, []);
   return (
-    <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[28rem]">
+    <div ref={box} className="relative h-80 w-full overflow-hidden bg-ink-900 lg:h-full lg:min-h-[20rem]">
       {/* Shown until the map has loaded (or if it never does): the hall itself, clean (the address is beside it),
           never an empty box */}
-      <Photo photo={hallFromBack} sizes="(min-width: 1024px) 55vw, 100vw" decorative className="absolute inset-0 h-full w-full object-cover" />
+      <Photo photo={hallFromBack} sizes="(min-width: 1024px) 55vw, 100vw" decorative blur={false} className="absolute inset-0 h-full w-full object-cover" />
       {show && (
         <iframe
           src={MAP_EMBED}
@@ -75,7 +75,7 @@ export function Visit() {
             eyebrow="Visit and contact"
             title={
               <>
-                Come and see us
+                Come and <em>see</em> us
               </>
             }
           >

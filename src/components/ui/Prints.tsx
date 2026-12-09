@@ -11,8 +11,8 @@ const FLICK = 70;
 /** Where each print in the pile rests, from the top one down: turned a little, offset a little */
 const REST = [
   { x: 0, y: 0, r: 0 },
-  { x: -2.5, y: 2, r: -3.5 },
-  { x: 3, y: 3.5, r: 3 },
+  { x: 0, y: 2.2, r: 0 },
+  { x: 0, y: 4.4, r: 0 },
 ];
 
 const calm = () =>
@@ -140,7 +140,7 @@ export function Prints({
               {/* Only the prints that can be seen load their photo */}
               {depth < REST.length && (
                 <>
-                  <Photo photo={p} sizes={sizes} decorative className="h-full w-full object-cover" />
+                  <Photo photo={p} sizes={sizes} decorative blur={false} className="h-full w-full object-cover" />
                   <span className="scrim-b absolute inset-x-0 bottom-0 h-3/5" />
                 </>
               )}

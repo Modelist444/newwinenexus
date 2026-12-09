@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, MapPin, Navigation, Phone, Youtube, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Navigation, Phone, Youtube } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { singingTogether } from '../../data/photos';
 import { SITE, formatTime, telHref } from '../../data/site';
@@ -7,14 +7,14 @@ import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 
 /** One part of the first visit, as a row: an icon in a ring, then a short title and plain words. */
-function Step({ icon: Icon, title, children, delay = 0 }: { icon: LucideIcon; title: string; children: ReactNode; delay?: number }) {
+function Step({ n, title, children, delay = 0 }: { n: number; title: string; children: ReactNode; delay?: number }) {
   return (
     <Reveal as="li" delay={delay} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-5 border-t border-line-strong py-6 first:border-t-0 first:pt-0 sm:gap-x-6">
-      <span className="grid h-12 w-12 place-items-center rounded-full border border-champagne-300/40 text-accent" aria-hidden="true">
-        <Icon className="h-5 w-5" />
+      <span className="numeral pt-1 text-3xl text-accent" aria-hidden="true">
+        {String(n).padStart(2, '0')}
       </span>
       <div>
-        <h3 className="pt-2 text-2xl">{title}</h3>
+        <h3 className="text-2xl">{title}</h3>
         <div className="mt-3 space-y-3 text-fg">{children}</div>
       </div>
     </Reveal>
@@ -40,7 +40,7 @@ export function PlanVisit() {
           </p>
         </Reveal>
         <ol className="lg:pt-4">
-          <Step icon={MapPin} title="Where">
+          <Step n={1} title="Where">
               <p>
                 <strong className="font-bold text-fg-strong">{SITE.venue.name}</strong>{' '}
                 <br />
@@ -51,7 +51,7 @@ export function PlanVisit() {
                 Get directions
               </a>
           </Step>
-          <Step icon={Clock} delay={0.08} title="When">
+          <Step n={2} delay={0.08} title="When">
               {/* The times in one line; the full detail and the countdown are in Gatherings */}
               <p>
                 {SITE.meetings.map((m, i) => (
@@ -68,7 +68,7 @@ export function PlanVisit() {
                 See the next gathering
               </a>
           </Step>
-          <Step icon={Youtube} delay={0.16} title="Can't come yet?">
+          <Step n={3} delay={0.16} title="Can't come yet?">
               <p>Join us online and get to know us from home.</p>
               <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2">
                 <Youtube className="h-4 w-4" aria-hidden="true" />
@@ -82,6 +82,7 @@ export function PlanVisit() {
       {/* People singing together, edge to edge: what a first visit feels like. Nothing on it but a hairline of light. */}
       <div className="relative mt-12 aspect-square overflow-hidden sm:aspect-[16/9] lg:mt-16 lg:aspect-[21/9]">
         <Photo
+              blur={false}
           photo={singingTogether}
           sizes="(max-width: 639px) 150vw, 100vw"
           decorative

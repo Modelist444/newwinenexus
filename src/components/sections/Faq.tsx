@@ -1,5 +1,6 @@
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone, Plus } from 'lucide-react';
 import { ANSWERED_FAQ } from '../../data/faq';
+import { SITE, telHref } from '../../data/site';
 import { onAnchorClick } from '../../lib/scroll';
 import { Reveal } from '../ui/Reveal';
 
@@ -21,6 +22,20 @@ export function Faq() {
             Before you <em>come</em>
           </h2>
           <p className="lede mt-6">A few things worth knowing before your first visit. Something else on your mind? Call or write to us; we are glad to help.</p>
+          <ul className="mt-6 space-y-1">
+            <li>
+              <a href={telHref(SITE.phones[0].number)} className="link-quiet inline-flex min-h-11 items-center gap-2.5 font-bold">
+                <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                {SITE.phones[0].number}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.emails.primary}`} className="link-quiet inline-flex min-h-11 items-center gap-2.5 font-bold break-all">
+                <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                {SITE.emails.primary}
+              </a>
+            </li>
+          </ul>
         </Reveal>
 
         <div className="space-y-14">

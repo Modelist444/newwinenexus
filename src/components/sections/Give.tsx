@@ -182,7 +182,7 @@ function AccountName() {
       <Pour on={pour} />
       <p className="relative text-sm text-fg-muted">Account name (the same for every account)</p>
       <div className="relative mt-1 flex items-end justify-between gap-3">
-        <p className="min-w-0 pr-2 font-heading text-base font-medium leading-tight text-fg-strong sm:pr-4 sm:text-2xl lg:text-lg xl:text-xl">{ACCOUNT_NAME}</p>
+        <p className="min-w-0 pr-2 font-heading text-base font-medium leading-tight text-fg-strong tracking-[0.02em] sm:pr-4 sm:text-2xl lg:text-lg xl:text-xl">{ACCOUNT_NAME}</p>
         <CopyButton copied={copied} onCopy={copy} label="Account name" />
       </div>
     </div>
@@ -226,7 +226,7 @@ export function Give() {
               eyebrow="Give"
               title={
                 <>
-                  Support the ministry
+                  Support the <em>ministry</em>
                 </>
               }
             >
@@ -262,7 +262,7 @@ export function Give() {
           <Reveal className="order-2">
             <fieldset>
               <legend className="text-sm font-bold uppercase tracking-[0.14em] text-fg-muted">Giving from</legend>
-              <div className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:mt-3 sm:px-0 sm:py-0">
+              <div className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:mt-3 sm:px-0 sm:py-0">
                 {REGIONS.map((r) => (
                   <label key={r.id} className="shrink-0 cursor-pointer">
                     <input
@@ -333,6 +333,7 @@ export function Give() {
           <article aria-labelledby="partner-title" className="theme-plum grid overflow-hidden rounded-card shadow-[var(--shadow-e3)] lg:grid-cols-[1.1fr_1fr]">
             <div className="relative min-h-60">
               <Photo
+              blur={false}
                 photo={seatedInTheHall}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 className="absolute inset-0 h-full w-full object-cover"

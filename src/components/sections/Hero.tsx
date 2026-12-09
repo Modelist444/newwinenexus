@@ -177,7 +177,7 @@ export function Hero() {
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}
               </a>
-              <span className="whitespace-nowrap max-lg:before:content-['_·_'] lg:mt-1 lg:block">{SITE.timezoneLabel} is UTC+1</span>
+              <span className="whitespace-nowrap max-lg:before:content-['_·_'] lg:mt-1 lg:block">West Africa Time (UTC+1)</span>
             </p>
           </div>
         </div>

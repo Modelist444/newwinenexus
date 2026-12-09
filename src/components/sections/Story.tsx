@@ -28,7 +28,7 @@ const CHAPTERS: Chapter[] = [
     label: 'Who we are',
     title: (
       <>
-        A home in Jos for the things of the Spirit
+        A home in Jos for the things of the <em>Spirit</em>
       </>
     ),
     photo: joyfulWorshippers,
@@ -45,7 +45,7 @@ const CHAPTERS: Chapter[] = [
     label: 'What we do',
     title: (
       <>
-        A church family, and a school of the Spirit
+        A church <em>family</em>, and a school of the Spirit
       </>
     ),
     photo: graduatesLookingUp,
@@ -76,7 +76,7 @@ const CHAPTERS: Chapter[] = [
     label: 'Why it matters',
     title: (
       <>
-        Here, we expect God to move
+        Here, we expect God to <em>move</em>
       </>
     ),
     photo: kneelingPrayer,
@@ -182,7 +182,7 @@ export function Story() {
             <div ref={drift} className="absolute inset-0 scale-110 will-change-transform">
               {CHAPTERS.map((c, i) => (
                 <div key={c.n} aria-hidden="true" className={`story-photo absolute inset-0 ${i === active ? 'is-active' : ''}`}>
-                  <Photo photo={c.photo} sizes="165vh" decorative focal={c.pinFocal} className="h-full w-full object-cover" />
+                  <Photo photo={c.photo} sizes="165vh" decorative focal={c.pinFocal} blur={i === 0} className="h-full w-full object-cover" />
                 </div>
               ))}
             </div>
@@ -226,7 +226,7 @@ export function Story() {
               }}
               data-i={i}
               aria-labelledby={`story-${c.n}`}
-              className="relative flex flex-col lg:min-h-[68svh] lg:justify-center lg:py-[7svh]"
+              className="relative flex flex-col lg:min-h-[58svh] lg:justify-center lg:py-[6svh]"
             >
               {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
               <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">
@@ -237,7 +237,7 @@ export function Story() {
               </span>
               {/* Small screens: the chapter's own photo */}
               <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:hidden">
-                <Photo photo={c.photo} sizes="100vw" className="h-full w-full object-cover" />
+                <Photo photo={c.photo} sizes="100vw" blur={i === 0} className="h-full w-full object-cover" />
               </div>
 
               <div className="relative px-7 pb-14 pt-2 sm:px-10 lg:px-16 lg:pb-0 xl:px-24">

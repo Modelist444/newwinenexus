@@ -40,6 +40,7 @@ function LatestUploads() {
             className="theme-dark group absolute inset-0 block text-left"
           >
             <Photo
+              blur={false}
               photo={band}
               focal={[30, 0]}
               sizes="(min-width: 1024px) 56vw, 100vw"
@@ -47,12 +48,8 @@ function LatestUploads() {
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
             {/* The words and the play mark sit on the dark curtain above the band, on a soft shade; the players stay clear */}
-            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-[rgb(12_4_13/0.8)] to-transparent" />
-            <span className="absolute inset-x-0 top-0 flex flex-row-reverse items-center justify-end gap-4 p-7 sm:gap-6 sm:p-8 lg:p-10">
-              <span>
-                <span className="hidden text-xs font-bold uppercase tracking-[0.16em] text-accent sm:block">YouTube</span>
-                <span className="mt-2 block font-heading text-2xl font-medium leading-tight text-fg-strong sm:text-3xl">Play our latest videos</span>
-              </span>
+            <span className="absolute inset-x-0 top-0 flex items-center gap-4 p-7 sm:gap-6 sm:p-8 lg:p-10">
+              <span className="sr-only">Play our latest videos</span>
               <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-champagne-400 text-ink-900 shadow-[0_0_0_5px_rgb(18_6_19/0.35),0_0_0_6.5px_var(--color-champagne-300),0_0_18px_6px_rgb(254_218_182/0.45)] transition-transform [@media(hover:hover)]:group-hover:scale-105 sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
               </span>
@@ -122,9 +119,10 @@ function Invitation({ empty }: { empty: boolean }) {
       <h2 id="watch-title" className="mt-5 font-heading text-step-4 font-medium leading-[0.95] text-fg-strong">
         {empty ? 'Join us live on YouTube' : 'Our YouTube channel'}
       </h2>
-      <p className="mt-5 max-w-md text-fg">Can't be with us in person? Watch on our YouTube channel, wherever you are.</p>
-      <p className="mt-3 max-w-md text-fg">
-        {empty ? 'Subscribe to be there when we go live, and catch up whenever suits you.' : 'Services, teachings and live streams.'}
+      <p className="mt-5 max-w-md text-fg">
+        {empty
+          ? "Can't be with us in person? Watch wherever you are, and subscribe to be there when we go live."
+          : "Can't be with us in person? Services, teachings and live streams, wherever you are."}
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-10">
         <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -145,17 +143,17 @@ function OnTheChannel() {
   return (
     <div className="mt-10">
       <p className="eyebrow">On the channel</p>
-      <ul className="mt-4 grid gap-px overflow-hidden rounded-card border border-line bg-[var(--line)] sm:grid-cols-3">
-        {[...SITE.meetings.map((m) => ({ name: m.name, when: `${m.day}s` })), { name: 'Special gatherings', when: 'Through the year' }].map((x) => (
-          <li key={x.name} className="bg-surface-1">
+      <ol className="mt-4 grid border-t border-line-strong sm:grid-cols-3">
+        {[...SITE.meetings.map((m) => ({ name: m.name, when: `${m.day}s` })), { name: 'Special gatherings', when: 'Through the year' }].map((x, i) => (
+          <li key={x.name} className="border-b border-line-strong sm:border-b-0 sm:[&+li]:border-l">
             <a
               href={SITE.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full items-center gap-4 p-5 transition-colors sm:p-6 [@media(hover:hover)]:hover:bg-ivory-100"
+              className="group flex h-full items-center gap-5 py-5 transition-colors sm:px-6 sm:py-6 sm:first:pl-0 [@media(hover:hover)]:hover:bg-ivory-50"
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-champagne-700/50 text-champagne-700 transition-transform [@media(hover:hover)]:group-hover:scale-105">
-                <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
+              <span aria-hidden="true" className="numeral w-10 shrink-0 text-4xl text-plum-3">
+                {String(i + 1).padStart(2, '0')}
               </span>
               <span>
                 <span className="block font-heading text-lg font-medium leading-tight text-fg-strong">{x.name}</span>
@@ -166,7 +164,7 @@ function OnTheChannel() {
             </a>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   );
 }

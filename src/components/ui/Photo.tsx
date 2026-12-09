@@ -33,6 +33,7 @@ export function Photo({
   focal,
   extraWidths,
   crop,
+  blur = true,
 }: {
   photo: PhotoData;
   /** The sizes attribute: how wide the photo is shown, e.g. "(min-width: 1024px) 50vw, 100vw" */
@@ -48,6 +49,12 @@ export function Photo({
   extraWidths?: readonly number[];
   /** A different crop for small screens (the hero's phone crop) */
   crop?: PhotoCrop;
+  /**
+   * The blurred preview behind the photo while it loads. Off for photos far down the page: lazy loading fetches them
+   * well before they are reached, and each preview adds a few hundred bytes the first screen has to wait for. They
+   * load on a plain dark tone instead.
+   */
+  blur?: boolean;
 }) {
   const [x, y] = focal ?? photo.focal;
   const id = photo.id;
@@ -68,7 +75,11 @@ export function Photo({
         className={className}
         style={{
           objectPosition: `${x}% ${y}%`,
-          ...(priority ? null : { backgroundImage: `url(${photo.placeholder})`, backgroundSize: 'cover', backgroundPosition: `${x}% ${y}%` }),
+          ...(priority
+            ? null
+            : blur
+              ? { backgroundImage: `url(${photo.placeholder})`, backgroundSize: 'cover', backgroundPosition: `${x}% ${y}%` }
+              : { backgroundColor: 'var(--color-ink-800)' }),
           ...style,
         }}
       />

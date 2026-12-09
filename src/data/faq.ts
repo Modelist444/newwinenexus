@@ -75,7 +75,7 @@ export const FAQ: FaqItem[] = [
   // ---------- Our services ----------
   {
     id: 'online',
-    group: 'service',
+    group: 'first-visit',
     question: 'Can I join online?',
     answer: 'Yes. Our services and teachings are on our YouTube channel, so you can watch wherever you are. Subscribe to be there when we go live.',
     link: { href: SITE.social.youtube, label: 'Open our YouTube channel', external: true },

@@ -237,7 +237,11 @@ function YearCalendar() {
           >
             <span className="flex items-center gap-1.5 font-heading text-lg font-medium sm:text-xl">
               {m}
-              {now === i && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />}
+              {now === i && (
+                <span className="rounded-full bg-champagne-300 px-1.5 py-0.5 font-body text-[0.625rem] font-bold uppercase leading-none tracking-[0.1em] text-ink-900">
+                  Now
+                </span>
+              )}
             </span>
             {j >= 0 && (
               <span className={`text-[0.6875rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
@@ -252,23 +256,6 @@ function YearCalendar() {
         {SPECIAL_GATHERINGS[everyMonth].short ?? SPECIAL_GATHERINGS[everyMonth].title} · {SPECIAL_GATHERINGS[everyMonth].when}
       </div>
     )}
-    {/* The key */}
-    <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-sm text-fg">
-      {SPECIAL_GATHERINGS.map((g, k) => (
-        <li key={g.id} className="flex items-center gap-2.5">
-          {k === everyMonth ? <span className={`h-1.5 w-7 rounded-full ${MARK[k]}`} /> : <span className={`h-4 w-4 rounded-[4px] ${MARK[k]}`} />}
-          <span>
-            <span className="font-bold text-fg-strong">{g.short ?? g.title}</span> · {g.when}
-          </span>
-        </li>
-      ))}
-      {now !== null && (
-        <li className="flex items-center gap-2.5">
-          <span className="grid w-4 place-items-center"><span className="h-1.5 w-1.5 rounded-full bg-fg-strong" /></span>
-          This month
-        </li>
-      )}
-    </ul>
     </div>
   );
 }
@@ -291,7 +278,7 @@ export function Gatherings() {
               </>
             }
           >
-            <p>Two weekly meetings at {SITE.venue.name}. Everyone is welcome. All times are West Africa Time (UTC+1).</p>
+            <p>Two weekly gatherings at {SITE.venue.name}. Everyone is welcome. All times are West Africa Time (UTC+1).</p>
           </SectionHeading>
         </Reveal>
 
@@ -308,7 +295,7 @@ export function Gatherings() {
                 <Reveal delay={i * 0.1} className="h-full">
                   <article aria-labelledby={`${meeting.id}-title`} className="flex h-full flex-col">
                     <div className="frame mb-8 aspect-[4/3] overflow-hidden rounded-card">
-                      <Photo
+                      <Photo blur={false}
                         photo={MEETING_PHOTO[meeting.id as keyof typeof MEETING_PHOTO]}
                         sizes="(min-width: 768px) 45vw, 100vw"
                         className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"
@@ -402,7 +389,7 @@ export function Gatherings() {
           <Reveal>
             <p className="eyebrow">Through the year</p>
             <h3 className="mt-5 text-4xl sm:text-6xl">
-              Special gatherings
+              Special <em>gatherings</em>
             </h3>
             <p className="mt-2 text-fg">Held at {SITE.venue.name}.</p>
           </Reveal>

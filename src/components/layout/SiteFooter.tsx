@@ -51,7 +51,7 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
 
         <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h2 className="text-lg">Meeting times</h2>
+            <h2 className="text-lg">Weekly gatherings</h2>
             <ul className="mt-4 space-y-4">
               {SITE.meetings.map((m) => (
                 <li key={m.id}>
@@ -121,9 +121,9 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
         <nav aria-label="Site map" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-16">
           <div>
             <h2 className="text-lg">{onHome ? 'On this page' : 'On the home page'}</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-3 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
               {MAP.sections.map((s) => (
-                <li key={s.id}>
+                <li key={s.id} className="break-inside-avoid">
                   <a href={`${home}#${s.id}`} onClick={anchor} className={linkClass}>
                     {s.label}
                   </a>

@@ -46,7 +46,7 @@ export function Gallery() {
             eyebrow="Gallery"
             title={
               <>
-                Moments from our gatherings
+                Moments from our <em>gatherings</em>
               </>
             }
           >
@@ -72,7 +72,7 @@ export function Gallery() {
                     </span>
                     <span
                       id={`story-${s.id}-title`}
-                      className="mt-3 block font-heading text-step-3 font-medium leading-[1.02] tracking-[-0.02em] text-fg-strong"
+                      className="mt-3 block font-heading text-[1.625rem] font-medium leading-[1.05] tracking-[-0.02em] text-fg-strong sm:text-[2rem]"
                     >
                       {s.title}
                     </span>

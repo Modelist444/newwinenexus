@@ -426,7 +426,8 @@ p {
     max-width: 38rem;
   }
   /* On ivory, body copy is set in full ink (about 14:1), not the muted plum-grey, so it reads firmly */
-  /* Ledes read in the full text colour, one weight up on ivory */
+  /* Ledes read in the full text colour. (Not a heavier weight: Satoshi Medium is not otherwise used near the top,
+     and fetching it competes with the first paint.) */
   .theme-dark .lede,
   .theme-plum .lede,
   .theme-photo .lede {
@@ -434,7 +435,6 @@ p {
   }
   .theme-paper .lede {
     color: var(--fg);
-    font-weight: 500;
   }
   @media (min-width: 768px) {
     .lede {
@@ -879,7 +879,7 @@ html.cv-off #main > section:not(#top) {
 /* The prints (Gallery): a pile of real photographs with a thin ivory border; the brand sits around them */
 .print {
   overflow: hidden;
-  border: 5px solid var(--color-ivory-100);
+  border: 1px solid rgb(243 214 176 / 0.45);
   border-radius: 0.75rem;
   background-color: var(--color-ink-800);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.35), 0 26px 50px -22px rgb(0 0 0 / 0.75), 0 30px 80px -40px rgb(64 12 60 / 0.8);
@@ -888,11 +888,7 @@ html.cv-off #main > section:not(#top) {
 .prints button {
   border-radius: 0.75rem;
 }
-@media (min-width: 640px) {
-  .print {
-    border-width: 7px;
-  }
-}
+
 /* The Pour as you read: the scroll thread down the left edge, and its glowing head */
 .pour-thread {
   background: linear-gradient(to bottom, rgb(243 214 176 / 0.55), var(--color-champagne-300));
@@ -1014,13 +1010,3 @@ html.cv-off #main > section:not(#top) {
   }
 }
 
-/* The plain pages (privacy, accessibility): text set for reading */
-@layer components {
-  .info-text { color: var(--fg); font-size: 1.0625rem; line-height: 1.7; }
-  .info-text > * + * { margin-top: 1.1em; }
-  .info-text h2 { margin-top: 2.6em; font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; color: var(--fg-strong); }
-  .info-text h2:first-child { margin-top: 0; }
-  .info-text ul { padding-left: 1.25em; list-style: disc; }
-  .info-text li + li { margin-top: 0.6em; }
-  .info-text li::marker { color: var(--accent); }
-}
