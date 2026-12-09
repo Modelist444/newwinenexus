@@ -1,9 +1,9 @@
-import { lazy } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PlanVisit } from './components/sections/PlanVisit';
 import { Gatherings } from './components/sections/Gatherings';
 import { Story } from './components/sections/Story';
 import { Statement } from './components/sections/Statement';
+import { Watch } from './components/sections/Watch';
 import { Gallery } from './components/sections/Gallery';
 import { Give } from './components/sections/Give';
 import { Visit } from './components/sections/Visit';
@@ -15,10 +15,6 @@ import { Leadership } from './components/sections/Leadership';
 import { Beliefs } from './components/sections/Beliefs';
 import { Faq } from './components/sections/Faq';
 import { Testimonies } from './components/sections/Testimonies';
-
-// Watch, with the whole video library, is a chunk of its own: App.tsx starts loading it alongside this one, and the
-// sections appear together once both have arrived (nothing here has a Suspense boundary of its own)
-const Watch = lazy(() => import('./components/sections/Watch').then((m) => ({ default: m.Watch })));
 
 /**
  * Every section after the hero, loaded as its own chunk (App.tsx lazy-loads it) so the first script is only

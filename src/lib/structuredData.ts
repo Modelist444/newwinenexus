@@ -130,14 +130,13 @@ export function structuredData(builtAt: Date): object[] {
       }
     : null;
 
-  // The 50 newest videos: the rest are on the channel, and the page's head stays a sensible size
-  const videos = SERMONS.filter((s) => s.type === 'video' && s.youtubeId && s.thumbnail).slice(0, 50).map((s) => ({
+  const videos = SERMONS.filter((s) => s.type === 'video' && s.youtubeId).map((s) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     '@id': `${ORIGIN}/#video-${s.youtubeId}`,
     name: s.title,
     description: (s.description || s.title).slice(0, 500),
-    thumbnailUrl: [s.poster, sermonThumbnail(s)].filter(Boolean).map((u) => `${ORIGIN}${u}`),
+    thumbnailUrl: [sermonThumbnail(s)],
     uploadDate: `${s.date}T12:00:00+01:00`,
     ...(s.durationSeconds ? { duration: isoDuration(s.durationSeconds) } : null),
     embedUrl: `https://www.youtube.com/embed/${s.youtubeId}`,

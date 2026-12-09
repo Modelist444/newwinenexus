@@ -1,28 +1,23 @@
 #!/usr/bin/env node
 /**
- * The video library for the Watch section: every video the old site featured, plus the channel's videos, shorts and
- * live streams, with the titles, dates, descriptions and lengths YouTube itself gives. Nothing is guessed (no
- * preachers, series or scripture). A video that is gone, private, unlisted or not yet streamed is dropped. Run it by
- * hand; it never runs during the build, and visitors' browsers never call YouTube until they press play.
+ * The video library for the Watch section: every video the old site featured, plus the channel's uploads, with
+ * the titles, dates, descriptions and lengths YouTube itself gives. Nothing is guessed (no preachers, series or
+ * scripture). A video that is gone or private is dropped. Run it by hand; it never runs during the build, and
+ * visitors' browsers never call YouTube until they press play.
  *
- *   npm run import:youtube                 the old site's videos, the public feed, and (with yt-dlp) the whole channel
+ *   npm run import:youtube                 the old site's videos and the channel's latest uploads (public feed)
  *   npm run import:youtube -- --dry-run    show what would change, write nothing
- *   npm run import:youtube -- --no-ytdlp   the public feed only (the newest 15 uploads)
- *   npm run import:youtube -- --details f  reuse details yt-dlp wrote to a file before (one JSON line per video)
  *
- * No API key is needed. The whole channel is listed with yt-dlp (https://github.com/yt-dlp/yt-dlp; install it with
- * `pip install yt-dlp`, or point the YTDLP environment variable at it). It only reads ids, titles, dates, lengths and
- * descriptions: nothing is downloaded. Without yt-dlp the script keeps what the public feed gives.
+ * The public feed lists only the newest 15 uploads. For the full history, use a YouTube Data API v3 key from an
+ * environment variable (never commit it, never put it in a file in this project):
  *
- * Optional, off by default: a YouTube Data API v3 key in the YOUTUBE_API_KEY environment variable also reads the
- * upload history through the API. Never commit a key or put it in a file in this project.
+ *   YOUTUBE_API_KEY=your-key npm run import:youtube              (bash)
+ *   $env:YOUTUBE_API_KEY="your-key"; npm run import:youtube      (PowerShell)
  *
  * It rewrites only the block between the IMPORTED markers in src/data/sermons.ts. Videos found before stay in the
  * library as long as YouTube still has them, so the history grows with each run.
  */
 import fs from 'node:fs';
-import os from 'node:os';
-import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_FILE, clip, decodeEntities, parseArgs } from './_sermons-file.mjs';
@@ -30,8 +25,6 @@ import { SITE_FILE, clip, decodeEntities, parseArgs } from './_sermons-file.mjs'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERMONS_FILE = path.join(ROOT, 'src', 'data', 'sermons.ts');
 const ARCHIVE_FILE = path.join(ROOT, 'src', 'data', 'archive.ts');
-/** Each video's picture is kept on the site itself, so visitors' browsers never call YouTube until they press play */
-const THUMBS_DIR = path.join(ROOT, 'public', 'images', 'videos');
 const BEGIN = '// BEGIN IMPORTED VIDEOS';
 const END = '// END IMPORTED VIDEOS';
 
@@ -71,40 +64,10 @@ for (const [, e] of feed.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
   const id = tag(e, 'yt:videoId');
   if (!id) continue;
   fromFeed++;
-  found.set(id, { ...found.get(id), youtubeId: id, origin: found.get(id)?.origin || 'channel', title: tag(e, 'title'), date: existing.get(id)?.date || tag(e, 'published').slice(0, 10), description: tag(e, 'media:description') });
+  found.set(id, { ...found.get(id), youtubeId: id, origin: found.get(id)?.origin || 'channel', title: tag(e, 'title'), date: tag(e, 'published').slice(0, 10), description: tag(e, 'media:description') });
 }
 
-// 4. yt-dlp, no key: every public video, short and live stream on the channel (flat: ids and titles only)
-const YTDLP = process.env.YTDLP || 'yt-dlp';
-const ytdlp = (a) => spawnSync(YTDLP, ['--ignore-errors', '--no-warnings', ...a], { encoding: 'utf8', maxBuffer: 256 << 20 });
-let fromYtdlp = 0;
-let listed = null;
-let partial = false;
-if (!args['no-ytdlp']) {
-  const probe = spawnSync(YTDLP, ['--version'], { encoding: 'utf8' });
-  if (probe.status !== 0) console.log(`yt-dlp not found (${YTDLP}): keeping what the public feed gives. Install it with: pip install yt-dlp`);
-  else {
-    listed = new Set();
-    for (const tab of ['videos', 'shorts', 'streams']) {
-      const r = ytdlp(['--flat-playlist', '-O', '%(.{id,title})j', `https://www.youtube.com/channel/${channel}/${tab}`]);
-      // A tab that failed outright: the listing is incomplete, so nothing is dropped for being missing from it
-      if (r.status !== 0 && !r.stdout.trim()) partial = true;
-      for (const line of r.stdout.split('\n').filter(Boolean)) {
-        const { id, title } = JSON.parse(line);
-        if (!id || listed.has(id)) continue;
-        listed.add(id);
-        found.set(id, { ...found.get(id), youtubeId: id, origin: found.get(id)?.origin || 'channel', title: found.get(id)?.title || title });
-      }
-    }
-    fromYtdlp = listed.size;
-    if (!fromYtdlp) {
-      console.log('yt-dlp listed nothing: keeping what the public feed gives.');
-      listed = null;
-    }
-  }
-}
-
-// 5. Optional, off by default: with an API key, the whole upload history, with lengths
+// 4. With an API key: the whole upload history, with lengths
 let fromApi = 0;
 if (KEY) {
   const api = async (p) => {
@@ -131,70 +94,13 @@ if (KEY) {
     for (const v of r.items || []) Object.assign(found.get(v.id), { durationSeconds: isoDuration(v.contentDetails?.duration), date: found.get(v.id).date || v.snippet?.publishedAt?.slice(0, 10) });
   }
 }
-const gone = [];
-for (const [id, v] of existing) {
-  if (found.has(id)) Object.assign(found.get(id), { ...v, ...found.get(id) });
-  else if (listed && !partial && v.origin !== 'old-site') gone.push(`${id} (no longer listed on the channel: removed, private or unlisted) ${v.title}`);
-  else found.set(id, { ...v });
-}
+for (const [id, v] of existing) if (!found.has(id)) found.set(id, { ...v });
 
-// 6. Details YouTube gives for each video not seen before (its date, length, description, whether it is public and
-//    has been streamed), read with yt-dlp without downloading anything
-const details = new Map();
-if (args.details && fs.existsSync(args.details))
-  for (const line of fs.readFileSync(args.details, 'utf8').split('\n').filter(Boolean)) {
-    const d = JSON.parse(line);
-    details.set(d.id, d);
-  }
-if (listed) {
-  const need = [...found.values()].filter((v) => !existing.has(v.youtubeId) && !details.has(v.youtubeId)).map((v) => `https://www.youtube.com/watch?v=${v.youtubeId}`);
-  if (need.length) {
-    console.log(`Reading the details of ${need.length} videos with yt-dlp (no downloads)...`);
-    const list = path.join(os.tmpdir(), `yt-ids-${process.pid}.txt`);
-    fs.writeFileSync(list, need.join('\n'));
-    const r = ytdlp(['--skip-download', '--sleep-requests', '0.5', '-O', '%(.{id,title,upload_date,release_timestamp,timestamp,duration,availability,live_status,channel_id,description})j', '-a', list]);
-    fs.rmSync(list, { force: true });
-    for (const line of r.stdout.split('\n').filter(Boolean)) {
-      const d = JSON.parse(line);
-      details.set(d.id, d);
-    }
-  }
-}
-/** A date in West Africa Time (UTC+1), from a stream's start or the upload time */
-const watDate = (d) => {
-  const ts = d.release_timestamp || d.timestamp;
-  if (ts) return new Date((ts + 3600) * 1000).toISOString().slice(0, 10);
-  return d.upload_date ? `${d.upload_date.slice(0, 4)}-${d.upload_date.slice(4, 6)}-${d.upload_date.slice(6, 8)}` : '';
-};
-
-// 7. Check every video is still there and public (oEmbed answers only for public, embeddable videos); fill in what
+// 5. Check every video is still there and public (oEmbed answers only for public, embeddable videos); fill in what
 //    the feed does not give (an older video's date, its length) from the video's own page
 const library = [];
-const dropped = [...gone];
+const dropped = [];
 for (const v of found.values()) {
-  const d = details.get(v.youtubeId);
-  if (d || (listed && !existing.has(v.youtubeId))) {
-    if (!d) {
-      dropped.push(`${v.youtubeId} (YouTube gave no details: deleted, private or region-locked) ${v.title || ''}`.trim());
-      continue;
-    }
-    if (d.availability && d.availability !== 'public') {
-      dropped.push(`${v.youtubeId} (${d.availability}) ${d.title}`);
-      continue;
-    }
-    if (d.live_status === 'is_upcoming' || d.live_status === 'is_live') {
-      dropped.push(`${v.youtubeId} (${d.live_status === 'is_live' ? 'live now: it comes in on the next run' : 'not streamed yet'}) ${d.title}`);
-      continue;
-    }
-    if (d.channel_id && d.channel_id !== channel) {
-      dropped.push(`${v.youtubeId} (not on the ministry's channel) ${d.title}`);
-      continue;
-    }
-    v.title = d.title || v.title;
-    v.date = watDate(d) || v.date;
-    if (d.duration) v.durationSeconds = Math.round(d.duration);
-    v.description = d.description ?? v.description ?? '';
-  }
   const oe = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${v.youtubeId}`)}`, { headers: HEADERS });
   if (!oe.ok) {
     dropped.push(`${v.youtubeId} (${oe.status}) ${v.title || ''}`.trim());
@@ -235,37 +141,10 @@ for (const v of found.values()) {
 }
 library.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-// 8. The pictures: YouTube's own 320 px thumbnail for every video, and a large one for the newest full-length videos
-//    (the one shown large at the top of Watch, and the next two, ready for the next run). Saved as YouTube gives
-//    them (they carry no camera data); pictures of videos no longer in the library are removed.
-const getImage = async (id, names) => {
-  for (const name of names) {
-    const r = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`, { headers: HEADERS });
-    if (r.ok) return Buffer.from(await r.arrayBuffer());
-  }
-  return null;
-};
-const save = async (file, id, names) => {
-  const out = path.join(THUMBS_DIR, file);
-  if (fs.existsSync(out)) return true;
-  if (args['dry-run']) return true;
-  const img = await getImage(id, names);
-  if (img) fs.writeFileSync(out, img);
-  return !!img;
-};
-fs.mkdirSync(THUMBS_DIR, { recursive: true });
-const featured = new Set(library.filter((v) => !(v.durationSeconds !== undefined && v.durationSeconds < 240)).slice(0, 3).map((v) => v.youtubeId));
-for (const v of library) {
-  if (await save(`${v.youtubeId}.jpg`, v.youtubeId, ['mqdefault'])) v.thumbnail = `/images/videos/${v.youtubeId}.jpg`;
-  if (featured.has(v.youtubeId) && (await save(`${v.youtubeId}-large.jpg`, v.youtubeId, ['maxresdefault', 'hqdefault']))) v.poster = `/images/videos/${v.youtubeId}-large.jpg`;
-}
-const keep = new Set(library.flatMap((v) => [v.thumbnail, v.poster].filter(Boolean).map((p) => path.basename(p))));
-if (!args['dry-run']) for (const f of fs.readdirSync(THUMBS_DIR)) if (!keep.has(f)) fs.rmSync(path.join(THUMBS_DIR, f));
-
 const restored = library.filter((v) => v.origin === 'old-site').length;
 const fresh = library.filter((v) => !existing.has(v.youtubeId)).length;
 console.log(`Old site: ${new Set(oldIds).size} videos, ${restored} still public${dropped.length ? '' : ', none dropped'}.`);
-console.log(`Channel: ${fromFeed} from the public feed${listed ? `, ${fromYtdlp} listed by yt-dlp (videos, shorts and streams)` : ''}${KEY ? `, ${fromApi} from the API` : ''}.`);
+console.log(`Channel: ${fromFeed} from the public feed${KEY ? `, ${fromApi} from the full history (API key)` : ' (set YOUTUBE_API_KEY for the full history)'}.`);
 console.log(`Library: ${library.length} videos, ${fresh} new since the last run.`);
 if (dropped.length) console.log(`Dropped (gone, private or not the ministry's): ${dropped.length}\n  ${dropped.join('\n  ')}`);
 for (const v of library) console.log(`  ${v.date}  ${v.durationSeconds ? `${Math.round(v.durationSeconds / 60)} min`.padStart(7) : '   ?   '}  ${v.origin === 'old-site' ? 'old site' : 'channel '}  ${v.title}`);

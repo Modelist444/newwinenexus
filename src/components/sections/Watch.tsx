@@ -81,7 +81,7 @@ function LatestUploads() {
  */
 function LatestTeaching({ sermon }: { sermon: Sermon }) {
   const [loaded, setLoaded] = useState(false);
-  const thumb = sermon.poster ?? sermonThumbnail(sermon);
+  const thumb = sermonThumbnail(sermon);
   const length = videoLength(sermon);
   return (
     <div className="theme-dark flex h-full flex-col bg-ink-950">
@@ -228,7 +228,7 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
             </span>
           </span>
         ) : (
-          thumb && <img src={thumb} alt="" width={320} height={180} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          thumb && <img src={thumb} alt="" width={480} height={360} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         )}
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-3 py-1 text-xs font-bold text-ivory-50">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -274,12 +274,9 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
   const [query, setQuery] = useState('');
   const [series, setSeries] = useState('');
   const [kind, setKind] = useState<VideoKind | ''>('');
-  const [year, setYear] = useState('');
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<Sermon | null>(null);
   const allSeries = useMemo(() => [...new Set(sermons.map((s) => s.series).filter(Boolean) as string[])].sort(), [sermons]);
-  /** The years there are videos from, newest first */
-  const years = useMemo(() => [...new Set(sermons.map((s) => s.date.slice(0, 4)))].sort().reverse(), [sermons]);
   /** The kinds of video there are, from YouTube's own titles and lengths (videoKind), with their counts */
   const kinds = useMemo(
     () =>
@@ -294,11 +291,10 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
     return sermons.filter(
       (s) =>
         (!series || s.series === series) &&
-        (!year || s.date.startsWith(year)) &&
         (!kind || (s.type === 'video' && !!s.youtubeId && videoKind(s) === kind)) &&
         (!q || [s.title, s.speaker, s.series, s.scripture, s.description].some((f) => f?.toLowerCase().includes(q))),
     );
-  }, [sermons, query, series, kind, year]);
+  }, [sermons, query, series, kind]);
   const shown = matching.slice(0, limit);
 
   return (
@@ -315,31 +311,11 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
                 setQuery(e.target.value);
                 setLimit(PAGE);
               }}
-              placeholder="Search titles and descriptions"
+              placeholder="Search by title"
               className="h-12 w-full rounded-full border border-line-strong bg-surface-1 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
         </label>
-        {years.length > 1 && (
-          <label className="block sm:w-44">
-            <span className="mb-1.5 block text-sm font-bold text-fg">Year</span>
-            <select
-              value={year}
-              onChange={(e) => {
-                setYear(e.target.value);
-                setLimit(PAGE);
-              }}
-              className="h-12 w-full rounded-full border border-line-strong bg-surface-1 px-4 text-fg-strong"
-            >
-              <option value="">All years</option>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
         {allSeries.length > 0 && (
           <label className="block sm:w-64">
             <span className="mb-1.5 block text-sm font-bold text-fg">Series</span>
@@ -394,17 +370,11 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
       ) : (
         <p className="mt-6 text-fg-muted">No videos match your search.</p>
       )}
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        {matching.length > shown.length && (
-          <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="btn btn-secondary">
-            Show {Math.min(PAGE, matching.length - shown.length)} more
-          </button>
-        )}
-        <a href={`${SITE.social.youtube}/videos`} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2 text-sm font-bold">
-          <Youtube className="h-4 w-4" aria-hidden="true" />
-          More on YouTube<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </div>
+      {matching.length > shown.length && (
+        <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="btn btn-secondary mt-8">
+          Show {Math.min(PAGE, matching.length - shown.length)} more
+        </button>
+      )}
 
       <Modal open={!!open} onClose={() => setOpen(null)} labelledBy="sermon-player-title">
         {open && (
