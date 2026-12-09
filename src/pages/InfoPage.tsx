@@ -8,7 +8,7 @@ import { LogoMark } from '../components/ui/Logo';
 const READING_CSS = `
 .info-text { color: var(--fg); font-size: 1.125rem; line-height: 1.7; }
 .info-text > * + * { margin-top: 1.1em; }
-.info-text h2 { margin-top: 2.6em; font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; color: var(--fg-strong); }
+.info-text h2 { margin-top: 1.8em; font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; color: var(--fg-strong); }
 .info-text h2:first-child { margin-top: 0; }
 .info-text ul { padding-left: 1.25em; list-style: disc; }
 .info-text li + li { margin-top: 0.6em; }

@@ -117,7 +117,15 @@ function Invitation({ empty }: { empty: boolean }) {
     <div className="flex h-full flex-col p-7 sm:p-10 lg:p-12">
       <p className="eyebrow">Watch online</p>
       <h2 id="watch-title" className="mt-5 font-heading text-step-4 font-medium leading-[0.95] text-fg-strong">
-        {empty ? 'Join us live on YouTube' : 'Our YouTube channel'}
+        {empty ? (
+          <>
+            Join us <em>live</em> on YouTube
+          </>
+        ) : (
+          <>
+            Our <em>YouTube</em> channel
+          </>
+        )}
       </h2>
       <p className="mt-5 max-w-md text-fg">
         {empty

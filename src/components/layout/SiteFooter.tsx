@@ -118,10 +118,10 @@ export function SiteFooter({ home = '', current }: { home?: '' | '/'; current?: 
         </div>
 
         {/* Site map: every part of the home page, and the site's other pages */}
-        <nav aria-label="Site map" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-16">
-          <div>
+        <nav aria-label="Site map" className="mt-14 grid gap-8 border-t border-line pt-10 lg:grid-cols-4 lg:gap-10">
+          <div className="lg:col-span-3">
             <h2 className="text-lg">{onHome ? 'On this page' : 'On the home page'}</h2>
-            <ul className="mt-3 columns-2 gap-x-8 sm:columns-3 lg:columns-4">
+            <ul className="mt-3 columns-2 gap-x-10 sm:columns-3">
               {MAP.sections.map((s) => (
                 <li key={s.id} className="break-inside-avoid">
                   <a href={`${home}#${s.id}`} onClick={anchor} className={linkClass}>

@@ -226,7 +226,7 @@ export function Story() {
               }}
               data-i={i}
               aria-labelledby={`story-${c.n}`}
-              className="relative flex flex-col lg:min-h-[58svh] lg:justify-center lg:py-[6svh]"
+              className="relative flex flex-col lg:min-h-[52svh] lg:justify-center lg:py-[5svh]"
             >
               {/* Small screens: a thread of light down the left edge, filling as each chapter is read */}
               <span aria-hidden="true" className="absolute bottom-0 left-3 top-[75vw] w-px overflow-hidden sm:left-4 sm:top-[56.25vw] lg:hidden">

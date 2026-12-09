@@ -235,7 +235,7 @@ function YearCalendar() {
             key={m}
             className={`relative flex min-h-24 flex-col justify-between gap-2 p-2.5 sm:min-h-28 sm:p-4 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
           >
-            <span className="flex items-center gap-1.5 font-heading text-lg font-medium sm:text-xl">
+            <span className="flex flex-col items-start gap-1 font-heading text-lg font-medium sm:text-xl">
               {m}
               {now === i && (
                 <span className="rounded-full bg-champagne-300 px-1.5 py-0.5 font-body text-[0.625rem] font-bold uppercase leading-none tracking-[0.1em] text-ink-900">

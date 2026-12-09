@@ -100,7 +100,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] lg:text-[min(var(--text-step-7),13svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
+            className="mt-5 font-heading text-[min(var(--text-step-7),17svh)] lg:text-[min(var(--text-step-7),12svh)] font-medium leading-[0.86] tracking-[-0.04em] [word-spacing:0.04em] text-fg-strong"
           >
             {/* The spaces between the lines keep the heading's text whole for screen readers, search and copy:
                 "New Wine School of the Spirit". Spaces between block lines are not drawn. */}
@@ -135,10 +135,6 @@ export function Hero() {
                   <Youtube className="h-4 w-4" aria-hidden="true" />
                   Watch online
                 </a>
-                {/* On phones Give is in the bottom action bar */}
-                <a href="#give" onClick={onAnchorClick} className="link-quiet hidden min-h-11 items-center px-3 text-sm sm:inline-flex">
-                  Give
-                </a>
               </div>
             </div>
           </div>
@@ -155,7 +151,7 @@ export function Hero() {
                 const [hh, mm] = time.split(':');
                 return (
                   <div key={m.id}>
-                    <dt className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{m.day}s</dt>
+                    <dt className="text-xs font-bold uppercase tracking-[0.16em] text-fg-muted">{m.day}s</dt>
                     <dd className="mt-2">
                       <span className="numeral text-[2.75rem] tracking-[-0.02em] sm:text-6xl">
                         {hh}

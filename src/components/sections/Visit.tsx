@@ -98,7 +98,7 @@ export function Visit() {
                   <Navigation className="h-4 w-4" aria-hidden="true" />
                   Get directions
                 </a>
-                <a href={SITE.venue.mapsLink} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <a href={SITE.venue.mapsLink} target="_blank" rel="noopener noreferrer" className="link-quiet inline-flex min-h-11 items-center gap-2 self-center justify-self-start">
                   Open in Google Maps
                 </a>
               </div>

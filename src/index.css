@@ -208,6 +208,8 @@ h4 {
   font-weight: 500;
   color: var(--fg-strong, inherit);
   letter-spacing: -0.012em;
+  /* The wide grotesque sets its spaces tight: a little air keeps the words apart */
+  word-spacing: 0.05em;
   text-wrap: balance;
 }
 /* Tight Clash tracking belongs to large sizes; small headings keep air between the letters */
