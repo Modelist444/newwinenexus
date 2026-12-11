@@ -8,9 +8,7 @@
  * until the ministry approves each one (see docs/notes/photo-pipeline.md).
  */
 
-import { eventById, eventMonth } from './events';
-
-export type PhotoEvent = 'inwas' | 'december-nwas-2026' | 'graduation';
+export type PhotoEvent = 'inwas' | 'graduation';
 export type PhotoMood =
   | 'worship' | 'joy' | 'reverent' | 'intimate' | 'surrender' | 'celebration' | 'warmth'
   | 'gathered' | 'calm' | 'place' | 'energy' | 'detail' | 'wonder';
@@ -40,14 +38,8 @@ export interface Photo {
   tone?: string;
 }
 
-/** The gathering each photo is from. Special gatherings take their name and month from src/data/events.ts. */
-const fromEvents = (id: string) => {
-  const e = eventById(id)!;
-  return { title: e.name, when: eventMonth(e) };
-};
 export const EVENTS: Record<PhotoEvent, { title: string; when: string }> = {
-  inwas: fromEvents('i-nwas-2026'),
-  'december-nwas-2026': fromEvents('december-nwas-2026'),
+  inwas: { title: 'International New Wine Apostolic Summit', when: 'August 2026' },
   graduation: { title: 'C-PAS graduation', when: '2026' },
 };
 
@@ -680,21 +672,6 @@ export const HELD_PHOTOS: readonly HeldPhoto[] = [
 
 export const GALLERY_INWAS: readonly Photo[] = [handOnHeart, reachingUp, violinist, bandAndJoy, handsRaised, handOnHeartReaching, whiteBanners, goldWall, eyesClosed, iridescentBanner, purpleBanner, hallFromBack, joyfulWorshippers, listening, prayingHands, armsWide, handOnChest, stolePrayer, purpleScarf, purpleGoldFlags, singingTogether, fullHall, band, singingEyesClosed, prayerHandsPurple, tambourine, reachingOut, kneelingPrayer, openHand];
 export const GALLERY_GRADUATION: readonly Photo[] = [rowsOfGraduates, certificateGoldHat, certificateSmile, embrace, handshake, armsOpen, graduatesLookingUp, seatedInTheHall, singers, hallFromGallery, prayer, handsRaisedRow, joy, worshipWide, celebrate];
-/**
- * The December New Wine Apostolic Summit 2026: no photos yet. Its story stays hidden in the Gallery until this list has
- * photos (docs/EDITING.md, "Conference photos"). Export them with the photo pipeline and list them here, cover first.
- */
-export const GALLERY_DNWAS_2026: readonly Photo[] = [];
-
-/**
- * The Gallery's photo stories, one per gathering, in this order. A story with no photos is not shown. `event` names
- * the gathering in EVENTS (above); special gatherings link back to their story from src/data/events.ts (`gallery`).
- */
-export const GALLERY_STORIES: readonly { id: string; event: PhotoEvent; cover?: Photo; photos: readonly Photo[] }[] = [
-  { id: 'inwas', event: 'inwas', cover: purpleBanner, photos: GALLERY_INWAS },
-  { id: 'december-nwas-2026', event: 'december-nwas-2026', photos: GALLERY_DNWAS_2026 },
-  { id: 'graduation', event: 'graduation', cover: rowsOfGraduates, photos: GALLERY_GRADUATION },
-];
 
 // BEGIN LIBRARY: written by the photo pipeline (scripts are kept outside the project). Every photo here is
 // exported at 800 and 1600 px wide, AVIF and WebP, in public/images/library/, cropped to remove the photographer's

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { Play } from 'lucide-react';
-import { EVENTS, GALLERY_STORIES, type Photo as PhotoData } from '../../data/photos';
+import { EVENTS, GALLERY_GRADUATION, GALLERY_INWAS, purpleBanner, rowsOfGraduates, type Photo as PhotoData } from '../../data/photos';
 import { SITE } from '../../data/site';
 import { track } from '../../lib/analytics';
 import { Prints } from '../ui/Prints';
@@ -17,17 +17,15 @@ type Story = { id: string; title: string; when: string; cover: PhotoData; photos
 /** A photo that may show someone under 18 appears only once the ministry has approved it (SITE.approvedPhotos). */
 const cleared = (p: PhotoData) => !p.mayShowMinor || SITE.approvedPhotos.includes(p.id);
 
-/** Each story opens on its cover (its first photo when none is set), then runs in the order of the photo list. */
-function story(id: string, event: { title: string; when: string }, cover: PhotoData | undefined, list: readonly PhotoData[]): Story {
-  const first = cover ?? list[0];
-  return { id, ...event, cover: first, photos: [first, ...list.filter((p) => p !== first)].filter(cleared) };
+/** Each story opens on its cover, then runs in the order of the photo list. */
+function story(id: string, event: { title: string; when: string }, cover: PhotoData, list: readonly PhotoData[]): Story {
+  return { id, ...event, cover, photos: [cover, ...list.filter((p) => p !== cover)].filter(cleared) };
 }
 
-/** One story per gathering with photos (GALLERY_STORIES in src/data/photos.ts); a story without photos stays hidden */
-const STORIES: Story[] = GALLERY_STORIES.filter((s) => s.photos.length > 0)
-  .map((s) => story(s.id, EVENTS[s.event], s.cover, s.photos))
-  .filter((s) => s.photos.length > 0);
-const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][STORIES.length] ?? String(STORIES.length);
+const STORIES: Story[] = [
+  story('inwas', EVENTS.inwas, purpleBanner, GALLERY_INWAS),
+  story('graduation', EVENTS.graduation, rowsOfGraduates, GALLERY_GRADUATION),
+];
 
 /**
  * The gallery as two stories, one per gathering, each a pile of prints in true colour: flick the top print aside for
@@ -53,7 +51,7 @@ export function Gallery() {
               </>
             }
           >
-            <p>{COUNT} {STORIES.length === 1 ? 'gathering' : 'gatherings'}, told in pictures. Open a story to see it full screen, or browse every photo below.</p>
+            <p>Two gatherings, told in pictures. Open a story to see it full screen, or browse every photo below.</p>
           </SectionHeading>
         </Reveal>
 

@@ -1,5 +1,5 @@
 import { SITE, type Meeting } from '../data/site';
-import { SPECIAL_EVENTS, type SpecialEvent } from '../data/events';
+import { SPECIAL_GATHERINGS } from '../data/gatherings';
 import { FAQ } from '../data/faq';
 import { SERMONS, sermonThumbnail } from '../data/sermons';
 import { nextOccurrence } from './calendar';
@@ -10,11 +10,8 @@ import { nextOccurrence } from './calendar';
  * - the Church, from SITE;
  * - one Event per weekly meeting: its weekly schedule, and as its date the next meeting after the build (a real
  *   date that follows from the timetable; each deploy moves it on);
- * - special gatherings (src/data/events.ts): one with published dates is an Event with those dates (its first session
- *   as the start when the times are published), its venue, theme and the speakers printed on its flyer, and the flyer
- *   as its image; one that comes round every year keeps its schedule only (monthly, or its months), with no date;
- *   a gathering of one year with only a month published is left out here (a valid Event needs a date) and is
- *   described in the page text only. Never a price;
+ * - one Event per special gathering (src/data/gatherings.ts): only its schedule (monthly, or the months of the
+ *   year), never a date, as exact dates are not published;
  * - an FAQPage with the answered questions only (src/data/faq.ts); none when no question is answered;
  * - one VideoObject per video in the Watch library (src/data/sermons.ts), with YouTube's own title, description, date
  *   and length, published by the Church.
@@ -81,56 +78,23 @@ function meetingEvent(m: Meeting, builtAt: Date) {
   };
 }
 
-/** A gathering that comes round every year: its schedule only, never a date */
-function yearlyEvent(e: SpecialEvent) {
-  const everyMonth = e.months.length === 12;
+function specialEvent(g: (typeof SPECIAL_GATHERINGS)[number]) {
+  const everyMonth = g.months.length === 12;
   return {
     '@type': 'Event',
-    '@id': `${ORIGIN}/#${e.id}`,
-    name: e.name,
-    description: [e.description, e.every].filter(Boolean).join(' ') + '.',
+    '@id': `${ORIGIN}/#${g.id}`,
+    name: g.title,
+    description: `${g.description} ${g.when}.`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventSchedule: everyMonth
       ? { '@type': 'Schedule', repeatFrequency: 'P1M', scheduleTimezone: SITE.timezone }
-      : { '@type': 'Schedule', repeatFrequency: 'P1Y', byMonth: e.months.length === 1 ? e.months[0] : e.months, scheduleTimezone: SITE.timezone },
+      : { '@type': 'Schedule', repeatFrequency: 'P1Y', byMonth: g.months.length === 1 ? g.months[0] : g.months, scheduleTimezone: SITE.timezone },
     location: place,
     image: `${ORIGIN}/og-image.jpg`,
     organizer: { '@id': CHURCH_ID },
     url: `${ORIGIN}/#special-gatherings`,
   };
 }
-
-/** A gathering with published dates: those dates, and only what its flyer says */
-function datedEvent(e: SpecialEvent) {
-  // The first session to start (the earliest day's time), when the times are published; otherwise the day itself
-  const first = e.times?.length ? [...e.times].sort((x, y) => x.time.localeCompare(y.time)) : [];
-  const firstDayTime = first.find((t) => new RegExp(`\\b${Number(e.start!.slice(8, 10))}\\b`).test(t.days.split(' to ')[0]));
-  const startDate = firstDayTime ? `${e.start}T${firstDayTime.time}:00+01:00` : e.start!;
-  const venue = e.venue
-    ? e.venue.atChurch
-      ? { '@type': 'Place', name: e.venue.name, address: { ...address, streetAddress: e.venue.address } }
-      : { '@type': 'Place', name: e.venue.name, address: e.venue.address }
-    : null;
-  return {
-    '@type': 'Event',
-    '@id': `${ORIGIN}/#${e.id}`,
-    name: e.name,
-    ...(e.theme || e.description ? { description: [e.theme ? `Theme: ${e.theme}.` : '', e.description ?? ''].filter(Boolean).join(' ') } : null),
-    startDate,
-    endDate: e.end ?? e.start,
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    ...(venue ? { location: venue } : null),
-    ...(e.speakers?.length ? { performer: e.speakers.map((name) => ({ '@type': 'Person', name })) } : null),
-    image: e.flyer ? [e.flyer.landscape.src, e.flyer.portrait.src].map((src) => `${ORIGIN}${encodeURI(src)}`) : `${ORIGIN}/og-image.jpg`,
-    organizer: { '@id': CHURCH_ID },
-    url: `${ORIGIN}/#${e.id}`,
-  };
-}
-
-/** The special gatherings in the structured data: dated ones and yearly ones; month-only one-offs stay in the page text */
-const specialEvents = () =>
-  SPECIAL_EVENTS.flatMap((e): object[] => (e.start ? [datedEvent(e)] : e.year === undefined ? [yearlyEvent(e)] : []));
 
 export function structuredData(builtAt: Date): object[] {
   const church = {
@@ -149,7 +113,7 @@ export function structuredData(builtAt: Date): object[] {
     geo: { '@type': 'GeoCoordinates', latitude: SITE.venue.lat, longitude: SITE.venue.lng },
     hasMap: SITE.venue.mapsLink,
     sameAs: [SITE.social.youtube, SITE.social.facebook].filter(Boolean),
-    event: [...SITE.meetings.map((m) => meetingEvent(m, builtAt)), ...specialEvents()],
+    event: [...SITE.meetings.map((m) => meetingEvent(m, builtAt)), ...SPECIAL_GATHERINGS.map(specialEvent)],
   };
 
   const answered = FAQ.filter((f) => f.answer.trim());
