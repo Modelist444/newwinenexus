@@ -169,9 +169,13 @@ const watDate = (d) => {
 
 // 7. Check every video is still there and public (oEmbed answers only for public, embeddable videos); fill in what
 //    the feed does not give (an older video's date, its length) from the video's own page
+// Videos the ministry chose to hide (HIDDEN_VIDEOS in sermons.ts) are left out here, so their words never reach the site
+const hiddenList = fs.readFileSync(SERMONS_FILE, 'utf8').match(/const HIDDEN_VIDEOS: string\[\] = \[([^\]]*)\]/)?.[1] ?? '';
+const hidden = new Set([...hiddenList.matchAll(/'([\w-]{11})'/g)].map((m) => m[1]));
 const library = [];
 const dropped = [...gone];
 for (const v of found.values()) {
+  if (hidden.has(v.youtubeId)) continue;
   const d = details.get(v.youtubeId);
   if (d || (listed && !existing.has(v.youtubeId))) {
     if (!d) {

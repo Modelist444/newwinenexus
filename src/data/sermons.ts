@@ -4734,18 +4734,6 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "thumbnail": "/images/videos/ckskghlofx4.jpg"
   },
   {
-    "id": "yt-o0fOzwmlGig",
-    "title": "The Power of the Prophetic on the Global Business Roundtable Zoom Platform (Upcoming Event)",
-    "date": "2020-05-27",
-    "type": "video",
-    "youtubeId": "o0fOzwmlGig",
-    "durationSeconds": 60,
-    "description": "Join us this Saturday 30th May, 1pm WAT on the Global Business Roundtable Zoom Platform. Details on the video",
-    "origin": "channel",
-    "source": "https://www.youtube.com/watch?v=o0fOzwmlGig",
-    "thumbnail": "/images/videos/o0fOzwmlGig.jpg"
-  },
-  {
     "id": "yt-X0CAx8vMQBo",
     "title": "Signs of The Times || Babs Adewunmi",
     "date": "2020-05-19",
@@ -5032,7 +5020,10 @@ const IMPORTED_VIDEOS: Sermon[] = [
 // END IMPORTED VIDEOS
 
 /** YouTube ids of videos not to show (they stay out even when the import finds them again). */
-const HIDDEN_VIDEOS: string[] = [];
+const HIDDEN_VIDEOS: string[] = [
+  // 2020 announcement of an event on another platform; not for the site
+  'o0fOzwmlGig',
+];
 
 /** Entries added by hand. */
 const MANUAL_SERMONS: Sermon[] = [];
