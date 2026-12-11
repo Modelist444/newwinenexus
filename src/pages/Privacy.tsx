@@ -11,7 +11,7 @@
 import { SITE } from '../data/site';
 import { InfoPage } from './InfoPage';
 
-const UPDATED = '11 December 2026';
+const UPDATED = '9 December 2026';
 
 export const PRIVACY_META = {
   path: '/privacy/',
@@ -61,12 +61,6 @@ export function Privacy() {
       ) : (
         <p>Visit statistics are switched off. Nothing about your visit is counted, sent or stored.</p>
       )}
-
-      <h2>Closing an announcement</h2>
-      <p>
-        If you close the announcement of a special gathering at the top of the home page, your browser remembers that on your device, so it
-        stays closed on your next visit. Nothing is sent to us. Clearing this site's data in your browser settings brings it back.
-      </p>
 
       {SITE.offline && (
         <>

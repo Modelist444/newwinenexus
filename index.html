@@ -17,9 +17,6 @@
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        // The announcement under the hero: hidden once its gathering is over, or if this visitor closed it. The build
-        // writes this line from src/data/events.ts (scripts/prerender.mjs, eventStripScript).
-        /*event-strip*/
         try {
           var n = navigator, c = n.connection || {};
           var lite =

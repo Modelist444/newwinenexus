@@ -575,13 +575,6 @@ html[data-menu-open] .mobile-bar {
   display: none;
 }
 /* Hidden (and out of the tab order) until the hero's buttons have scrolled away; see MobileActionBar */
-/* The announcement under the hero (EventStrip): hidden before the first paint once its gathering is over or when this
-   visitor closed it (the head script in index.html); its close button needs JavaScript */
-.event-strip-off #event-strip,
-html:not(.js) .event-strip-close {
-  display: none;
-}
-
 .js .mobile-bar {
   transition: transform 0.4s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), visibility 0s linear 0s;
 }
@@ -1463,20 +1456,6 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 /* "Live now": the dot breathes (opacity only) */
 .live-dot {
   animation: live-breathe 1.6s var(--ease-in-out) infinite alternate;
-}
-/* A steadier light for "Happening now" (a gathering of several days, not a stream going out this minute) */
-.live-dot-soft {
-  animation: live-breathe-soft 2.4s var(--ease-in-out) infinite alternate;
-}
-@keyframes live-breathe-soft {
-  from {
-    opacity: 0.65;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .live-dot-soft {
-    animation: none;
-  }
 }
 @keyframes live-breathe {
   from {

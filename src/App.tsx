@@ -3,7 +3,6 @@ import { SiteHeader } from './components/layout/SiteHeader';
 import { Hero } from './components/sections/Hero';
 import { MobileActionBar } from './components/layout/MobileActionBar';
 import { NextGathering } from './components/sections/NextGathering';
-import { EventStrip } from './components/sections/EventStrip';
 
 // The sections after the hero and the footer are not in the first HTML (scripts/prerender.mjs): it holds only the
 // hero and the next gathering, so a phone paints the hero sooner. They are a chunk of their own, requested as soon
@@ -57,8 +56,6 @@ export default function App() {
 
       <main id="main">
         <Hero />
-        {/* The featured special gathering (src/data/events.ts), while it is coming up or happening */}
-        <EventStrip />
         <Suspense fallback={<FirstScreen />}>{mounted ? <BelowFold /> : <FirstScreen />}</Suspense>
       </main>
 

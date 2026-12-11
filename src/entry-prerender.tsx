@@ -7,9 +7,7 @@ import { NoscriptEssentials } from './components/layout/NoscriptEssentials';
 import { SITE } from './data/site';
 import * as photos from './data/photos';
 import type { Photo } from './data/photos';
-import { eventIcs, meetingIcs } from './lib/calendar';
-import { SPECIAL_EVENTS, eventOverAt, featuredEvent } from './data/events';
-import { hideKey } from './components/sections/EventStrip';
+import { meetingIcs } from './lib/calendar';
 import { serviceWorkerSource } from './lib/serviceWorker';
 import { structuredData } from './lib/structuredData';
 
@@ -63,28 +61,7 @@ export function heldPhotoIds(): string[] {
     .map((p) => p.id);
 }
 
-/**
- * Build-time only: the calendar files, written to dist/cal/<id>.ics: one weekly file per meeting (see meetingIcsUrl),
- * and one per special gathering with published dates (see eventIcsUrl).
- */
+/** Build-time only: one weekly calendar file per meeting, written to dist/cal/<id>.ics (see meetingIcsUrl). */
 export function calendars(): [string, string][] {
-  return [
-    ...SITE.meetings.map((m): [string, string] => [m.id, meetingIcs(m)]),
-    ...SPECIAL_EVENTS.flatMap((e): [string, string][] => {
-      const ics = eventIcs(e);
-      return ics ? [[e.id, ics]] : [];
-    }),
-  ];
-}
-
-/**
- * Build-time only: a line for the head script in index.html (where it says /*event-strip*\/). The announcement under the
- * hero (EventStrip) is in the first HTML; before the first paint this hides it once its gathering is over, or when this
- * visitor has closed it, so it never shows and then jumps away. Empty when nothing is announced.
- */
-export function eventStripScript(builtAt: Date): string {
-  const e = featuredEvent(builtAt);
-  const over = e ? eventOverAt(e) : null;
-  if (!e || !over) return '';
-  return `try{if(Date.now()>=${over.getTime()}||localStorage.getItem(${JSON.stringify(hideKey(e.id))}))d.classList.add('event-strip-off')}catch(e){}`;
+  return SITE.meetings.map((m) => [m.id, meetingIcs(m)]);
 }
