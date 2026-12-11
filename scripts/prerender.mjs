@@ -22,9 +22,9 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const indexPath = path.join(dist, 'index.html');
 
-const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags, pages, noscript } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
+const { render, calendars, serviceWorker, heldPhotoIds, structuredDataTags, pages, noscript, eventStripScript } = await import(pathToFileURL(path.join(ssrDir, 'entry-prerender.js')).href);
 
-// 4. Calendar files: a real .ics per weekly meeting (iPhones open these far more reliably than data: links)
+// 4. Calendar files: a real .ics per weekly meeting and per dated special gathering (iPhones open these far more reliably than data: links)
 fs.mkdirSync(path.join(dist, 'cal'), { recursive: true });
 for (const [id, ics] of calendars()) fs.writeFileSync(path.join(dist, 'cal', `${id}.ics`), ics);
 const appHtml = await render();
@@ -36,6 +36,11 @@ if (!html.includes(marker)) throw new Error(`prerender: ${marker} not found in d
 html = html.replace(marker, () => `<div id="root">${appHtml}</div>${noscript()}`);
 
 // 1b. Structured data (src/lib/structuredData.ts), from the same data as the page
+// 1c. The announcement under the hero: hidden before the first paint once its gathering is over (see eventStripScript)
+const stripMarker = '/*event-strip*/';
+if (!html.includes(stripMarker)) throw new Error(`prerender: ${stripMarker} not found in dist/index.html`);
+html = html.replace(stripMarker, () => eventStripScript(new Date()));
+
 const ldMarker = '<!--structured-data-->';
 if (!html.includes(ldMarker)) throw new Error(`prerender: ${ldMarker} not found in dist/index.html`);
 html = html.replace(ldMarker, () => structuredDataTags());
