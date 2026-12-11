@@ -17,7 +17,7 @@ If something goes wrong, nothing reaches the live site until you ship, so you ca
 | What you want to change | File | What to edit |
 |---|---|---|
 | Meeting names, days, times and descriptions | `src/data/site.ts` | `meetings` |
-| Special gatherings (Prayer Surges, Healing Streams, I-NWAS) | `src/data/gatherings.ts` | `SPECIAL_GATHERINGS` (keep `when` and `months` in agreement) |
+| Special gatherings: every one, its dates, flyer and status | `src/data/events.ts` | `SPECIAL_EVENTS` (see "Special gatherings" below) |
 | Venue name and address | `src/data/site.ts` | `venue` |
 | Map pin and directions | `src/data/site.ts` | `venue.lat` and `venue.lng`, and the same two numbers inside `venue.directionsUrl`; `venue.mapsLink` is the "Open in Google Maps" link |
 | Giving accounts | `src/data/churchData.ts` | `BANK_ACCOUNTS`. Change these with great care, check every digit against the bank, and replace `public/Giving.jpg` so the downloadable image matches |
@@ -30,14 +30,16 @@ If something goes wrong, nothing reaches the live site until you ship, so you ca
 | Before you come (questions and answers) | `src/data/faq.ts` | Write an answer between the quotes of any waiting question. Questions with no answer stay hidden |
 | Testimonies | `src/data/testimonies.ts` | Add a story only with the person's permission, and record how and when it was given. Only stories with `given: true` appear |
 | Photos approved for the gallery | `src/data/site.ts` | `approvedPhotos`: a photo that may show someone under 18 stays hidden until its id is listed here |
-| Which photos the gallery shows, and in what order | `src/data/photos.ts` | `GALLERY_INWAS` and `GALLERY_GRADUATION` |
+| Which photos the gallery shows, and in what order | `src/data/photos.ts` | `GALLERY_STORIES`, and the lists it names (`GALLERY_INWAS`, `GALLERY_DNWAS_2026`, `GALLERY_GRADUATION`) |
 | Privacy page and accessibility statement | `src/pages/Privacy.tsx` and `src/pages/Accessibility.tsx` | The wording between the tags; change the `UPDATED` date when you do |
 | Downloadable meetings flyer | `public/Sunday and Monday Flyer.jpg` | Replace the file, keeping the same name |
 
 Every content file starts with a short explanation and an example to copy. Read it before you add anything.
 
 Things that update by themselves when you change the files above: the next-gathering countdown, the calendar, the
-footer, search-engine information (meeting times, address and answered questions), and the site map.
+footer, search-engine information (meeting times, special gatherings with dates, address and answered questions), and
+the site map. A special gathering's status (coming up, happening now, past) follows from its dates and today's date in
+Jos, so it changes by itself without anyone editing the site.
 
 ### Photos
 
@@ -89,6 +91,94 @@ Then:
   everything else is Teachings.
 - Search engines get the 50 newest videos' details from the page itself (VideoObject structured data, written at
   build time from the same list), so nothing else needs updating.
+
+### Special gatherings
+
+Every special gathering lives in one place: `SPECIAL_EVENTS` in `src/data/events.ts`. The page builds everything
+from it: the year calendar in Special gatherings, a card for each gathering, the announcement under the hero, the
+phone bar's "Join us" button while a gathering is on, the "Add to calendar" file, the list for visitors without
+JavaScript, the Gallery's name for its photos, and the search-engine information. Change a fact there and it changes
+everywhere. Never add a date, time, venue, speaker or description the ministry has not published; anything left out
+is simply not shown.
+
+There are two kinds:
+
+- **Every year** (Prayer Surges, Healing Streams): no `year`; `every` says how often in words (`'Monthly'`) and
+  `months` lists the months (1 = January). These are never marked past.
+- **One year** (the summits, the Prophetic School): `year` and `months`, and, only when a flyer gives them, `start` and
+  `end` (`'2026-12-10'`), `times`, `theme`, `venue`, `speakers` and `flyer`.
+
+How the status works, always in Jos time (WAT):
+
+| The gathering has | Coming up | Happening now | Past |
+|---|---|---|---|
+| `start` and `end` dates | before its first day | from 00:00 on its first day to 23:59 on its last day | from 00:00 the day after its last day |
+| a month only | before that month | during that month (shown as "This month") | after that month |
+
+Only a gathering with real dates gets "Add to calendar", a dated search-engine entry and the announcement. A
+month-only gathering shows its month and nothing more.
+
+#### Add a gathering
+
+1. Copy an entry in `SPECIAL_EVENTS` and change it. Give it a new `id` in lower case with hyphens and its year, e.g.
+   `'april-nwas-2027'`; it is also the page address of its card (`/#april-nwas-2027`).
+2. Month only: `name`, `year`, `months`. Add `short` if the name is long (the calendar shows `short`).
+3. With a flyer:
+   - Put the portrait and landscape flyer JPGs in `public/`.
+   - Make the display copies (AVIF and WebP, no camera or location data):
+     ```bash
+     npm install --no-save sharp
+     node scripts/export-flyer.mjs "public/<portrait>.jpg" "public/<landscape>.jpg" <id>
+     ```
+   - Fill in `flyer`: the two file paths, the width and height the script prints, `stem` set to the `<id>` you used,
+     and `alt`: what the flyer says, in a sentence or two, for visitors who cannot see it.
+   - Copy `start`, `end`, `times`, `theme`, `venue` and `speakers` exactly as the flyer prints them. Set
+     `venue.atChurch` to `true` only when it is the church's own building (then "Directions" uses the church's map pin).
+4. To announce it under the hero and point "Join us" to it while it runs, add `featured: true` (it needs `start`). One
+   gathering at a time. The announcement shows from the deploy that adds it until its last day is over; a visitor can
+   close it.
+5. Preview, check the calendar, the card and the announcement, then ship.
+
+When a new year starts, add that year's gatherings. Until a gathering of the new year is listed, the calendar keeps
+showing the year just past.
+
+#### Edit a gathering
+
+Change the words in its entry. Keep `months` in agreement with `start`. If the flyer changes, replace the JPG
+files and run the export again with the same `<id>`.
+
+#### Archive a gathering
+
+Nothing to do when it ends: it turns "Past" by itself, the announcement goes, and "Join us" returns to the next weekly
+gathering. Its card stays, as a record of the year. To take a past gathering off the page altogether, delete its entry
+from `SPECIAL_EVENTS`. If it has a photo story, remove that from `GALLERY_STORIES` in `src/data/photos.ts` first,
+since the Gallery takes the story's name from the gathering. Its flyer files can stay in `public/` or be deleted.
+
+One thing does not move by itself: visitors without JavaScript, and search engines, see the page as it was on the
+last deploy. After a featured gathering ends, ship any change (or run the deploy again from the Actions tab) so
+that view moves on too.
+
+#### Conference photos (the December New Wine Apostolic Summit)
+
+Its photo story is ready and hidden: `GALLERY_DNWAS_2026` in `src/data/photos.ts` is empty, so the Gallery does not
+show it. When the photos arrive:
+
+1. Check every photo for children and anyone who could be under 18, backgrounds included. Hold those back and list
+   them in `HELD_PHOTOS` in `src/data/photos.ts` with the reason.
+2. Run the rest through the photo pipeline (`docs/notes/photo-pipeline.md`): it crops out the photographer's stamp,
+   converts to sRGB, removes all camera and location data, and writes the AVIF and WebP sizes into
+   `public/images/photos/`.
+3. For each photo, add an entry in `src/data/photos.ts` like the others, with `event: 'december-nwas-2026'`.
+4. List them in `GALLERY_DNWAS_2026`, the cover first. The story appears in the Gallery, the heading's count
+   ("Three gatherings, told in pictures") follows, and the summit's card gets a "See the photos" button.
+5. The "Every photo" grid (`LIBRARY`, written by the photo pipeline) is a developer job: its `lib()` helper names
+   the gathering from the file name (`lib-g...` is the graduation, anything else the August summit), so give the
+   summit's library photos their own prefix, teach `lib()` that prefix, and add the summit to the line under "Every
+   photo" in `src/components/sections/Library.tsx`.
+6. Preview, run the checks, ship.
+
+The event turns past by itself after 13 December 2026 (from 00:00 WAT on 14 December): there is no switch to flip.
+To show the recap without waiting, you can only change the dates, and only if the ministry's dates were wrong.
 
 ## Preview
 
