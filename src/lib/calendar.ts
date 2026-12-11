@@ -1,4 +1,5 @@
-import { SITE, type Meeting, type Weekday } from '../data/site';
+import { SITE, formatTime, type Meeting, type Weekday } from '../data/site';
+import type { SpecialEvent } from '../data/events';
 
 const DAYS: Weekday[] = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const ICS_DAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
@@ -62,4 +63,47 @@ export function meetingIcsUrl(meeting: Meeting): string {
 
 export function meetingIcsHref(meeting: Meeting): string {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(meetingIcs(meeting))}`;
+}
+
+/**
+ * A special gathering with published dates (src/data/events.ts) as one all-day calendar entry over its days: the
+ * session times go in the notes, as the flyer gives no end times. Null for a gathering without exact dates.
+ */
+export function eventIcs(e: SpecialEvent): string | null {
+  if (!e.start) return null;
+  const day = (d: string) => d.replace(/-/g, '');
+  const after = new Date(`${e.end ?? e.start}T00:00:00Z`);
+  after.setUTCDate(after.getUTCDate() + 1);
+  const notes = [
+    e.theme ? `Theme: ${e.theme}` : '',
+    ...(e.times ?? []).map((t) => `${t.label}: ${formatTime(t.time)} ${SITE.timezoneLabel}, ${t.days}`),
+    e.venue?.atChurch ? `Directions: ${SITE.venue.directionsUrl}` : '',
+    `Details: ${SITE.url}/#${e.id}`,
+  ].filter(Boolean);
+  return [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//New Wine School of the Spirit//Website//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    `UID:${e.id}@newwinenexus.com`,
+    `DTSTAMP:${utcStamp(new Date())}`,
+    `DTSTART;VALUE=DATE:${day(e.start)}`,
+    `DTEND;VALUE=DATE:${after.toISOString().slice(0, 10).replace(/-/g, '')}`,
+    `SUMMARY:${escapeIcs(e.name)}`,
+    ...(e.venue ? [`LOCATION:${escapeIcs(`${e.venue.name}, ${e.venue.address}`)}`] : []),
+    ...(e.venue?.atChurch ? [`GEO:${SITE.venue.lat};${SITE.venue.lng}`] : []),
+    `DESCRIPTION:${escapeIcs(notes.join('\n'))}`,
+    `URL:${SITE.url}/#${e.id}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+}
+
+/** Where a special gathering's "Add to calendar" points: /cal/<id>.ics, written by the build (a data: link in development) */
+export function eventIcsUrl(e: SpecialEvent): string | null {
+  const ics = eventIcs(e);
+  if (!ics) return null;
+  return import.meta.env.DEV ? `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}` : `/cal/${e.id}.ics`;
 }

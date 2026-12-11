@@ -1,4 +1,5 @@
 import { SITE, formatTime } from '../../data/site';
+import { calendarYear, eventsOfYear, eventWhen } from '../../data/events';
 
 /**
  * Build-time only (scripts/prerender.mjs puts it in a <noscript> after the page): the essentials for visitors
@@ -7,6 +8,9 @@ import { SITE, formatTime } from '../../data/site';
  */
 export function NoscriptEssentials() {
   const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
+  // Special gatherings of the year as of the build (src/data/events.ts): names and dates or months only, no status
+  const year = calendarYear(new Date());
+  const specials = eventsOfYear(year);
   return (
     <div className="theme-paper section-y !pt-0">
       <div className="container-x grid gap-12 md:grid-cols-2">
@@ -22,6 +26,28 @@ export function NoscriptEssentials() {
             ))}
           </ul>
           <p className="mt-2 text-sm text-fg-muted">All times are West Africa Time (UTC+1).</p>
+        </section>
+        <section id="special-gatherings" aria-labelledby="ns-special">
+          <h2 id="ns-special" className="font-heading text-step-3 font-medium text-fg-strong">
+            Special gatherings
+          </h2>
+          <ul className="mt-4 space-y-2 text-fg">
+            {specials.map((e) => (
+              <li key={e.id} id={e.id}>
+                <strong className="text-fg-strong">{e.name}</strong>: {eventWhen(e)}
+                {e.flyer && (
+                  <>
+                    {' '}
+                    (
+                    <a href={encodeURI(e.flyer.portrait.src)} className="link-quiet">
+                      the flyer
+                    </a>
+                    )
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
         <section id="visit" aria-labelledby="ns-visit">
           <h2 id="ns-visit" className="font-heading text-step-3 font-medium text-fg-strong">
