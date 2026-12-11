@@ -238,10 +238,19 @@ library.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.t
 // 8. The pictures: YouTube's own 320 px thumbnail for every video, and a large one for the newest full-length videos
 //    (the one shown large at the top of Watch, and the next two, ready for the next run). Saved as YouTube gives
 //    them (they carry no camera data); pictures of videos no longer in the library are removed.
+// A dropped connection is tried again (three tries, a moment apart), so one bad moment on a slow line does not stop the run
 const getImage = async (id, names) => {
   for (const name of names) {
-    const r = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`, { headers: HEADERS });
-    if (r.ok) return Buffer.from(await r.arrayBuffer());
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const r = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`, { headers: HEADERS });
+        if (r.ok) return Buffer.from(await r.arrayBuffer());
+        break;
+      } catch (err) {
+        if (attempt === 3) throw err;
+        await new Promise((done) => setTimeout(done, 2000 * attempt));
+      }
+    }
   }
   return null;
 };
