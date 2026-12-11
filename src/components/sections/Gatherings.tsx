@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
 import { ArrowRight, CalendarPlus, Download, MapPin, Share2 } from 'lucide-react';
 import { SITE, formatTime, type Meeting } from '../../data/site';
-import { SPECIAL_GATHERINGS } from '../../data/gatherings';
-import { EVENTS, armsWide, handOnHeart, listening, purpleBanner, stolePrayer, type Photo as PhotoData } from '../../data/photos';
+import { armsWide, listening } from '../../data/photos';
 import { meetingIcsUrl, nextOccurrence } from '../../lib/calendar';
 import { localTime, useNow, visitorZone } from '../../lib/live';
 import { Photo } from '../ui/Photo';
@@ -10,16 +8,8 @@ import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ActMark } from '../ui/Vessel';
 import { NextGathering } from './NextGathering';
-
-/**
- * A photo for each special gathering, from the ministry's own photographs. Only the summit has photos of its own; the
- * other two show moments from the summit and say so in a caption, so no photo passes for a gathering it is not from.
- */
-const SPECIAL_PHOTOS: Record<string, { photo: PhotoData; focal?: readonly [number, number]; fromSummit?: boolean } | undefined> = {
-  'prayer-surges': { photo: stolePrayer, fromSummit: true },
-  'healing-streams': { photo: handOnHeart, fromSummit: true },
-  'i-nwas': { photo: purpleBanner },
-};
+import { SpecialGatherings } from './SpecialGatherings';
+import { useShareFile } from '../../hooks/useShareFile';
 
 const MEETING_PHOTO = { 'supernatural-quantum-leap': armsWide, 'school-of-the-spirit': listening } as const;
 
@@ -46,98 +36,15 @@ const FLYER_WEBP = '/images/flyer/sunday-and-monday-flyer-400.webp 400w, /images
 const FLYER_ALT =
   "Meetings flyer: Supernatural Quantum Leap with Babs Adewunmi, Sundays 9:30 AM and Mondays 4:30 PM, at the Newwine Nexus Centre in Jos.";
 
-function useShareFlyer() {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'error'>('idle');
-
-  const share = async () => {
-    const [sunday, monday] = SITE.meetings;
-    const text = `Join us at ${SITE.name}: ${sunday.day}s ${formatTime(sunday.time)} and ${monday.day}s ${formatTime(monday.time)} (${SITE.timezoneLabel}), ${SITE.venue.short}.`;
-    const url = `${SITE.url}/#gatherings`;
-    try {
-      if (navigator.share) {
-        // Share the flyer image itself where the device supports sharing files
-        try {
-          const blob = await (await fetch(FLYER_SRC)).blob();
-          const file = new File([blob], 'new-wine-meetings.jpg', { type: blob.type || 'image/jpeg' });
-          if (navigator.canShare?.({ files: [file] })) {
-            await navigator.share({ files: [file], title: SITE.name, text });
-            return;
-          }
-        } catch {
-          /* fall through to sharing the link */
-        }
-        await navigator.share({ title: SITE.name, text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text} ${url}`);
-      setStatus('copied');
-      window.setTimeout(() => setStatus('idle'), 2500);
-    } catch (err) {
-      // The visitor closing the share sheet is not an error
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      setStatus('error');
-      window.setTimeout(() => setStatus('idle'), 2500);
-    }
-  };
-
-  return { share, status };
-}
-
-/** The mark for each special gathering, in the order of SPECIAL_GATHERINGS: ink line, plum, champagne */
-const MARK = ['bg-ink-900', 'bg-plum-3', 'bg-champagne-300'];
-/** How a month holding that gathering is filled on the calendar (the monthly one is a line instead) */
-const FILL = ['', 'bg-plum-3 text-ivory-50', 'bg-champagne-300 text-ink-900'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-/**
- * The year at a glance: twelve months. A gathering held every month runs as a line along the bottom; the others
- * fill the months they fall in, with their names. A picture of the list below it (which carries the same facts in
- * words), so it is hidden from screen readers.
- */
-function YearCalendar() {
-  const everyMonth = SPECIAL_GATHERINGS.findIndex((g) => g.months.length === 12);
-  // This month, marked after the page has loaded (the prerendered page cannot know the date)
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => setNow(new Date().getMonth()), []);
-  return (
-    // Drawn for the eye only: the list below it says the same in words
-    <div aria-hidden="true" className="mt-10">
-    <ol className="grid grid-cols-6 overflow-hidden rounded-t-card border border-line md:grid-cols-12">
-      {MONTHS.map((m, i) => {
-        const j = SPECIAL_GATHERINGS.findIndex((g, k) => k !== everyMonth && g.months.includes(i + 1));
-        const borders = `${i % 6 ? 'border-l border-line' : ''} ${i >= 6 ? 'border-t border-line md:border-t-0' : ''} ${i === 6 ? 'md:border-l' : ''}`;
-        return (
-          <li
-            key={m}
-            className={`relative flex min-h-24 flex-col justify-between gap-2 p-2.5 sm:min-h-28 sm:p-4 ${borders} ${j >= 0 ? FILL[j] : 'text-fg-strong'}`}
-          >
-            <span className="flex flex-col items-start gap-1 font-heading text-lg font-medium sm:text-xl">
-              {m}
-              {now === i && (
-                <span className="rounded-full bg-champagne-300 px-1.5 py-0.5 font-body text-[0.625rem] font-bold uppercase leading-none tracking-[0.1em] text-ink-900">
-                  Now
-                </span>
-              )}
-            </span>
-            {j >= 0 && (
-              <span className={`text-[0.6875rem] font-bold leading-tight tracking-tight sm:text-sm sm:tracking-normal ${SPECIAL_GATHERINGS[j].short ? 'whitespace-nowrap' : ''}`}>{SPECIAL_GATHERINGS[j].short ?? SPECIAL_GATHERINGS[j].title}</span>
-            )}
-          </li>
-        );
-      })}
-    </ol>
-    {/* The monthly gathering runs the whole year: one labelled band under every month */}
-    {everyMonth >= 0 && (
-      <div className={`flex min-h-9 items-center rounded-b-card px-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ivory-50 sm:px-4 sm:text-xs ${MARK[everyMonth]}`}>
-        {SPECIAL_GATHERINGS[everyMonth].short ?? SPECIAL_GATHERINGS[everyMonth].title} · {SPECIAL_GATHERINGS[everyMonth].when}
-      </div>
-    )}
-    </div>
-  );
-}
-
 export function Gatherings() {
-  const { share, status } = useShareFlyer();
+  const [sunday, monday] = SITE.meetings;
+  const { share, status } = useShareFile({
+    src: FLYER_SRC,
+    fileName: 'new-wine-meetings.jpg',
+    title: SITE.name,
+    text: `Join us at ${SITE.name}: ${sunday.day}s ${formatTime(sunday.time)} and ${monday.day}s ${formatTime(monday.time)} (${SITE.timezoneLabel}), ${SITE.venue.short}.`,
+    url: `${SITE.url}/#gatherings`,
+  });
 
   return (
     <section id="gatherings" aria-labelledby="gatherings-title" className="theme-paper section-y scroll-mt-16 has-act">
@@ -261,44 +168,8 @@ export function Gatherings() {
           </aside>
         </Reveal>
 
-        {/* Special gatherings: the year as a calendar, then the gatherings themselves, keyed to its marks */}
-        <div id="special-gatherings" className="mt-28 scroll-mt-24 md:mt-36">
-          <Reveal>
-            <p className="eyebrow">Through the year</p>
-            <h3 className="mt-5 text-4xl sm:text-6xl">
-              Special <em>gatherings</em>
-            </h3>
-            <p className="mt-2 text-fg">Held at {SITE.venue.name}.</p>
-          </Reveal>
-          <Reveal>
-            <YearCalendar />
-          </Reveal>
-          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-10">
-            {SPECIAL_GATHERINGS.map((g, i) => (
-              <li key={g.id}>
-                {SPECIAL_PHOTOS[g.id] && (
-                  <figure className="mb-6">
-                    <div className="frame aspect-[4/3] overflow-hidden rounded-panel">
-                      <Photo
-                        photo={SPECIAL_PHOTOS[g.id]!.photo}
-                        focal={SPECIAL_PHOTOS[g.id]!.focal}
-                        sizes="(min-width: 768px) 30vw, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <figcaption className="mt-2 text-xs text-fg-muted">
-                      {SPECIAL_PHOTOS[g.id]!.fromSummit ? `At the ${EVENTS.inwas.title}, ${EVENTS.inwas.when}` : EVENTS.inwas.when}
-                    </figcaption>
-                  </figure>
-                )}
-                <span aria-hidden="true" className={`block h-1.5 w-12 rounded-full ${MARK[i]}`} />
-                <h4 className="mt-4 text-2xl sm:text-3xl">{g.title}</h4>
-                <p className="mt-2 text-sm font-bold uppercase tracking-[0.14em] text-accent">{g.when}</p>
-                <p className="mt-2 text-fg">{g.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Special gatherings (src/data/events.ts): the year as a calendar, the featured one, then every other */}
+        <SpecialGatherings />
       </div>
     </section>
   );
