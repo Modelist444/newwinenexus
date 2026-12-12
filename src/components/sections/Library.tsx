@@ -73,11 +73,11 @@ export function Library({ onOpen }: { onOpen: (title: string, photos: readonly L
             <img
               src={`/images/chips/${c.id}.webp`}
               alt=""
-              width={28}
-              height={28}
+              width={32}
+              height={32}
               loading="lazy"
               decoding="async"
-              className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-black/10"
+              className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-black/10"
             />
             {c.label}
             <span className="font-normal tabular-nums opacity-80">{c.count}</span>

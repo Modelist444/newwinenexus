@@ -157,7 +157,7 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
           </div>
           <p className="mt-4 text-sm text-fg">
             {EMBED
-              ? 'The player sits near the top of the page and keeps playing while you browse. Audio uses less data than video.'
+              ? 'Audio uses less data than video.'
               : 'Opens in Waystream, in a new tab. Audio uses less data than video.'}
           </p>
         </div>

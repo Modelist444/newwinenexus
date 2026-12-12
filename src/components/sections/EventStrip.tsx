@@ -52,6 +52,9 @@ export function EventStrip() {
   const happening = e.status === 'happening';
   const where = e.venue ? `${e.venue.name}, ${SITE.venue.locality}` : '';
   const action = 'btn min-h-11 px-4 text-sm';
+  // Phones: two buttons to a row, Listen live on its own row above them, so no button is ever left alone on a row
+  const listenOn = happening && !!SITE.waystreamLiveUrl;
+  const directions = !!e.venue?.atChurch;
 
   return (
     <section id="event-strip" aria-labelledby="event-strip-title" className="event-strip theme-plum relative border-y border-b-champagne-300/15 border-t-champagne-300/45">
@@ -92,9 +95,9 @@ export function EventStrip() {
             Sessions on YouTube
           </a>
         </div>
-        <div className="col-span-2 flex flex-wrap items-center gap-3 md:col-span-1 md:col-start-2 xl:col-start-3 xl:justify-end xl:pr-12">
-          {happening && <ListenButton live title={SITE.liveTitle} className={`${action} btn-primary`} />}
-          <a href={`#${e.id}`} onClick={onAnchorClick} className={`${action} ${happening && SITE.waystreamLiveUrl ? 'btn-secondary' : 'btn-primary'}`}>
+        <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center md:col-span-1 md:col-start-2 xl:col-start-3 xl:justify-end xl:pr-12">
+          {happening && <ListenButton live title={SITE.liveTitle} className={`${action} btn-primary col-span-2 sm:col-auto`} />}
+          <a href={`#${e.id}`} onClick={onAnchorClick} className={`${action} ${listenOn ? 'btn-secondary' : 'btn-primary'} ${directions ? '' : 'col-span-2 sm:col-auto'}`}>
             See the details
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>

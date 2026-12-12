@@ -71,7 +71,8 @@ export function ListenPlayer() {
   const [sunday, monday] = SITE.meetings;
   const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-  // The broadcast's title: its theme in the site's italic, the rest as given (a line never starts with its hyphen)
+  // The broadcast's title: its theme in the site's italic on its own line(s), the rest under it as given (the hyphen
+  // between them is read, not drawn, since the line break already separates them)
   const [theme, ...rest] = title.split(' - ');
   const loading = !!loaded && !frameReady;
   // Between gatherings the poster says when the next one starts, so nobody taps into a silent player unwarned
@@ -94,10 +95,8 @@ export function ListenPlayer() {
               <em>{theme}</em>
               {rest.length > 0 && (
                 <>
-                  {'\u00a0-'}
-                  {/* Wide screens: the theme on its own line, the rest under it */}
-                  <br className="hidden min-[1000px]:block" />
-                  <span className="min-[1000px]:hidden"> </span>
+                  <span className="sr-only"> - </span>
+                  <br />
                   {rest.join(' - ')}
                 </>
               )}
@@ -115,8 +114,7 @@ export function ListenPlayer() {
           <div className="listen-side min-w-0">
             {embed && (
               <p className="js-only max-w-md text-step-0 text-fg [text-wrap:pretty]">
-                {live ? 'Tap play to hear the meeting as it happens.' : 'Tap play during a gathering to hear it live.'} Audio uses less data than
-                video.
+                {live ? 'On air now, as it happens.' : 'On air during our gatherings.'} Audio uses less data than video.
               </p>
             )}
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">

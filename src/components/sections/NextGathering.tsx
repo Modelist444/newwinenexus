@@ -39,7 +39,7 @@ export function NextGathering() {
       className="theme-dark light relative isolate mt-12 scroll-mt-24 overflow-hidden rounded-card ring-1 ring-inset ring-champagne-300/15"
       style={{ '--lx': '85%', '--ly': '0%', '--light-strength': '0.2' } as CSSProperties}
     >
-      <div className="grid gap-7 p-6 sm:gap-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+      <div className="grid gap-7 p-6 sm:gap-8 sm:p-10 md:grid-cols-[1fr_auto] md:items-center lg:p-12">
         <div aria-live="polite">
           {live ? (
             <p className="inline-flex items-center gap-2.5 rounded-full bg-champagne-300 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-ink-900">
@@ -110,7 +110,7 @@ export function NextGathering() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Listen live to ${next.meeting.name} on Waystream (opens in a new tab)`}
-            className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 lg:mx-0"
+            className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 md:mx-0"
           >
             <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-400 text-ink-900">
               <Headphones className="h-8 w-8" aria-hidden="true" />
@@ -120,12 +120,13 @@ export function NextGathering() {
           /* The countdown is the vessel filling toward the gathering (docs/origin.md): the ring's level is the time
              passed since the last gathering ended, and the figures sit inside it. To the minute; nothing ticks every
              second. Before the time is known: the date and time, and the level as of the build. */
-          <div className="countdown-vessel mx-auto lg:mx-0">
+          <div className="countdown-vessel mx-auto md:mx-0">
           <Vessel level={level} className="countdown-ring">
           <dl className="relative flex gap-[clamp(0.9rem,3.5vw,1.6rem)] text-center" aria-hidden={left ? undefined : true}>
             {(left
               ? [
-                  ['Days', String(left.days).padStart(2, '0'), 'days'],
+                  // No days on the last day: the hours and minutes alone
+                  ...(left.days ? [['Days', String(left.days).padStart(2, '0'), 'days']] : []),
                   ['Hours', String(left.hours).padStart(2, '0'), 'hours'],
                   ['Minutes', String(left.minutes).padStart(2, '0'), 'minutes'],
                 ]
@@ -138,7 +139,7 @@ export function NextGathering() {
               <div key={term}>
                 <dt className="sr-only">{term}</dt>
                 <dd>
-                  <span className="numeral block text-[clamp(2rem,9vw,2.65rem)] tabular-nums sm:text-[2.85rem] lg:text-[3.25rem]">{value}</span>
+                  <span className="numeral block text-[clamp(2rem,9vw,2.65rem)] tabular-nums sm:text-[2.85rem] md:text-[2.25rem] lg:text-[3.25rem]">{value}</span>
                   <span aria-hidden="true" className="mt-1.5 block text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-fg">
                     {label}
                   </span>
@@ -148,7 +149,7 @@ export function NextGathering() {
           </dl>
           </Vessel>
           <p aria-hidden="true" className="mt-4 text-center text-xs font-bold uppercase tracking-[0.16em] text-accent">
-            {left ? 'Filling toward ' + next.meeting.day : 'The next gathering'}
+            {left ? `Until ${next.meeting.day} ${formatTime(next.meeting.time)} ${SITE.timezoneLabel}` : 'The next gathering'}
           </p>
           </div>
         )}

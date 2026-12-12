@@ -77,7 +77,7 @@ function YearCalendar({ at }: { at: Date }) {
           return (
             <li
               key={m}
-              className={`flex min-h-28 flex-col gap-2 rounded-panel p-2.5 sm:min-h-32 sm:p-3.5 ${
+              className={`flex flex-col gap-2 rounded-panel p-2.5 sm:min-h-32 sm:p-3.5 ${inMonth.length ? 'min-h-28' : 'min-h-12'} ${
                 isNow ? 'theme-dark bg-ink-900 shadow-[var(--shadow-e2)]' : gone ? 'bg-ivory-200/60' : 'bg-ivory-50 ring-1 ring-inset ring-line'
               }`}
             >
@@ -125,10 +125,7 @@ function YearCalendar({ at }: { at: Date }) {
                         ) : past ? (
                           statusLabel(e, status!)
                         ) : e.every ? (
-                          <>
-                            <span className="sm:hidden">Yearly</span>
-                            <span className="hidden sm:inline">Every year</span>
-                          </>
+                          'Yearly'
                         ) : (
                           statusLabel(e, status!)
                         )}
@@ -143,7 +140,7 @@ function YearCalendar({ at }: { at: Date }) {
       </ol>
       {monthly && (
         <div className="mt-1.5 flex min-h-10 items-center gap-3 rounded-panel bg-plum-1 px-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ivory-50 sm:mt-2 sm:px-4 sm:text-xs">
-          <span aria-hidden="true" className="h-1.5 w-8 rounded-full bg-champagne-300" />
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-champagne-300" />
           {monthly.short ?? monthly.name} · {monthly.every}
         </div>
       )}

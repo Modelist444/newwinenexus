@@ -899,6 +899,18 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     color: var(--fg-strong);
   }
 }
+/* Video cards: titles run the card's full width (headings are balanced by default, which leaves them short) */
+.video-title {
+  text-wrap: pretty;
+}
+/* Phones: a chip row that scrolls fades at its right edge, so the cut-off chip reads as more to come */
+@media (max-width: 639px) {
+  .chip-row {
+    padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+}
 /* Story viewer: each photo drifts slowly while it is shown (transform only; off for reduced motion and the lite tier) */
 .story-drift {
   animation: story-drift linear forwards;
@@ -1448,8 +1460,19 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 /* The countdown: a large vessel whose level is the week's progress toward the next gathering. Its light is softer
    than the movement rings', so the figures inside it stay crisp. */
 .countdown-ring {
-  width: clamp(15rem, 70vw, 19rem);
-  height: clamp(15rem, 70vw, 19rem);
+  width: clamp(14rem, 58vw, 19rem);
+  height: clamp(14rem, 58vw, 19rem);
+}
+/* Tablets: beside the words, so a little smaller */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .countdown-ring {
+    width: 14rem;
+    height: 14rem;
+  }
+}
+/* The surface reads as light, not a drawn rule */
+.countdown-ring .vessel-surface {
+  stroke-opacity: 0.45;
 }
 /* Above the theme's vessel colours (so the figures inside stay crisp) */
 .countdown-vessel .vessel.countdown-ring {
@@ -1551,6 +1574,40 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin-top: 0;
+  }
+}
+/* Tablets and wide screens: the words beside the player, so the section spans the page like those around it */
+@media (min-width: 768px) and (max-width: 999px) {
+  .listen-body {
+    grid-template-columns: calc(25rem + 26px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .listen-body {
+    grid-template-columns: calc(56.25rem + 26px) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2.5rem;
+  }
+  .listen-side {
+    display: block;
+    max-width: none;
+    padding-top: 2.5rem;
+  }
+  .listen-side > .listen-note {
+    margin-top: 1.75rem;
+  }
+}
+/* A player held in the other shape after a turn or a resize takes the whole width, the words under it */
+@media (min-width: 768px) and (max-width: 999px) {
+  .listen-body:has([data-lock="landscape"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .listen-body:has([data-lock="portrait"]) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* The player's frame: an inset device in plum, reserved in the first HTML so nothing moves when the poster gives way

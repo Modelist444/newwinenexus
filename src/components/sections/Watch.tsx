@@ -137,7 +137,7 @@ function LatestTeaching({ sermon }: { sermon: Sermon }) {
 /** The invitation to the channel: join live, subscribe, and what you will find there. */
 function Invitation({ empty }: { empty: boolean }) {
   return (
-    <div className="flex h-full flex-col p-7 sm:p-10 lg:p-12">
+    <div className="flex h-full flex-col p-7 sm:p-10 lg:justify-center lg:p-12">
       <p className="eyebrow">Watch online</p>
       <h2 id="watch-title" className="mt-5 font-heading text-step-4 font-medium leading-[0.95] text-fg-strong">
         {empty ? (
@@ -155,7 +155,7 @@ function Invitation({ empty }: { empty: boolean }) {
           ? "Can't be with us in person? Watch wherever you are, and subscribe to be there when we go live."
           : "Can't be with us in person? Services, teachings and live streams, wherever you are."}
       </p>
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-10">
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-10">
         <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
           <Youtube className="h-4 w-4" aria-hidden="true" />
           Subscribe on YouTube
@@ -250,7 +250,7 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
           {formatDate(sermon.date)}
           {sermon.series && <> · {sermon.series}</>}
         </p>
-        <h3 className="mt-1 line-clamp-3 text-lg leading-snug text-fg-strong [text-wrap:pretty]">{keepDate(sermon.title)}</h3>
+        <h3 className="video-title mt-1 line-clamp-3 text-lg leading-snug text-fg-strong">{keepDate(sermon.title)}</h3>
         {(sermon.speaker || sermon.scripture) && (
           <p className="mt-1 text-sm text-fg-muted">{[sermon.speaker, sermon.scripture].filter(Boolean).join(' · ')}</p>
         )}
@@ -269,7 +269,7 @@ function SermonCard({ sermon, onOpen }: { sermon: Sermon; onOpen: (s: Sermon) =>
   );
 }
 
-const PAGE = 9;
+const PAGE = 12;
 
 function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
   const [query, setQuery] = useState('');
