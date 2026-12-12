@@ -1,3 +1,4 @@
+import { Maximize2 } from 'lucide-react';
 import { useState } from 'react';
 import { EVENTS, LIBRARY, PHOTO_GROUPS, type LibraryPhoto, type PhotoGroup } from '../../data/photos';
 import { SITE } from '../../data/site';
@@ -100,6 +101,10 @@ export function Library({ onOpen }: { onOpen: (title: string, photos: readonly L
                 decorative
                 className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"
               />
+              {/* On hover and focus: the tile opens full screen */}
+              <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-ink-950/75 text-ivory-50 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Maximize2 className="h-4 w-4" />
+              </span>
             </button>
           </li>
         ))}

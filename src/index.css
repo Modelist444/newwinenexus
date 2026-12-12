@@ -1785,6 +1785,12 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   }
 }
 
+/* Phones: the poster's title a step below the section's heading just above it */
+@media (max-width: 639px) {
+  .listen-poster-title {
+    font-size: 1.125rem;
+  }
+}
 /* The summit flyer as the poster's artwork while the summit is on (never tinted) */
 .listen-poster-art.is-flyer {
   width: 9.5rem;

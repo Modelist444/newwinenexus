@@ -118,8 +118,8 @@ function LatestTeaching({ sermon }: { sermon: Sermon }) {
       {/* The caption under the picture, never over the flyer's own lettering */}
       <div id="watch-latest-caption" className="flex flex-1 flex-col justify-center gap-1.5 border-t border-champagne-300/20 px-5 py-5 sm:px-8 sm:py-6">
         <p className="text-sm text-fg-muted">
-          <span className="font-bold uppercase tracking-[0.16em] text-accent">Latest</span>
-          <span aria-hidden="true"> · </span>
+          <span className="block font-bold uppercase tracking-[0.16em] text-accent sm:inline">Latest</span>
+          <span aria-hidden="true" className="hidden sm:inline"> · </span>
           <span className="whitespace-nowrap">Uploaded {formatDate(sermon.date)}</span>
           {length && (
             <>
@@ -318,13 +318,13 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
                 setQuery(e.target.value);
                 setLimit(PAGE);
               }}
-              placeholder="Titles and descriptions"
+              placeholder="Search"
               className="h-12 w-full rounded-full border border-line-strong bg-surface-1 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
         </label>
         {years.length > 1 && (
-          <label className="block w-28 shrink-0 sm:w-44">
+          <label className="block w-36 shrink-0 sm:w-44">
             <span className="mb-1.5 block text-sm font-bold text-fg">Year</span>
             <select
               value={year}

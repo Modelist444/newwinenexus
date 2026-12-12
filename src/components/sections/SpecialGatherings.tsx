@@ -164,6 +164,13 @@ function YearCalendar({ at }: { at: Date }) {
           );
         })}
       </ol>
+      {/* Phones: what the dots mean */}
+      <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-fg-muted sm:hidden">
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-champagne-300" />Now</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-plum-1" />Coming up</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-plum-3" />Yearly</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border border-dashed border-dusk" />Past</span>
+      </p>
       {monthly && (
         <div className="mt-1.5 flex min-h-10 items-center gap-3 rounded-panel bg-plum-1 px-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ivory-50 sm:mt-2 sm:px-4 sm:text-xs">
           <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-champagne-300" />
