@@ -5,6 +5,7 @@ import { eventWhen, featuredEvent, statusLabel } from '../../data/events';
 import { useNow, useWrittenAt } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
 import { FlyerPicture } from '../ui/FlyerPicture';
+import { ListenButton } from '../ui/ListenLive';
 
 /** The key a closed announcement is remembered under, on the visitor's own device only (see the privacy page) */
 export const hideKey = (id: string) => `nw-hide-${id}`;
@@ -70,16 +71,12 @@ export function EventStrip() {
           <p className="flex flex-wrap items-center gap-x-2 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-champagne-300 sm:text-xs">
             {happening && <span aria-hidden="true" className="live-dot-soft h-2 w-2 rounded-full bg-champagne-300 shadow-[0_0_0_3px_rgb(243_214_176/0.18)]" />}
             {statusLabel(e, e.status)}
-            {e.theme && (
-              <span className="hidden font-normal normal-case tracking-normal text-fg sm:inline">
-                <span aria-hidden="true" className="mr-2">·</span>
-                {e.theme}
-              </span>
-            )}
           </p>
           <h2 id="event-strip-title" className="mt-1.5 text-balance font-heading text-[1.25rem] font-medium leading-[1.1] tracking-[-0.02em] text-fg-strong sm:text-[1.75rem]">
             {e.name}
           </h2>
+          {/* The theme as the summit's subtitle; the event keeps the name the ministry gives it */}
+          {e.theme && <p className="mt-1 font-serif text-base italic leading-snug text-champagne-300 sm:text-lg">{e.theme}</p>}
           <p className="mt-1.5 text-sm text-fg sm:text-base">
             <span className="whitespace-nowrap">{eventWhen(e, false)}</span>
             {where && <span className="block">{where}</span>}
@@ -89,14 +86,15 @@ export function EventStrip() {
             target="_blank"
             rel="noopener noreferrer"
             className="link-quiet mt-0.5 inline-flex min-h-11 items-center gap-2 text-sm"
-            aria-label="Watch the sessions on YouTube: our channel (opens in a new tab)"
+            aria-label="The sessions on YouTube: our channel (opens in a new tab)"
           >
             <Youtube className="h-4 w-4 text-champagne-300" aria-hidden="true" />
-            Watch the sessions on YouTube
+            Sessions on YouTube
           </a>
         </div>
         <div className="col-span-2 flex flex-wrap items-center gap-3 md:col-span-1 md:col-start-2 xl:col-start-3 xl:justify-end xl:pr-12">
-          <a href={`#${e.id}`} onClick={onAnchorClick} className={`${action} btn-primary`}>
+          {happening && <ListenButton live title={SITE.liveTitle} className={`${action} btn-primary`} />}
+          <a href={`#${e.id}`} onClick={onAnchorClick} className={`${action} ${happening && SITE.waystreamLiveUrl ? 'btn-secondary' : 'btn-primary'}`}>
             See the details
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>

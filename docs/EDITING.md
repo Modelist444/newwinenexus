@@ -24,6 +24,7 @@ If something goes wrong, nothing reaches the live site until you ship, so you ca
 | Email addresses, phone numbers, social links | `src/data/churchData.ts` | `CONTACTS` |
 | WhatsApp number | `src/data/site.ts` | `whatsapp`: international format with no `+` or spaces, e.g. `'2348012345678'`. Empty `''` hides every WhatsApp button |
 | Prayer form sending | `src/data/site.ts` | `forms.web3formsAccessKey`: a free key from web3forms.com. While it is empty, the form opens the visitor's own email app instead of sending |
+| Live audio (Listen live) | `src/data/site.ts` | `waystreamLiveUrl`, `waystreamChannelUrl`, `liveTitle` and `liveTitleEvent` (see "Live audio" below) |
 | Videos in the Watch section | `src/data/sermons.ts` | run the import, or `MANUAL_SERMONS` and `HIDDEN_VIDEOS` (see "Videos" below) |
 | Our leadership | `src/data/leadership.ts` | Fill in `title`, `bio` and `photo`. A person appears only once they have a bio or a photo |
 | What we believe | `src/data/beliefs.ts` | Add one entry per belief, in the ministry's approved words. The section appears with the first entry |
@@ -91,6 +92,30 @@ Then:
   everything else is Teachings.
 - Search engines get the 50 newest videos' details from the page itself (VideoObject structured data, written at
   build time from the same list), so nothing else needs updating.
+
+### Live audio (Waystream)
+
+The ministry streams in audio on Waystream. Waystream offers no embed, and its pages refuse to appear inside another
+website (they send `X-Frame-Options: DENY` and `frame-ancestors 'none'`, checked on 12 December 2026), so the site
+does not play the audio itself. Every "Listen live" button is a plain link that opens the live page in a new tab.
+Nothing is requested from Waystream until a visitor clicks.
+
+In `src/data/site.ts`:
+
+- `waystreamLiveUrl`: the live page. Empty `''` removes every Listen live button and card.
+- `waystreamChannelUrl`: the channel page, linked from the Listen live card. Empty hides that link.
+- `liveTitle`: the broadcast's title, exactly as the ministry gives it, shown on the card.
+- `liveTitleEvent`: the id of a special gathering in `src/data/events.ts`. The title shows only while that gathering
+  is happening. Empty `''` shows the title at all times. After the gathering the card shows the weekly meetings.
+
+Where it appears: the hero's meeting strip, the next-gathering card, Gatherings, Watch, the announcement of a
+featured gathering while it is happening, and the phone's action bar. Visitors without JavaScript get a plain link.
+
+The label says "Live now" only while a weekly meeting is on (its time in `meetings`, for its `durationMinutes`)
+or while the featured special gathering is happening (its dates in `events.ts`). The rest of the time it says
+"Listen on Waystream" and claims nothing. To change those hours, change the meeting times or the gathering's dates.
+
+If Waystream one day offers an official embed, a developer can add a click-to-load player; check the headers again first.
 
 ### Special gatherings
 

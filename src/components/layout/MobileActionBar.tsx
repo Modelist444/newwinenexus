@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { HandHeart, Navigation, Sparkles } from 'lucide-react';
+import { HandHeart, Headphones, Navigation, Sparkles } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { featuredEvent } from '../../data/events';
 import { upcoming, useNow } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
+import { useListen } from '../ui/ListenLive';
 
 /**
  * Phones and small tablets: a fixed bar with the three things visitors come for.
@@ -39,6 +40,7 @@ export function MobileActionBar() {
   const special = now ? featuredEvent(now) : null;
   const summit = special?.status === 'happening' ? special : null;
   const shown = usePastHeroButtons();
+  const listen = useListen();
   const item =
     'flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[0.8125rem] font-bold leading-none transition-colors';
   const join = `${item} bg-champagne-400 text-ink-900 hover:bg-champagne-300`;
@@ -78,6 +80,19 @@ export function MobileActionBar() {
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             Join us
+          </a>
+        )}
+        {listen.on && (
+          <a
+            href={SITE.waystreamLiveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Listen live${listen.live ? ', live now' : ''}, in audio on Waystream (opens in a new tab)`}
+            className={`${item} relative text-ivory-50 hover:bg-white/10`}
+          >
+            <Headphones className="h-4 w-4 text-champagne-300" aria-hidden="true" />
+            {listen.live && <span aria-hidden="true" className="live-dot absolute left-[calc(50%+0.55rem)] top-2 h-2 w-2 rounded-full bg-wine-500 ring-2 ring-ink-900" />}
+            Listen live
           </a>
         )}
         <a href="#give" onClick={onAnchorClick} className={`${item} text-ivory-50 hover:bg-white/10`}>

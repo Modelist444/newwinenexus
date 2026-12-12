@@ -4,6 +4,7 @@ import { SITE, formatTime } from '../../data/site';
 import { tambourineFull } from '../../data/photos';
 import { onAnchorClick } from '../../lib/scroll';
 import { Photo, type PhotoCrop } from '../ui/Photo';
+import { ListenLink } from '../ui/ListenLive';
 
 /*
  * The hero's entrance runs on CSS keyframes (.hero-rise, .hero-fade, .hero-nudge in index.css), because the page is
@@ -151,7 +152,7 @@ export function Hero() {
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
       <div className="hero-strip theme-dark relative">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5" style={delay(0.55)}>
+          <div className="hero-fade grid gap-5 lg:grid-cols-[minmax(0,42rem)_auto] lg:items-end lg:gap-x-16" style={delay(0.55)}>
             <dl className="grid grid-cols-2 gap-6 sm:gap-12 lg:max-w-[42rem]">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
@@ -176,6 +177,7 @@ export function Hero() {
                 );
               })}
             </dl>
+            <ListenLink className="-my-2 justify-self-start lg:my-0 lg:mb-1" />
             <p className="text-sm leading-relaxed text-fg-muted sm:hidden">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}

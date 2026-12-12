@@ -63,6 +63,22 @@ export const SITE = {
    */
   liveUrl: `${CONTACTS.socials.youtube}/live` as string,
 
+  /**
+   * Live audio on Waystream (audio only). Waystream offers no embed and its pages refuse to be framed
+   * (X-Frame-Options: DENY), so the site links out: the "Listen live" buttons open waystreamLiveUrl in a new tab.
+   * Nothing is loaded from Waystream until a visitor clicks. Empty waystreamLiveUrl = no Listen live anywhere;
+   * empty waystreamChannelUrl = no channel link.
+   */
+  waystreamChannelUrl: 'https://newwinesots.waystream.io/' as string,
+  waystreamLiveUrl: 'https://app.waystream.io/?live=@newwinesots' as string,
+  /**
+   * The title of the live broadcast, shown on the Listen live card, exactly as the ministry gives it. Shown only
+   * while the gathering named in liveTitleEvent (an id in src/data/events.ts) is happening; leave liveTitleEvent
+   * empty to show it at all times, or liveTitle empty to show none.
+   */
+  liveTitle: 'Unleashing Gate Speakings - December New Wine Apostolic Summit 2026' as string,
+  liveTitleEvent: 'december-nwas-2026' as string,
+
   social: {
     youtube: CONTACTS.socials.youtube,
     facebook: CONTACTS.socials.facebook,

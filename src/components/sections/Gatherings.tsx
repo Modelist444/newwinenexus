@@ -7,6 +7,7 @@ import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 import { ActMark } from '../ui/Vessel';
+import { ListenCard } from '../ui/ListenLive';
 import { NextGathering } from './NextGathering';
 import { SpecialGatherings } from './SpecialGatherings';
 import { useShareFile } from '../../hooks/useShareFile';
@@ -129,6 +130,11 @@ export function Gatherings() {
             );
           })}
         </ul>
+
+        {/* Live audio on Waystream: for everyone who cannot be in the room */}
+        <Reveal className="mt-14 md:mt-16">
+          <ListenCard id="listen-gatherings-title" />
+        </Reveal>
 
         {/* Flyer: the one elevated object in the section */}
         <Reveal className="mt-16 md:mt-24">

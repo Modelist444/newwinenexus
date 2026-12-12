@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
-import { CalendarPlus, MapPin, Play } from 'lucide-react';
+import { CalendarPlus, Headphones, MapPin, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { meetingIcsUrl } from '../../lib/calendar';
 import { countdown, fillLevel, josDate, localTime, nextStart, upcoming, useNow, useWrittenAt, visitorZone } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
 import { Vessel } from '../ui/Vessel';
+import { ListenButton, ListenLink } from '../ui/ListenLive';
 
 /**
  * The next gathering, live: a countdown in days, hours and minutes, the start in WAT and in the visitor's own time,
@@ -71,11 +72,8 @@ export function NextGathering() {
             )}
           </p>
           <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            {live && SITE.liveUrl ? (
-              <a href={SITE.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4">
-                <Play className="h-4 w-4" aria-hidden="true" />
-                Watch live
-              </a>
+            {live && SITE.waystreamLiveUrl ? (
+              <ListenButton live className="btn btn-primary px-4" />
             ) : (
               <a
                 href={meetingIcsUrl(next.meeting)}
@@ -86,7 +84,12 @@ export function NextGathering() {
                 Add to calendar
               </a>
             )}
-            {live ? (
+            {live && SITE.liveUrl ? (
+              <a href={SITE.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary px-4" aria-label={`${next.meeting.name} on YouTube (opens in a new tab)`}>
+                <Youtube className="h-4 w-4" aria-hidden="true" />
+                On YouTube
+              </a>
+            ) : live ? (
               <a href="#plan-visit" onClick={onAnchorClick} className="btn btn-secondary px-4">
                 Plan your visit
               </a>
@@ -97,19 +100,20 @@ export function NextGathering() {
               </a>
             )}
           </div>
+          {!live && <ListenLink className="mt-3" />}
         </div>
 
-        {live && SITE.liveUrl ? (
-          /* While live: one large target to the stream, the logo's ring around a play mark */
+        {live && SITE.waystreamLiveUrl ? (
+          /* While live: one large target to the live audio, the logo's ring around headphones */
           <a
-            href={SITE.liveUrl}
+            href={SITE.waystreamLiveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Watch ${next.meeting.name} live on YouTube`}
+            aria-label={`Listen live to ${next.meeting.name} on Waystream (opens in a new tab)`}
             className="group mx-auto hidden h-44 w-44 place-items-center sm:grid rounded-full border border-champagne-300/60 shadow-[0_0_40px_rgb(254_218_182/0.25)] transition-transform duration-500 hover:scale-105 sm:h-56 sm:w-56 lg:mx-0"
           >
             <span className="grid h-20 w-20 place-items-center rounded-full bg-champagne-400 text-ink-900">
-              <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
+              <Headphones className="h-8 w-8" aria-hidden="true" />
             </span>
           </a>
         ) : (

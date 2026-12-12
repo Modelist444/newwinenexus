@@ -8,6 +8,7 @@ import { Modal } from '../ui/Modal';
 import { LogoMark } from '../ui/Logo';
 import { Photo } from '../ui/Photo';
 import { Reveal } from '../ui/Reveal';
+import { ListenCard } from '../ui/ListenLive';
 
 const SUBSCRIBE_URL = `${SITE.social.youtube}?sub_confirmation=1`;
 /** A channel's uploads playlist id is its channel id with "UC" swapped for "UU". */
@@ -458,6 +459,9 @@ export function Watch() {
               {latest ? <LatestTeaching sermon={latest} /> : <LatestUploads />}
             </div>
           </div>
+        </Reveal>
+        <Reveal className="mt-6">
+          <ListenCard id="listen-watch-title" />
         </Reveal>
         <Reveal delay={0.08}>
           <OnTheChannel />

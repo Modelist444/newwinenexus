@@ -11,7 +11,7 @@
 import { SITE } from '../data/site';
 import { InfoPage } from './InfoPage';
 
-const UPDATED = '11 December 2026';
+const UPDATED = '12 December 2026';
 
 export const PRIVACY_META = {
   path: '/privacy/',
@@ -79,18 +79,23 @@ export function Privacy() {
         </>
       )}
 
-      <h2>Videos, the map and other sites</h2>
+      <h2>Videos, live audio, the map and other sites</h2>
       <ul>
         <li>
           Videos come from YouTube. Nothing loads from YouTube until you press play, and the player uses YouTube's privacy-enhanced mode. Once a
           video plays, YouTube's privacy policy applies.
         </li>
         <li>
+          Live audio is on Waystream. Waystream does not allow its player inside other websites, so this site does not play it: the Listen
+          live buttons are plain links that open Waystream in a new tab. This site loads nothing from Waystream and tells Waystream nothing
+          before you click. Once you are on Waystream, Waystream's own privacy policy applies.
+        </li>
+        <li>
           The map in the Visit section comes from Google Maps. It loads when you scroll near it, and Google receives the usual details any
           website gets from your browser, such as your internet address. Google's privacy policy applies.
         </li>
         <li>
-          Links to YouTube, Facebook, WhatsApp, Google Maps and your email or phone app take you away from this site, and that service's own
+          Links to YouTube, Waystream, Facebook, WhatsApp, Google Maps and your email or phone app take you away from this site, and that service's own
           privacy policy applies there.
         </li>
         <li>No payment is made on this website. The Give section only shows our account details, for you to use with your own bank or app.</li>

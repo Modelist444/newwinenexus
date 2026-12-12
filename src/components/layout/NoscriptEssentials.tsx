@@ -95,6 +95,14 @@ export function NoscriptEssentials() {
                 Facebook
               </a>
             </p>
+            {SITE.waystreamLiveUrl && (
+              <p className="mt-3">
+                <a href={SITE.waystreamLiveUrl} className="link-quiet font-bold">
+                  Listen live on Waystream
+                </a>{' '}
+                <span className="text-sm text-fg-muted">(audio, opens Waystream)</span>
+              </p>
+            )}
           </section>
           <section id="give" aria-labelledby="ns-give">
             <h2 id="ns-give" className="font-heading text-step-3 font-medium text-fg-strong">
