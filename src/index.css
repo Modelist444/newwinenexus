@@ -877,6 +877,28 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     transform: scaleX(0);
   }
 }
+/* The viewer's caption on portrait screens, where the photo fills the screen: a compact frosted panel on the left,
+   lifted off the edge, so it reads on any photo and leaves most of the picture clear */
+@media (orientation: portrait) {
+  .story-caption {
+    padding: 4rem 1rem max(env(safe-area-inset-bottom), 1.25rem);
+    text-align: left;
+    background-image: linear-gradient(to top, color-mix(in srgb, var(--color-ink-950) 60%, transparent), transparent);
+  }
+  .story-caption > p {
+    width: fit-content;
+    max-width: min(100%, 34rem);
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-ink-950) 70%, transparent);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(12px);
+    font-size: 0.9375rem;
+    line-height: 1.375;
+    color: var(--fg-strong);
+  }
+}
 /* Story viewer: each photo drifts slowly while it is shown (transform only; off for reduced motion and the lite tier) */
 .story-drift {
   animation: story-drift linear forwards;
@@ -918,9 +940,10 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   }
 }
 /* The photo's frame. Phones: the 8-92% by 6-96% crop at full width under the header. Tablets: the same, narrowed when
-   the screen is short so the invitation comes up with it. Large screens: the 12-92% frame of the full file on the
-   right, just below the header (if the words need more room, the ink runs on below it). Only its height or width is ever set, never both, so it keeps its
-   exact shape and the card stays exactly on the stamp. */
+   the screen is short so the invitation comes up with it, and on the right beside the words when held sideways. Large
+   screens: the 14-87% by 4-89% frame of the full file on the right, just below the header (if the words need more
+   room, the ink runs on below it). Only its height or width is ever set, never both, so it keeps its exact shape and
+   the card stays exactly on the stamp. */
 .hero-frame {
   aspect-ratio: 3268 / 2501;
   overflow: hidden;
@@ -932,19 +955,51 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     margin-left: 2rem;
   }
 }
+/* Tablets held sideways (wider than tall, under 1024 px): the photo on the right, the words beside it, so the
+   invitation and its buttons are on the first screen, as on large screens. Phones on their side keep the stack. */
+@media (min-width: 768px) and (max-width: 1023px) and (min-aspect-ratio: 5/4) and (min-height: 480px) {
+  .hero-stage {
+    min-height: calc(5rem + 47vw * 2501 / 3268 + 2rem);
+  }
+  .hero-frame {
+    position: absolute;
+    top: 5rem;
+    right: 0;
+    width: 47vw;
+    margin: 0;
+  }
+  .hero-words {
+    padding-top: 6.5rem;
+    padding-right: calc(47vw + 2rem);
+  }
+  .hero-tagline {
+    display: none;
+  }
+}
 .hero-stage {
   --frame-max: 54vw;
-  --frame-h: min(max(37rem, 100svh - 13.5rem) - 5rem, var(--frame-max) * 2779 / 3113);
+  --frame-h: min(max(37rem, 100svh - 13.5rem) - 5rem, var(--frame-max) * 2362 / 2840);
 }
 @media (min-width: 1280px) {
   .hero-stage {
     --frame-max: 60vw;
   }
 }
+/* Large screens: 14 to 87% across and 4 to 89% down the original, a closer frame than the phones' so her face reads
+   larger, with the whole tambourine (15.4 to 38% across, down to 87.5%) still in it. The photo is placed inside the
+   frame by size and offset (.hero-photo), not object-position, since the frame crops on both sides. */
 @media (min-width: 1024px) {
   .hero-frame {
-    aspect-ratio: 3113 / 2779;
+    aspect-ratio: 2840 / 2362;
     height: var(--frame-h);
+  }
+  .hero-frame .hero-photo {
+    inset: auto;
+    left: -19.18%;
+    top: -4.71%;
+    width: 136.99%;
+    height: 117.65%;
+    max-width: none;
   }
 }
 /* The card over the stamp. In the original, the stamp is 39.2 to 61% across and 77.4 to 95% down, under her wrist and
@@ -962,12 +1017,15 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .hero-card {
   --ledge: 19.53%;
   --level: 14.42%;
-  clip-path: polygon(0 var(--ledge), 15.15% var(--ledge), 15.15% 0, 28.03% 0, 42.23% var(--level), 100% var(--level), 100% 100%, 0 100%);
+  --s1: 15.15%;
+  --s2: 28.03%;
+  --s3: 42.23%;
+  clip-path: polygon(0 var(--ledge), var(--s1) var(--ledge), var(--s1) 0, var(--s2) 0, var(--s3) var(--level), 100% var(--level), 100% 100%, 0 100%);
   background: var(--color-ink-900);
 }
 .hero-card-body {
   position: absolute;
-  left: 15.15%;
+  left: var(--s1);
   right: 0;
   top: var(--ledge);
   bottom: 0;
@@ -1027,19 +1085,22 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 @media (min-width: 1024px) {
   .hero-card,
   .hero-card-edge {
-    left: 34%;
-    top: 74.5%;
+    left: 34.52%;
+    top: 82.94%;
   }
   .hero-card {
-    --ledge: 16.47%;
-    --level: 12.16%;
+    --ledge: 28.97%;
+    --level: 21.38%;
+    --s1: 16.74%;
+    --s2: 30.96%;
+    --s3: 46.65%;
   }
   .hero-card-body {
     padding: 0.5rem 1.25rem 0 1.25rem;
   }
   .hero-card-edge {
-    width: 66%;
-    height: 25.5%;
+    width: 65.48%;
+    height: 17.06%;
   }
   .hero-edge-sm {
     display: none;
@@ -1069,6 +1130,12 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .hero-card-times .numeral {
   font-size: clamp(1.125rem, 4.2vw, 2rem);
   font-variant-numeric: tabular-nums;
+}
+/* Large screens that are short keep the times on the card, which sits lower in the closer frame: sized to fit it */
+@media (min-width: 1024px) {
+  .hero-card-times .numeral {
+    font-size: clamp(1.125rem, 1.6vw, 2rem);
+  }
 }
 .hero-card-ampm {
   font-size: 0.6875rem;
@@ -1127,7 +1194,7 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     max-width: none;
     margin: 0;
     padding-left: calc(max(0px, (100% - 80rem) / 2) + 3rem);
-    padding-right: calc(var(--frame-h) * 3113 / 2779 + 3rem);
+    padding-right: calc(var(--frame-h) * 2840 / 2362 + 3rem);
     container-type: inline-size;
   }
 }

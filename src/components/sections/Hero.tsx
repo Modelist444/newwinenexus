@@ -26,8 +26,9 @@ function Line({ children, i, className = '' }: { children: ReactNode; i: number;
 
 /**
  * The photo, whole (item 3 of the master queue): her lifted face, her hand and the tambourine, all in view, never
- * retouched. Large screens show a frame of the full file (12% to 92% across, all of its height) through object-fit
- * and object-position alone; phones and tablets get a lighter file cropped 8% to 92% across and 6% to 96% down.
+ * retouched. Large screens show a close frame of the full file (14% to 87% across, 4% to 89% down; .hero-photo in
+ * index.css), so her face reads large with the tambourine whole; phones and tablets get a lighter file cropped 8% to
+ * 92% across and 6% to 96% down.
  *
  * The photographer's stamp sits at 39 to 61% across and 77 to 95% down the original, just below her wrist. A solid card
  * with the meeting times covers exactly that corner, stepped down beside her wrist so it never covers her hand or the
@@ -45,13 +46,13 @@ export function Hero() {
         <div className="hero-frame relative mt-16 sm:mt-20 lg:absolute lg:right-0 lg:top-20 lg:mt-0">
           <Photo
             photo={tambourineFull}
-            sizes="(min-width: 1024px) 62vw, 100vw"
+            sizes="(min-width: 1024px) 70vw, 100vw"
             priority
             extraWidths={[1200]}
             crop={PHONE_CROP}
             decorative
             style={{ objectPosition: undefined }}
-            className="absolute inset-0 h-full w-full object-cover object-[50%_0%] lg:object-[60%_0%]"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-[50%_0%]"
           />
           {/* Over the photographer's stamp. Phones and tablets: the times at a glance (the strip below is under the fold).
               Large screens, where the strip is in view: where to find us, so nothing is said twice. */}
@@ -95,10 +96,10 @@ export function Hero() {
             </defs>
             <g className="hero-edge-under">
               <polyline className="hero-edge-sm" points="0,19.53 15.15,19.53 15.15,0.4 28.03,0.4 42.23,14.42 100,14.42" />
-              <polyline className="hero-edge-lg" points="0,16.47 15.15,16.47 15.15,0.4 28.03,0.4 42.23,12.16 100,12.16" />
+              <polyline className="hero-edge-lg" points="0,28.97 16.74,28.97 16.74,0.6 30.96,0.6 46.65,21.38 100,21.38" />
             </g>
             <polyline className="hero-edge-sm" points="0,19.53 15.15,19.53 15.15,0.4 28.03,0.4 42.23,14.42 100,14.42" />
-            <polyline className="hero-edge-lg" points="0,16.47 15.15,16.47 15.15,0.4 28.03,0.4 42.23,12.16 100,12.16" />
+            <polyline className="hero-edge-lg" points="0,28.97 16.74,28.97 16.74,0.6 30.96,0.6 46.65,21.38 100,21.38" />
           </svg>
         </div>
 
@@ -106,7 +107,7 @@ export function Hero() {
           <p className="hero-fade eyebrow is-lit lg:text-sm" style={delay(0)}>
             <span>
               Jos, Nigeria
-              <span className="hidden sm:inline lg:hidden xl:inline"> · {SITE.tagline}</span>
+              <span className="hero-tagline hidden sm:inline lg:hidden xl:inline"> · {SITE.tagline}</span>
             </span>
           </p>
 
