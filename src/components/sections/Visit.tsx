@@ -122,8 +122,8 @@ export function Visit() {
           </div>
         </Reveal>
 
-        {/* Tap to call: big numbers, full-width rows */}
-        <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        {/* Tap to call: big numbers, full-width rows. #contact, as in the no-JavaScript essentials, lands here. */}
+        <div id="contact" className="mt-20 grid scroll-mt-16 gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <Reveal>
             <h3 className="text-3xl sm:text-4xl">
               Call or write

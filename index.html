@@ -17,6 +17,33 @@
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        // A link to a section (/#listen): hold the browser's jump until the web fonts have loaded, then go there once.
+        // Jumping before them, the text above reflows when they arrive and the section is seen to move. The address
+        // gets its # back straight after; sections that arrive later are reached by markSectionsReady (lib/scroll.ts).
+        try {
+          var h = location.hash;
+          if (h.length > 1 && document.fonts) {
+            history.replaceState(history.state, '', location.pathname + location.search);
+            d.classList.add('cv-off');
+            var gone = 0;
+            var go = function () {
+              if (gone) return;
+              gone = 1;
+              history.replaceState(history.state, '', location.pathname + location.search + h);
+              var el = document.getElementById(decodeURIComponent(h.slice(1)));
+              if (el) el.scrollIntoView({ block: 'start' });
+            };
+            // After the first layout (which asks for the fonts), wait for them; never longer than 3 seconds
+            document.addEventListener('DOMContentLoaded', function () {
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                  document.fonts.ready.then(go);
+                });
+              });
+            });
+            setTimeout(go, 3000);
+          }
+        } catch (e) {}
         // The announcement under the hero: hidden once its gathering is over, or if this visitor closed it. The build
         // writes this line from src/data/events.ts (scripts/prerender.mjs, eventStripScript).
         /*event-strip*/
