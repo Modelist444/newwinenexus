@@ -241,8 +241,8 @@ export function StoryViewer({
         </div>
       </div>
 
-      {/* Bottom: what is happening in the photo */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 via-ink-950/60 to-transparent px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-24 text-center sm:px-8">
+      {/* Bottom: what is happening in the photo (portrait screens: a compact frosted panel, .story-caption in index.css) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 via-ink-950/60 to-transparent px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-24 text-center sm:px-8 story-caption">
         <p aria-live="polite" className="mx-auto max-w-xl text-base text-fg sm:text-lg">
           {photo.alt}
         </p>
