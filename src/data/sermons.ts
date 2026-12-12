@@ -44,6 +44,32 @@ export interface Sermon {
 // video, add its id to HIDDEN_VIDEOS below; to add one, put it in MANUAL_SERMONS.
 const IMPORTED_VIDEOS: Sermon[] = [
   {
+    "id": "yt--xmsZzlUcCA",
+    "title": "Unleashing Gate Speakings - Day 3 Morning Session (December New Wine Apostolic Summit 2026)",
+    "date": "2026-12-12",
+    "type": "video",
+    "youtubeId": "-xmsZzlUcCA",
+    "durationSeconds": 16751,
+    "description": "Welcome to Unleashing Gate Speakings - Day 3 Morning Session (December New Wine Apostolic Summit 2026)",
+    "origin": "channel",
+    "source": "https://www.youtube.com/watch?v=-xmsZzlUcCA",
+    "thumbnail": "/images/videos/-xmsZzlUcCA.jpg",
+    "poster": "/images/videos/-xmsZzlUcCA-large.jpg"
+  },
+  {
+    "id": "yt-Do843NxfDs4",
+    "title": "Unleashing Gate Speakings - Day 2 Evening Session (December New Wine Apostolic Summit 2026)",
+    "date": "2026-12-11",
+    "type": "video",
+    "youtubeId": "Do843NxfDs4",
+    "durationSeconds": 14362,
+    "description": "Welcome to Unleashing Gate Speakings - Day 2 Evening Session (December New Wine Apostolic Summit 2026)",
+    "origin": "channel",
+    "source": "https://www.youtube.com/watch?v=Do843NxfDs4",
+    "thumbnail": "/images/videos/Do843NxfDs4.jpg",
+    "poster": "/images/videos/Do843NxfDs4-large.jpg"
+  },
+  {
     "id": "yt-ouHIfBrRcdM",
     "title": "Unleashing Gate Speakings - Day 2 Morning Session ((December New Wine Apostolic Summit 2026)",
     "date": "2026-12-11",
@@ -66,8 +92,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "description": "Welcome to December New Wine Apostolic Summit - Day 1",
     "origin": "channel",
     "source": "https://www.youtube.com/watch?v=27r4sFFLB5E",
-    "thumbnail": "/images/videos/27r4sFFLB5E.jpg",
-    "poster": "/images/videos/27r4sFFLB5E-large.jpg"
+    "thumbnail": "/images/videos/27r4sFFLB5E.jpg"
   },
   {
     "id": "yt-1h7mmGSjEvc",
@@ -91,8 +116,7 @@ const IMPORTED_VIDEOS: Sermon[] = [
     "description": "Welcome to Supernatural Quantum Leap - 7th December 2026",
     "origin": "channel",
     "source": "https://www.youtube.com/watch?v=4vvoKr5LWBU",
-    "thumbnail": "/images/videos/4vvoKr5LWBU.jpg",
-    "poster": "/images/videos/4vvoKr5LWBU-large.jpg"
+    "thumbnail": "/images/videos/4vvoKr5LWBU.jpg"
   },
   {
     "id": "yt-_bwtpW6ys0s",
