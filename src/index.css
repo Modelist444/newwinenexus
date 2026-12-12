@@ -1708,25 +1708,38 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
     transform: rotate(360deg);
   }
 }
-/* "Live now" dots that stay champagne: a halo pulses outward instead of the dot fading to grey */
+/* "Live now" dots that stay champagne: a halo pulses outward instead of the dot fading to grey. Transform and
+   opacity only, so the pulse runs off the main thread (a box-shadow pulse repaints every frame). */
 .live-dot-halo {
+  position: relative;
+  flex: none;
+}
+.live-dot-halo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(243 214 176 / 0.6);
   animation: live-halo 1.8s var(--ease-out) infinite;
 }
 @keyframes live-halo {
   from {
-    box-shadow: 0 0 0 0 rgb(243 214 176 / 0.55);
+    transform: scale(1);
+    opacity: 1;
   }
   to {
-    box-shadow: 0 0 0 7px rgb(243 214 176 / 0);
+    transform: scale(3.2);
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .listen-spinner {
     animation-duration: 2.4s;
   }
-  .live-dot-halo {
+  .live-dot-halo::after {
     animation: none;
-    box-shadow: 0 0 0 3px rgb(243 214 176 / 0.25);
+    transform: scale(1.8);
+    opacity: 0.3;
   }
 }
 

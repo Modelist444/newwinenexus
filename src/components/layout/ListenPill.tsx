@@ -43,11 +43,12 @@ export function ListenPill() {
       if (c && c !== card) {
         card = c;
         cardIo.observe(c);
+        mo.disconnect();
       }
     };
-    find();
     const mo = new MutationObserver(find);
     mo.observe(document.getElementById('main') ?? document.body, { childList: true, subtree: true });
+    find();
     return () => {
       ios.forEach((io) => io.disconnect());
       cardIo.disconnect();
