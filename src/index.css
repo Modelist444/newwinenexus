@@ -1498,6 +1498,108 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   place-items: center;
   color: rgb(243 214 176 / 0.45);
 }
+/* The poster in the player's box, shaped like Waystream's player: artwork on top on phones, beside the words from
+   1000px. The whole poster is one button. */
+.listen-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(243 214 176 / 0.12), transparent 60%),
+    linear-gradient(180deg, #2a1131, #1a0a1f);
+}
+.listen-poster:focus-visible {
+  outline: 2px solid var(--color-champagne-300, #f3d6b0);
+  outline-offset: 3px;
+}
+.listen-poster-art {
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3a1544, #210829 70%);
+  box-shadow: 0 0 0 1px rgb(243 214 176 / 0.3), 0 0 0 12px rgb(243 214 176 / 0.05), 0 18px 50px -12px rgb(0 0 0 / 0.6);
+}
+.listen-poster-art img {
+  width: 62%;
+  height: auto;
+}
+.listen-poster-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.listen-poster-title {
+  display: block;
+  max-width: 22rem;
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--fg-strong);
+  text-wrap: balance;
+}
+.listen-poster-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+.listen-poster-button {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--color-champagne-400, #e9c08f);
+  color: #120613;
+  box-shadow: 0 10px 30px -8px rgb(243 214 176 / 0.45);
+  transition: transform 0.25s var(--ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .listen-poster:hover .listen-poster-button {
+    transform: scale(1.06);
+  }
+}
+@media (min-width: 1000px) {
+  .listen-player:not([data-lock="portrait"]) .listen-poster {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 2.25rem;
+    padding: 1.5rem 2.5rem 1.5rem 1.5rem;
+    text-align: left;
+    background:
+      radial-gradient(70% 120% at 0% 50%, rgb(243 214 176 / 0.1), transparent 60%),
+      linear-gradient(90deg, #2a1131, #1a0a1f);
+  }
+  .listen-player:not([data-lock="portrait"]) .listen-poster-art {
+    width: 16.25rem;
+    height: 16.25rem;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgb(243 214 176 / 0.22), 0 18px 50px -12px rgb(0 0 0 / 0.6);
+  }
+  .listen-player:not([data-lock="portrait"]) .listen-poster-body {
+    align-items: flex-start;
+  }
+  .listen-player:not([data-lock="portrait"]) .listen-poster-title {
+    max-width: 30rem;
+    font-size: 1.625rem;
+  }
+}
+
 /* While the featured gathering is on, the section continues the announcement above it */
 .listen-summit {
   border-top: 1px solid rgb(243 214 176 / 0.12);

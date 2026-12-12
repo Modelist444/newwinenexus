@@ -95,9 +95,11 @@ Then:
 
 ### Live audio (Waystream)
 
-The ministry streams in audio on Waystream. Waystream's own player sits on the home page in the Listen live section,
-right after the hero and the announcement, ready to play. Visitors press play inside it; the site never starts it,
-never reads it and never controls it.
+The ministry streams in audio on Waystream. The Listen live section, right after the hero and the announcement, shows
+a poster in the shape of Waystream's player: the broadcast's title, "Live now" at live times, a large Play button and
+the line "Plays from Waystream, which may use its own cookies and analytics." Nothing loads from Waystream until a
+visitor taps it; then Waystream's own player takes the poster's place in the same space, and the visitor presses play
+inside it. The site never starts the player, never reads it and never controls it.
 
 In `src/data/site.ts`:
 
@@ -111,11 +113,9 @@ In `src/data/site.ts`:
 - `liveTitleEvent`: the id of a special gathering in `src/data/events.ts`. The title shows only while that gathering
   is happening; afterwards the heading is "Listen live, wherever you are". Empty `''` shows the title at all times.
 
-When the player loads, so it never slows the hero, the headline or the opening: always after the page has loaded and
-the opening has finished. During live times it then loads as soon as the browser is idle; at other times when the
-visitor scrolls near it. Its space is reserved before it loads, so nothing on the page moves. It is mounted once and
-never re-created, so the audio carries on while visitors scroll; a visitor who has used it keeps the same player when
-they turn their phone. Going to another page (privacy, accessibility) stops it.
+The poster and the player share one space, reserved before anything loads, so nothing on the page moves. Once
+loaded, the player is never re-created, so the audio carries on while visitors scroll, and it keeps the shape it had
+at the tap when a phone turns. Going to another page (privacy, accessibility) stops it.
 
 Live times: "Live now" shows only while a weekly meeting is on (its time in `meetings`, for its
 `durationMinutes`) or while the featured special gathering is happening (its dates in `events.ts`). The rest of
@@ -127,8 +127,9 @@ announcement all take visitors to the player, and a small floating "Listen live"
 on the page once the hero has scrolled away (it steps aside while the player is on screen). Visitors without
 JavaScript get a plain link to the live page.
 
-Privacy: Waystream's player brings its own measurement tools (Google, Meta and Mixpanel, seen on 12 December 2026).
-The privacy page says so; if the embed is ever removed, its wording switches back by itself.
+Privacy: Waystream's player brings its own measurement tools (Google, Meta and Mixpanel, seen on 12 December 2026),
+which is why it loads only after the visitor taps. The privacy page says so; if the embed is ever removed, its
+wording switches back by itself.
 
 ### Special gatherings
 

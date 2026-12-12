@@ -28,13 +28,7 @@ export function Privacy() {
     <InfoPage path={PRIVACY_META.path} eyebrow="Privacy" title="Your privacy on this website" updated={UPDATED}>
       <h2>In short</h2>
       <ul>
-        <li>This website itself uses no cookies and no advertising, and it does not follow you around the web.</li>
-        {embed && (
-          <li>
-            The live audio player on the home page is Waystream's own, and it brings Waystream's own measurement tools with it (see "Videos, live
-            audio, the map and other sites" below).
-          </li>
-        )}
+        <li>This website sets no cookies and uses no advertising, and it does not follow you around the web.</li>
         <li>We only receive information about you if you choose to send us a message.</li>
         <li>We never sell or share what you send us.</li>
       </ul>
@@ -94,11 +88,11 @@ export function Privacy() {
         </li>
         {embed ? (
           <li>
-            Live audio comes from Waystream. Its player is part of the home page, so it is ready when you want to listen: it loads when you scroll
-            near it, or shortly after the page has loaded during our meeting times and special gatherings. When it loads, Waystream receives the
-            usual details any website gets from your browser, such as your internet address, and may collect standard connection data. Its player
-            also loads measurement and advertising tools from Google, Meta (Facebook) and Mixpanel; we saw these when we checked on 12 December
-            2026. Nothing plays until you press play. Waystream's privacy policy applies to the player.
+            Live audio comes from Waystream. The Listen live section shows our own picture of the player, and nothing loads from Waystream until
+            you choose to play by tapping it. Then Waystream's player loads in its place. From that moment Waystream receives the usual details any
+            website gets from your browser, such as your internet address, and its player may use its own cookies and analytics: when we checked on
+            12 December 2026 it loaded measurement and advertising tools from Google, Meta (Facebook) and Mixpanel. Waystream's privacy policy
+            applies to the player. The Open in Waystream link takes you to Waystream's own site instead.
           </li>
         ) : (
           <li>

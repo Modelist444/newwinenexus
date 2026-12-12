@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { ArrowUpRight, Headphones, Youtube } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowUpRight, Headphones, Play, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { eventWhen, featuredEvent } from '../../data/events';
 import { useNow, useWrittenAt } from '../../lib/live';
@@ -14,16 +14,8 @@ import { eventById, eventStatus } from '../../data/events';
  */
 const WIDE = '(min-width: 1000px)';
 
-/**
- * When the player may load, so it never competes with the hero, the headline or the opening: after the page's load
- * event and once the opening is over (index.html adds .intro-done, or there was no opening). Then at live times (a
- * weekly meeting on, or the featured gathering happening) as soon as the browser is idle, so it is ready when people
- * come to listen; at other times when the visitor scrolls near it.
- */
-function useReadyToLoad(box: RefObject<HTMLElement | null>, live: boolean) {
-  const [settled, setSettled] = useState(false);
-  const [ready, setReady] = useState(false);
-  // Offline (the site itself still opens from the service worker): no player until the connection is back
+/** Online or not (the site itself still opens offline, from the service worker) */
+function useOnline(): boolean {
   const [online, setOnline] = useState(true);
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -35,80 +27,19 @@ function useReadyToLoad(box: RefObject<HTMLElement | null>, live: boolean) {
       window.removeEventListener('offline', update);
     };
   }, []);
-  useEffect(() => {
-    const d = document.documentElement;
-    const check = () => {
-      const introOver = !d.classList.contains('intro') || d.classList.contains('intro-done');
-      if (document.readyState === 'complete' && introOver) setSettled(true);
-    };
-    const mo = new MutationObserver(check);
-    mo.observe(d, { attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('load', check);
-    check();
-    return () => {
-      mo.disconnect();
-      window.removeEventListener('load', check);
-    };
-  }, []);
-  useEffect(() => {
-    if (!settled || ready || !online) return;
-    if (live) {
-      // Safari has no requestIdleCallback: a short timeout instead
-      const w = window as Partial<Window> & Window;
-      if (typeof w.requestIdleCallback === 'function') {
-        const id = w.requestIdleCallback(() => setReady(true), { timeout: 3000 });
-        return () => w.cancelIdleCallback(id);
-      }
-      const id = window.setTimeout(() => setReady(true), 300);
-      return () => window.clearTimeout(id);
-    }
-    const el = box.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setReady(true), { rootMargin: '400px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [settled, live, ready, online, box]);
-  return { ready, online };
+  return online;
 }
 
 /**
- * Portrait or landscape for the current width. Once the visitor has used the player it keeps its orientation, so
- * rotating a phone or resizing the window never reloads it and cuts the audio. Using it is noticed only the way the
- * browser reports it to the page (focus moving into the frame); the player itself is never read or controlled.
- */
-function useOrientation(frame: RefObject<HTMLIFrameElement | null>) {
-  const [wide, setWide] = useState<boolean | null>(null);
-  const [locked, setLocked] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(WIDE);
-    let used = false;
-    const onBlur = () =>
-      window.setTimeout(() => {
-        if (frame.current && document.activeElement === frame.current) {
-          used = true;
-          setLocked(true);
-        }
-      }, 0);
-    const onChange = () => !used && setWide(mq.matches);
-    setWide(mq.matches);
-    window.addEventListener('blur', onBlur);
-    mq.addEventListener('change', onChange);
-    return () => {
-      window.removeEventListener('blur', onBlur);
-      mq.removeEventListener('change', onChange);
-    };
-  }, [frame]);
-  return { orientation: (wide ? 'landscape' : 'portrait') as 'landscape' | 'portrait', known: wide !== null, locked };
-}
-
-/**
- * Listen live (the waystream* settings in src/data/site.ts): Waystream's own player on the page, ready to play.
+ * Listen live (the waystream* settings in src/data/site.ts): a poster in the shape of Waystream's player, and
+ * Waystream's own player in its place once the visitor taps Play. Nothing is requested from Waystream before that tap.
  *
  * It sits right after the hero and the announcement, outside the part of the page that is swapped in after loading,
- * so it is never unmounted or re-created while the visitor scrolls: the audio carries on. It never autoplays, and it
- * is never read or controlled from here: visitors use Waystream's own controls. Its space is reserved in the first
- * HTML by CSS alone (.listen-player in index.css), so nothing moves when it loads. Visitors without JavaScript get the
- * links. Without the embed settings it falls back to a "Listen live" link.
+ * so once loaded the player is never unmounted or re-created while the visitor scrolls: the audio carries on. Its
+ * orientation is chosen at the tap and then kept, so turning a phone never reloads it. It never autoplays, and it is
+ * never read or controlled from here: visitors use Waystream's own controls. The poster and the player share one box,
+ * reserved by CSS in the first HTML (.listen-player in index.css), so nothing moves. Visitors without JavaScript get
+ * the links. Without the embed settings it falls back to a "Listen live" link.
  *
  * While the featured gathering is happening it wears the announcement's colours and carries the broadcast's title,
  * so it reads as part of the announcement above it. One player only, so two streams can never play at once.
@@ -122,13 +53,16 @@ export function ListenPlayer() {
   const title = SITE.liveTitle && (!SITE.liveTitleEvent || (titleEvent && eventStatus(titleEvent, now ?? writtenAt) === 'happening')) ? SITE.liveTitle : '';
   const special = featuredEvent(now ?? writtenAt);
   const summitOn = special?.status === 'happening';
-  const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const embed = !!(SITE.waystreamEmbedPortrait && SITE.waystreamEmbedLandscape);
-  const { ready, online } = useReadyToLoad(box, live);
-  const { orientation, known, locked } = useOrientation(frame);
+  const online = useOnline();
+  // Set by the tap: which of Waystream's two players, for the width at that moment, then kept
+  const [loaded, setLoaded] = useState<'portrait' | 'landscape' | null>(null);
+  useEffect(() => {
+    if (loaded) frame.current?.focus();
+  }, [loaded]);
   if (!on) return null;
-  const src = orientation === 'landscape' ? SITE.waystreamEmbedLandscape : SITE.waystreamEmbedPortrait;
+  const play = () => online && setLoaded(window.matchMedia(WIDE).matches ? 'landscape' : 'portrait');
   const [sunday, monday] = SITE.meetings;
   const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -165,7 +99,7 @@ export function ListenPlayer() {
           <div className="min-w-0">
           {embed && (
             <p className="js-only mt-4 max-w-md text-step-0 min-[1000px]:mt-0 text-fg [text-wrap:pretty]">
-              Press play in the player to hear the meeting as it happens. Audio uses less data than video.
+              Tap play to hear the meeting as it happens. Audio uses less data than video.
             </p>
           )}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -193,29 +127,45 @@ export function ListenPlayer() {
 
         <div className="min-w-0">
           {embed && (
-            <div ref={box} className="listen-player js-only" data-lock={locked ? orientation : undefined}>
-              {ready && known ? (
+            <div className="listen-player js-only" data-lock={loaded ?? undefined}>
+              {loaded ? (
                 <iframe
                   ref={frame}
-                  src={src}
+                  src={loaded === 'landscape' ? SITE.waystreamEmbedLandscape : SITE.waystreamEmbedPortrait}
                   title={`Live audio player, ${SITE.name} on Waystream`}
                   allow="autoplay; encrypted-media"
                   allowFullScreen
-                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
                   // Waystream's own embed code asks for scrolling="no" (obsolete in HTML, still honoured)
                   {...({ scrolling: 'no' } as object)}
                   className="block h-full w-full border-0"
                 />
-              ) : online ? (
-                <span aria-hidden="true" className="listen-player-wait">
-                  <Headphones className="h-7 w-7" />
-                </span>
               ) : (
-                <p className="listen-player-wait px-8 text-center text-sm text-fg">
-                  You are offline. The player appears here when your connection is back.
-                </p>
+                /* The poster: the player's shape, our words. One tap loads Waystream's player in the same box. */
+                <button type="button" onClick={play} className="listen-poster group" aria-describedby="listen-poster-note">
+                  <span aria-hidden="true" className="listen-poster-art">
+                    <img src="/brand/logo-mark-192.webp" alt="" width={96} height={96} loading="lazy" decoding="async" />
+                  </span>
+                  <span className="listen-poster-body">
+                    <span className="text-xs text-champagne-300">
+                      <ListenStatus live={live} />
+                    </span>
+                    <span className="listen-poster-title">{summitOn && special ? special.name : 'Sunday and Monday gatherings, live in audio'}</span>
+                    <span className="block text-sm text-fg-muted">{SITE.name}</span>
+                    <span className="listen-poster-play">
+                      <span className="listen-poster-button">
+                        <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
+                      </span>
+                      <span className="text-base font-bold text-fg-strong">{!online ? 'You are offline' : live ? 'Play live audio' : 'Open the player'}</span>
+                    </span>
+                    <span id="listen-poster-note" className="block text-sm leading-snug text-fg-muted">
+                      {online
+                        ? 'Plays from Waystream, which may use its own cookies and analytics.'
+                        : 'The player can load when your connection is back.'}
+                    </span>
+                  </span>
+                </button>
               )}
             </div>
           )}

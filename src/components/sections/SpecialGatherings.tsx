@@ -267,7 +267,8 @@ function FeaturedEvent({ e, status }: { e: SpecialEvent; status: EventStatus }) 
               <div>
                 <dt className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">Where</dt>
                 <dd className="mt-2">
-                  <strong className="text-fg-strong">{e.venue.name}</strong>, {e.venue.address}
+                  <strong className="block text-fg-strong">{e.venue.name}</strong>
+                  {e.venue.address}
                 </dd>
               </div>
             )}
