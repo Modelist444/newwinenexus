@@ -37,7 +37,7 @@ const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
 export function ListenStatus({ live, className = '' }: { live: boolean; className?: string }) {
   return live ? (
     <span className={`inline-flex items-center gap-2 font-bold uppercase tracking-[0.16em] ${className}`}>
-      <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-champagne-300 shadow-[0_0_0_3px_rgb(243_214_176/0.18)]" />
+      <span aria-hidden="true" className="live-dot-halo h-2 w-2 rounded-full bg-champagne-300" />
       Live now
     </span>
   ) : (
@@ -81,7 +81,7 @@ export function ListenLink({ className = '' }: { className?: string }) {
       <span aria-hidden="true" className="inline-flex items-center gap-1.5 whitespace-nowrap text-fg-muted">
         {live ? (
           <>
-            <span className="live-dot h-2 w-2 rounded-full bg-champagne-300" />
+            <span className="live-dot-halo h-2 w-2 rounded-full bg-champagne-300" />
             <span className="font-bold text-fg">Live now</span>
           </>
         ) : (
@@ -143,7 +143,7 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
             )}
             {SITE.waystreamChannelUrl && (
               <a href={SITE.waystreamChannelUrl} {...NEW_TAB} className="link-quiet inline-flex min-h-11 items-center gap-1.5 text-sm">
-                Our Waystream channel
+                Waystream channel
                 <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

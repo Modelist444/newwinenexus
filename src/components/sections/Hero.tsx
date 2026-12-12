@@ -152,7 +152,7 @@ export function Hero() {
       {/* The two weekly meetings on a strip of ink under the photo: never over a face, on every screen */}
       <div className="hero-strip theme-dark relative">
         <div className="container-x py-7 lg:py-6">
-          <div className="hero-fade grid gap-5 lg:grid-cols-[minmax(0,42rem)_auto] lg:items-end lg:gap-x-16" style={delay(0.55)}>
+          <div className="hero-fade grid gap-5 lg:grid-cols-[minmax(0,42rem)_auto] lg:items-start lg:gap-x-16" style={delay(0.55)}>
             <dl className="grid grid-cols-2 gap-6 sm:gap-12 lg:max-w-[42rem]">
               {SITE.meetings.map((m) => {
                 const [time, ampm] = formatTime(m.time).split(' ');
@@ -177,7 +177,13 @@ export function Hero() {
                 );
               })}
             </dl>
-            <ListenLink className="-my-2 justify-self-start lg:my-0 lg:mb-1" />
+            {/* Live audio: a third column like the two meetings on large screens, a quiet line on smaller ones */}
+            <div className="-my-2 justify-self-start lg:my-0">
+              <p aria-hidden="true" className="hidden text-xs font-bold uppercase tracking-[0.16em] text-fg-muted lg:block">
+                Live audio
+              </p>
+              <ListenLink className="lg:mt-3" />
+            </div>
             <p className="text-sm leading-relaxed text-fg-muted sm:hidden">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">
                 {SITE.venue.short}

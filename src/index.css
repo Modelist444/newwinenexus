@@ -1460,43 +1460,107 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .cursor-light.over-photo {
   opacity: 0 !important;
 }
-/* Listen live (ListenPlayer.tsx): the player's space, reserved in the first HTML so nothing moves when it loads.
-   Portrait: 600px tall, up to 400px wide (Waystream's controls end 580px down at those widths, so their 570px default
-   clips the play button). Landscape from 1000px: Waystream's 900 by 320 (it clips its own artwork much narrower). A player the visitor has used keeps its shape
-   when the screen turns (data-lock), so it is never reloaded. Hidden without JavaScript, which gets the links. */
+/* Listen live (ListenPlayer.tsx). The layout: phones stack the words, then the player; tablets put the portrait
+   player beside the words; from 1000px the landscape player comes first, then the words under it. */
+.listen-body {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  .listen-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 1000px) {
+  .listen-stage {
+    order: -1;
+  }
+}
+/* From 1000px the words sit under the player in two columns, as wide as the player: what to do, and when it streams */
+@media (min-width: 1000px) {
+  .listen-body {
+    gap: 1.75rem;
+  }
+  .listen-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+    max-width: calc(56.25rem + 26px);
+  }
+  .listen-side > .listen-note {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+}
+/* The player's frame: an inset device in plum, reserved in the first HTML so nothing moves when the poster gives way
+   to the player. The player inside: portrait 600px tall, up to 400px wide (Waystream's controls end 580px down, so
+   their 570px default clips the play button); landscape from 1000px at Waystream's 900 by 320 (it clips its own
+   artwork much narrower). Once loaded it keeps its shape when the screen turns (data-lock on the frame).
+   Hidden without JavaScript, which gets the links. */
+.listen-frame {
+  width: 100%;
+  max-width: calc(25rem + 26px);
+  padding: 12px;
+  border-radius: 20px;
+  background: #1c0a22;
+  border: 1px solid rgb(243 214 176 / 0.15);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.7);
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  .listen-frame {
+    width: calc(22rem + 26px);
+  }
+}
+.listen-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -2px 4px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-fg, #f7f1e8);
+}
 .listen-player {
   position: relative;
   width: 100%;
-  max-width: 25rem;
   height: 37.5rem;
   overflow: hidden;
   border-radius: 12px;
-  background: rgb(255 255 255 / 0.035);
-  box-shadow: inset 0 0 0 1px rgb(243 214 176 / 0.14);
+  background: #1f1f1f;
 }
 @media (min-width: 1000px) {
+  .listen-frame {
+    width: calc(56.25rem + 26px);
+    max-width: 100%;
+  }
   .listen-player {
-    max-width: 56.25rem;
     height: auto;
     aspect-ratio: 900 / 320;
   }
 }
-.listen-player[data-lock="portrait"] {
-  max-width: 25rem;
-  height: 37.5rem;
-  aspect-ratio: auto;
+/* A player loaded at one width keeps its shape when the screen crosses 1000px (a phone turning, a window resized) */
+@media (min-width: 1000px) {
+  .listen-frame[data-lock="portrait"] {
+    width: calc(25rem + 26px);
+  }
+  .listen-frame[data-lock="portrait"] .listen-player {
+    height: 37.5rem;
+    aspect-ratio: auto;
+  }
 }
-.listen-player[data-lock="landscape"] {
-  max-width: 56.25rem;
-  height: auto;
-  aspect-ratio: 900 / 320;
-}
-.listen-player-wait {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: rgb(243 214 176 / 0.45);
+@media (max-width: 999px) {
+  .listen-frame[data-lock="landscape"] {
+    width: 100%;
+    max-width: calc(56.25rem + 26px);
+  }
+  .listen-frame[data-lock="landscape"] .listen-player {
+    height: auto;
+    aspect-ratio: 900 / 320;
+  }
 }
 /* The poster in the player's box, shaped like Waystream's player: artwork on top on phones, beside the words from
    1000px. The whole poster is one button. */
@@ -1530,7 +1594,7 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   background: radial-gradient(circle at 50% 35%, #3a1544, #210829 70%);
   box-shadow: 0 0 0 1px rgb(243 214 176 / 0.3), 0 0 0 12px rgb(243 214 176 / 0.05), 0 18px 50px -12px rgb(0 0 0 / 0.6);
 }
-.listen-poster-art img {
+.listen-poster-art:not(.is-flyer) img {
   width: 62%;
   height: auto;
 }
@@ -1575,7 +1639,7 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   }
 }
 @media (min-width: 1000px) {
-  .listen-player:not([data-lock="portrait"]) .listen-poster {
+  .listen-frame:not([data-lock="portrait"]) .listen-poster {
     flex-direction: row;
     justify-content: flex-start;
     gap: 2.25rem;
@@ -1585,29 +1649,97 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
       radial-gradient(70% 120% at 0% 50%, rgb(243 214 176 / 0.1), transparent 60%),
       linear-gradient(90deg, #2a1131, #1a0a1f);
   }
-  .listen-player:not([data-lock="portrait"]) .listen-poster-art {
-    width: 16.25rem;
-    height: 16.25rem;
-    border-radius: 10px;
-    box-shadow: 0 0 0 1px rgb(243 214 176 / 0.22), 0 18px 50px -12px rgb(0 0 0 / 0.6);
+  .listen-frame:not([data-lock="portrait"]) .listen-poster-art {
+    width: 12rem;
+    height: 12rem;
+    margin-inline: 1.5rem 0.5rem;
   }
-  .listen-player:not([data-lock="portrait"]) .listen-poster-body {
+  .listen-frame:not([data-lock="portrait"]) .listen-poster-body {
     align-items: flex-start;
   }
-  .listen-player:not([data-lock="portrait"]) .listen-poster-title {
+  .listen-frame:not([data-lock="portrait"]) .listen-poster-title {
     max-width: 30rem;
     font-size: 1.625rem;
   }
 }
 
+/* The summit flyer as the poster's artwork while the summit is on (never tinted) */
+.listen-poster-art.is-flyer {
+  width: 7rem;
+  height: 8.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #120613;
+  box-shadow: 0 0 0 1px rgb(243 214 176 / 0.25), 0 18px 50px -12px rgb(0 0 0 / 0.6);
+}
+.listen-poster-art.is-flyer picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 1000px) {
+  .listen-frame:not([data-lock="portrait"]) .listen-poster-art.is-flyer {
+    width: 13rem;
+    height: 16.25rem;
+  }
+}
+/* The Play button: a thin ring that fills, the vessel of the origin concept, around the champagne disc */
+.listen-poster-button {
+  position: relative;
+}
+.listen-poster-button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgb(243 214 176 / 0.35);
+}
+.listen-poster:disabled {
+  cursor: progress;
+}
+.listen-spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 3px solid rgb(18 6 19 / 0.25);
+  border-top-color: #120613;
+  animation: listen-spin 0.8s linear infinite;
+}
+@keyframes listen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* "Live now" dots that stay champagne: a halo pulses outward instead of the dot fading to grey */
+.live-dot-halo {
+  animation: live-halo 1.8s var(--ease-out) infinite;
+}
+@keyframes live-halo {
+  from {
+    box-shadow: 0 0 0 0 rgb(243 214 176 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 7px rgb(243 214 176 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-spinner {
+    animation-duration: 2.4s;
+  }
+  .live-dot-halo {
+    animation: none;
+    box-shadow: 0 0 0 3px rgb(243 214 176 / 0.25);
+  }
+}
+
 /* While the featured gathering is on, the section continues the announcement above it */
 .listen-summit {
-  border-top: 1px solid rgb(243 214 176 / 0.12);
+  border-top: 1px solid rgb(243 214 176 / 0.2);
 }
 /* The floating Listen live (ListenPill.tsx): above the phone's action bar, bottom right on large screens */
 .listen-pill {
-  right: 0.75rem;
-  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.75rem);
+  right: 1.25rem;
+  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 5.25rem);
   opacity: 0;
   transform: translateY(0.5rem);
   pointer-events: none;
@@ -1621,9 +1753,14 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   transform: none;
   pointer-events: auto;
 }
+@media (min-width: 640px) {
+  .listen-pill {
+    right: 2rem;
+  }
+}
 @media (min-width: 1024px) {
   .listen-pill {
-    right: 1.5rem;
+    right: 3rem;
     bottom: 1.5rem;
   }
 }

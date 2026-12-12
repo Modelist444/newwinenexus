@@ -12,7 +12,9 @@ import { useListen } from '../ui/ListenLive';
 export function ListenPill() {
   const { on, live } = useListen();
   const [pastHero, setPastHero] = useState(false);
-  const [playerInView, setPlayerInView] = useState(false);
+  // The player section, or the Listen live card in Watch: either on screen and the pill steps aside
+  const [inView, setInView] = useState<Record<string, boolean>>({});
+  const playerInView = Object.values(inView).some(Boolean);
 
   useEffect(() => {
     const hero = document.getElementById('hero-actions');
@@ -24,11 +26,28 @@ export function ListenPill() {
       ios.push(io);
     }
     if (player) {
-      const io = new IntersectionObserver(([e]) => setPlayerInView(e.isIntersecting), { threshold: 0.15 });
+      const io = new IntersectionObserver(([e]) => setInView((v) => ({ ...v, player: e.isIntersecting })), { threshold: 0.15 });
       io.observe(player);
       ios.push(io);
     }
-    return () => ios.forEach((io) => io.disconnect());
+    // The Watch card arrives with the sections after the first HTML: watch for it as it appears
+    let card: Element | null = null;
+    const cardIo = new IntersectionObserver(([e]) => setInView((v) => ({ ...v, card: e.isIntersecting })), { threshold: 0.1 });
+    const find = () => {
+      const c = document.querySelector('.listen-card');
+      if (c && c !== card) {
+        card = c;
+        cardIo.observe(c);
+      }
+    };
+    find();
+    const mo = new MutationObserver(find);
+    mo.observe(document.getElementById('main') ?? document.body, { childList: true, subtree: true });
+    return () => {
+      ios.forEach((io) => io.disconnect());
+      cardIo.disconnect();
+      mo.disconnect();
+    };
   }, []);
 
   if (!on) return null;
@@ -47,7 +66,7 @@ export function ListenPill() {
       Listen live
       {live && (
         <span className="inline-flex items-center gap-1.5 border-l border-white/15 pl-2 text-xs uppercase tracking-[0.14em] text-champagne-300">
-          <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-champagne-300" />
+          <span aria-hidden="true" className="live-dot-halo h-2 w-2 rounded-full bg-champagne-300" />
           Live now
         </span>
       )}
