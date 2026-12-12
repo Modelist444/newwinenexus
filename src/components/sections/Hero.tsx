@@ -182,7 +182,7 @@ export function Hero() {
               <p aria-hidden="true" className="hidden text-xs font-bold uppercase tracking-[0.16em] text-fg-muted lg:block">
                 Live audio
               </p>
-              <ListenLink className="lg:mt-3" />
+              <ListenLink className="lg:mt-2" large />
             </div>
             <p className="text-sm leading-relaxed text-fg-muted sm:hidden">
               <a href={SITE.venue.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet text-fg">

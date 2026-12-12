@@ -64,28 +64,34 @@ export function ListenButton({ className = 'btn btn-primary', live, title }: { c
  * A quiet one-line link for tight places (the hero's meeting strip, the next-gathering card): "Listen live" and,
  * after it, "Live now" or "on Waystream". One line, the same height either way, so nothing moves when it turns live.
  */
-export function ListenLink({ className = '' }: { className?: string }) {
+export function ListenLink({ className = '', large = false }: { className?: string; /** the hero strip's size */ large?: boolean }) {
   const { on, live, title } = useListen();
   if (!on) return null;
   // The status sits beside the link, not inside it, so the link's underline stays under "Listen live" alone
   return (
-    <span className={`inline-flex min-h-11 items-center gap-2.5 text-sm ${className}`}>
+    <span className={`inline-flex min-h-11 items-center gap-2.5 ${large ? 'gap-3' : 'text-sm'} ${className}`}>
       <a
         {...target}
-        className="link-quiet inline-flex min-h-11 items-center gap-2"
+        className={`link-quiet inline-flex min-h-11 items-center ${large ? 'gap-3 text-lg font-semibold' : 'gap-2'}`}
         aria-label={`Listen live${title ? `: ${title}` : ''}${live ? ', live now' : ''}, ${where}`}
       >
-        <Headphones className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        {large ? (
+          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-champagne-300 text-ink-950">
+            <Headphones className="h-5 w-5" />
+          </span>
+        ) : (
+          <Headphones className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        )}
         Listen live
       </a>
       <span aria-hidden="true" className="inline-flex items-center gap-1.5 whitespace-nowrap text-fg-muted">
         {live ? (
           <>
             <span className="live-dot-halo h-2 w-2 rounded-full bg-champagne-300" />
-            <span className="font-bold text-fg">Live now</span>
+            <span className="text-xs font-bold uppercase tracking-[0.16em] text-champagne-300">Live now</span>
           </>
         ) : (
-          'on Waystream'
+          <span className={large ? 'text-sm' : ''}>on Waystream</span>
         )}
       </span>
     </span>
@@ -149,7 +155,7 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
               </a>
             )}
           </div>
-          <p className="mt-4 text-sm text-fg-muted">
+          <p className="mt-4 text-sm text-fg">
             {EMBED
               ? 'The player sits near the top of the page and keeps playing while you browse. Audio uses less data than video.'
               : 'Opens in Waystream, in a new tab. Audio uses less data than video.'}

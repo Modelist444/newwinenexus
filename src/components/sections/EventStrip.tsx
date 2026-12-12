@@ -69,7 +69,7 @@ export function EventStrip() {
         )}
         <div className="min-w-0 pr-10 xl:pr-0">
           <p className="flex flex-wrap items-center gap-x-2 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-champagne-300 sm:text-xs">
-            {happening && <span aria-hidden="true" className="live-dot-soft h-2 w-2 rounded-full bg-champagne-300 shadow-[0_0_0_3px_rgb(243_214_176/0.18)]" />}
+            {happening && <span aria-hidden="true" className="live-dot-halo h-2 w-2 rounded-full bg-champagne-300" />}
             {statusLabel(e, e.status)}
           </p>
           <h2 id="event-strip-title" className="mt-1.5 text-balance font-heading text-[1.25rem] font-medium leading-[1.1] tracking-[-0.02em] text-fg-strong sm:text-[1.75rem]">

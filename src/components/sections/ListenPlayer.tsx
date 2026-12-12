@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight, Headphones, Play, Youtube } from 'lucide-react';
 import { SITE, formatTime } from '../../data/site';
 import { eventWhen, featuredEvent } from '../../data/events';
-import { useNow, useWrittenAt } from '../../lib/live';
+import { upcoming, useNow, useWrittenAt } from '../../lib/live';
 import { onAnchorClick } from '../../lib/scroll';
 import { ListenStatus, useListen } from '../ui/ListenLive';
 import { FlyerPicture } from '../ui/FlyerPicture';
@@ -72,12 +72,14 @@ export function ListenPlayer() {
   // The broadcast's title: its theme in the site's italic, the rest as given (a line never starts with its hyphen)
   const [theme, ...rest] = title.split(' - ');
   const loading = !!loaded && !frameReady;
+  // Between gatherings the poster says when the next one starts, so nobody taps into a silent player unwarned
+  const next = upcoming(now ?? writtenAt).meeting;
 
   return (
     <section
       id="listen"
       aria-labelledby="listen-title"
-      className={`listen ${summitOn ? 'theme-plum listen-summit' : 'theme-dark'} relative isolate scroll-mt-16`}
+      className={`listen ${summitOn ? 'theme-plum listen-summit' : 'theme-dark'} relative isolate scroll-mt-[88px]`}
       style={{ '--lx': '8%', '--ly': '0%', '--light-strength': '0.14' } as CSSProperties}
     >
       <div className="container-x py-12 sm:py-16 lg:py-20">
@@ -97,8 +99,8 @@ export function ListenPlayer() {
           )}
         </h2>
 
-        {/* Phones: what to do, then the player. Tablets: the player beside it. From 1000px: the landscape player, then
-            the words under it in two columns. (.listen-body in index.css) */}
+        {/* The player first, under the heading, then what to do: one column to 1000px (the portrait player), then the
+            landscape player with the words under it in two columns. (.listen-body in index.css) */}
         <div className="listen-body mt-8 sm:mt-10">
           <div className="listen-side min-w-0">
             {embed && (
@@ -149,7 +151,7 @@ export function ListenPlayer() {
               <div className="listen-frame js-only" data-lock={loaded ?? undefined}>
                 {/* Our own caption, always there (so nothing moves): Waystream's player may show no title of its own */}
                 <p className="listen-caption">
-                  <span className="text-champagne-300">{frameReady ? 'Now playing' : 'Live audio'}</span>
+                  <span className="whitespace-nowrap text-champagne-300">{frameReady ? 'Now playing' : 'Live audio'}</span>
                   <span aria-hidden="true" className="text-fg-muted">·</span>
                   <span className="min-w-0 truncate">{summitOn && special ? special.name : SITE.name}</span>
                 </p>
@@ -199,9 +201,20 @@ export function ListenPlayer() {
                             {loading ? <span className="listen-spinner" /> : <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />}
                           </span>
                           <span className="text-base font-bold text-fg-strong">
-                            {loading ? 'Loading the player' : !online ? 'You are offline' : live ? 'Play live audio' : "Play when we're live"}
+                            {loading
+                              ? 'Loading the player'
+                              : !online
+                                ? 'You are offline'
+                                : live
+                                  ? 'Play live audio'
+                                  : 'Open the player'}
                           </span>
                         </span>
+                        {!live && online && !loading && (
+                          <span className="block text-sm font-bold text-champagne-300">
+                            Next live: {next.day} {formatTime(next.time)} {SITE.timezoneLabel}
+                          </span>
+                        )}
                         <span id="listen-poster-note" className="block text-sm leading-snug text-fg">
                           {online
                             ? 'Plays from Waystream, which may use its own cookies and analytics.'

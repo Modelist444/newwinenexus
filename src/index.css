@@ -1460,23 +1460,14 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .cursor-light.over-photo {
   opacity: 0 !important;
 }
-/* Listen live (ListenPlayer.tsx). The layout: phones stack the words, then the player; tablets put the portrait
-   player beside the words; from 1000px the landscape player comes first, then the words under it. */
+/* Listen live (ListenPlayer.tsx). The player comes first under the heading, then the words: the portrait player to
+   1000px, the landscape one from there with the words under it in two columns. */
 .listen-body {
   display: grid;
   gap: 2rem;
 }
-@media (min-width: 768px) and (max-width: 999px) {
-  .listen-body {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 2.5rem;
-  }
-}
-@media (min-width: 1000px) {
-  .listen-stage {
-    order: -1;
-  }
+.listen-stage {
+  order: -1;
 }
 /* From 1000px the words sit under the player in two columns, as wide as the player: what to do, and when it streams */
 @media (min-width: 1000px) {
@@ -1505,13 +1496,17 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   max-width: calc(25rem + 26px);
   padding: 12px;
   border-radius: 20px;
-  background: #1c0a22;
+  background: #120a12;
   border: 1px solid rgb(243 214 176 / 0.15);
   box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.7);
 }
-@media (min-width: 768px) and (max-width: 999px) {
+/* Phones: the frame reaches nearly to the screen's edges, so Waystream's player gets all the width it can */
+@media (max-width: 639px) {
   .listen-frame {
-    width: calc(22rem + 26px);
+    width: auto;
+    margin-inline: -0.875rem;
+    padding: 8px 6px 6px;
+    border-radius: 16px;
   }
 }
 .listen-caption {
@@ -1531,6 +1526,9 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
   overflow: hidden;
   border-radius: 12px;
   background: #1f1f1f;
+  /* A thin champagne line, so Waystream's grey reads as a screen set in the frame */
+  outline: 1px solid rgb(243 214 176 / 0.15);
+  outline-offset: 0;
 }
 @media (min-width: 1000px) {
   .listen-frame {
