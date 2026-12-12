@@ -47,10 +47,11 @@ export function Vessel({
         </defs>
         <g clipPath={`url(#${id}c)`}>
           <g className="vessel-liquid" style={{ transform: liquidAt(Math.min(level, BRIM)) }}>
-            <path d="M-4 0H104V112H-4Z" fill={`url(#${id}g)`} />
+            {/* The surface dips a little in the middle and climbs the wall at both ends, as liquid does in a round vessel */}
+            <path d="M-4 -1.5Q50 2.5 104 -1.5V112H-4Z" fill={`url(#${id}g)`} />
             {/* A soft band of light just under the surface: light, not a hard level */}
             <rect x="-4" y="0" width="108" height="7" className="vessel-glow" />
-            <path d="M-4 0H104" className="vessel-surface" />
+            <path d="M-4 -1.5Q50 2.5 104 -1.5" className="vessel-surface" />
           </g>
         </g>
         <circle cx="50" cy="50" r="49" className="vessel-wall" />

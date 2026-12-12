@@ -68,7 +68,7 @@ function YearCalendar({ at }: { at: Date }) {
         <p className="font-heading text-2xl font-medium tracking-[-0.02em] text-fg-strong sm:text-3xl">{year}</p>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">{year === thisYear ? `This month: ${MONTHS_LONG[thisMonth - 1]}` : 'The year past'}</p>
       </div>
-      <ol className="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2 lg:grid-cols-6">
+      <ol className="mt-4 grid grid-cols-4 gap-1.5 sm:gap-2 lg:grid-cols-6">
         {MONTHS.map((m, i) => {
           const month = i + 1;
           const isNow = year === thisYear && month === thisMonth;
@@ -77,14 +77,40 @@ function YearCalendar({ at }: { at: Date }) {
           return (
             <li
               key={m}
-              className={`flex flex-col gap-2 rounded-panel p-2.5 sm:min-h-32 sm:p-3.5 ${inMonth.length ? 'min-h-28' : 'min-h-12'} ${
+              className={`flex min-h-16 flex-col gap-2 rounded-panel p-2.5 sm:min-h-32 sm:p-3.5 ${
                 isNow ? 'theme-dark bg-ink-900 shadow-[var(--shadow-e2)]' : gone ? 'bg-ivory-200/60' : 'bg-ivory-50 ring-1 ring-inset ring-line'
               }`}
             >
               <span className={`font-heading text-lg font-medium leading-none sm:text-xl ${isNow ? 'text-champagne-300' : gone ? 'text-fg-muted' : 'text-fg-strong'}`}>
                 {m}
               </span>
-              <span className="flex flex-col gap-1.5">
+              {/* Phones: a dot for each gathering (the names are in the featured card and the list below) */}
+              {inMonth.length > 0 && (
+                <span className="flex flex-wrap gap-1 sm:hidden">
+                  {inMonth.map((e) => {
+                    const status = eventStatus(e, at);
+                    return (
+                      <span
+                        key={e.id}
+                        className={`h-2.5 w-2.5 rounded-full ${
+                          status === 'happening'
+                            ? 'bg-champagne-300'
+                            : status === 'past'
+                              ? 'border border-dashed border-dusk'
+                              : e.every
+                                ? isNow
+                                  ? 'border border-champagne-300'
+                                  : 'border border-plum-3'
+                                : isNow
+                                  ? 'bg-white/70'
+                                  : 'bg-plum-1'
+                        }`}
+                      />
+                    );
+                  })}
+                </span>
+              )}
+              <span className="hidden flex-col gap-1.5 sm:flex">
                 {inMonth.map((e) => {
                   const status = eventStatus(e, at);
                   const past = status === 'past';

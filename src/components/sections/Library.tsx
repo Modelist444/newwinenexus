@@ -55,7 +55,7 @@ export function Library({ onOpen }: { onOpen: (title: string, photos: readonly L
         </p>
       </div>
 
-      <div role="group" aria-label="Show photos of" className="chip-row -mx-1 mt-7 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap sm:overflow-visible">
+      <div role="group" aria-label="Show photos of" className="chip-row -mx-1 mt-7 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap sm:overflow-visible lg:grid lg:grid-cols-4">
         {CHOICES.map((c) => (
           <button
             key={c.id}
@@ -66,7 +66,7 @@ export function Library({ onOpen }: { onOpen: (title: string, photos: readonly L
               setShown(PAGE);
               track('library_filter', { group: c.id });
             }}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-line-strong py-1 pl-1.5 pr-4 text-sm font-bold text-fg transition-colors aria-pressed:border-champagne-300 aria-pressed:bg-champagne-300 aria-pressed:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-300"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full lg:w-full border border-line-strong py-1 pl-1.5 pr-4 text-sm font-bold text-fg transition-colors aria-pressed:border-champagne-300 aria-pressed:bg-champagne-300 aria-pressed:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-300"
           >
             {/* A small picture from the group (public/images/chips/<group>.webp, 96px squares from its first photo;
                 "All" is four groups in one). Decorative: the label says it all. */}

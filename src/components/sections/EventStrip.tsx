@@ -58,14 +58,14 @@ export function EventStrip() {
 
   return (
     <section id="event-strip" aria-labelledby="event-strip-title" className="event-strip theme-plum relative border-y border-b-champagne-300/15 border-t-champagne-300/45">
-      <div className="container-x relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-x-12">
+      <div className="container-x relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-x-8">
         {e.flyer && (
           <a
             href={`#${e.id}`}
             onClick={onAnchorClick}
             tabIndex={-1}
             aria-hidden="true"
-            className="block w-[4.5rem] shrink-0 self-start overflow-hidden rounded-md ring-1 ring-champagne-300/25 sm:w-24 md:row-span-2 md:w-40 xl:row-span-1 xl:self-center"
+            className="block w-[4.5rem] shrink-0 self-start overflow-hidden rounded-md ring-1 ring-champagne-300/25 sm:w-24 md:row-span-2 md:w-40 xl:row-span-1"
           >
             <FlyerPicture flyer={e.flyer} decorative sizes="(min-width: 640px) 6rem, 4.5rem" wideSizes="10rem" className="block h-auto w-full" />
           </a>
@@ -95,7 +95,7 @@ export function EventStrip() {
             Sessions on YouTube
           </a>
         </div>
-        <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center md:col-span-1 md:col-start-2 xl:col-start-3 xl:justify-end xl:pr-12">
+        <div className="col-span-2 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center md:col-span-1 md:col-start-2 xl:col-start-3 xl:justify-end">
           {happening && <ListenButton live title={SITE.liveTitle} className={`${action} btn-primary col-span-2 sm:col-auto`} />}
           <a href={`#${e.id}`} onClick={onAnchorClick} className={`${action} ${listenOn ? 'btn-secondary' : 'btn-primary'} ${directions ? '' : 'col-span-2 sm:col-auto'}`}>
             See the details

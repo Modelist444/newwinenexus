@@ -117,7 +117,7 @@ export function ListenPlayer() {
                 {live ? 'On air now, as it happens.' : 'On air during our gatherings.'} Audio uses less data than video.
               </p>
             )}
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-0">
               {!embed && (
                 <a href={SITE.waystreamLiveUrl} {...newTab} className="btn btn-primary mr-2">
                   <Headphones className="h-4 w-4" aria-hidden="true" />
@@ -142,12 +142,12 @@ export function ListenPlayer() {
               {SITE.timezoneLabel}
               {special && !summitOn ? `, and the ${special.name}, ${eventWhen(special, false)}` : summitOn ? ', and every session of the summit' : ''}.
               Between them,{' '}
-              <a href={SITE.social.youtube} {...newTab} className="link-quiet inline-flex items-center gap-1">
+              <a href={SITE.social.youtube} {...newTab} className="link-quiet inline-flex items-center gap-1 whitespace-nowrap">
                 <Youtube className="h-3.5 w-3.5" aria-hidden="true" />
                 watch on YouTube<span className="sr-only"> (opens in a new tab)</span>
               </a>{' '}
               or see{' '}
-              <a href="#next-gathering" onClick={onAnchorClick} className="link-quiet">
+              <a href="#next-gathering" onClick={onAnchorClick} className="link-quiet whitespace-nowrap">
                 the next gathering
               </a>
               .

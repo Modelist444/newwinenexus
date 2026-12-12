@@ -138,7 +138,7 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
               {sunday.name} on {sunday.day}s and {monday.name.replace(/ \(.*\)$/, '')} on {monday.day}s, in audio as they happen.
             </p>
           )}
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
             <ListenButton live={live} title={title} className="btn btn-primary" />
             {EMBED && (
               <a href={SITE.waystreamLiveUrl} {...NEW_TAB} className="link-quiet inline-flex min-h-11 items-center gap-1.5 text-sm">

@@ -123,8 +123,10 @@ function LatestTeaching({ sermon }: { sermon: Sermon }) {
           <span className="whitespace-nowrap">Uploaded {formatDate(sermon.date)}</span>
           {length && (
             <>
-              {' · '}
-              <span className="whitespace-nowrap">{length}</span>
+              <span className="whitespace-nowrap">
+                <span aria-hidden="true"> · </span>
+                {length}
+              </span>
             </>
           )}
         </p>
@@ -304,8 +306,8 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
 
   return (
     <div className="mt-12">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="block flex-1">
+      <div className="flex flex-wrap items-end gap-3 sm:flex-nowrap">
+        <label className="block min-w-0 flex-1 basis-40">
           <span className="mb-1.5 block text-sm font-bold text-fg">Search videos</span>
           <span className="relative block">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" aria-hidden="true" />
@@ -316,13 +318,13 @@ function SermonLibrary({ sermons }: { sermons: Sermon[] }) {
                 setQuery(e.target.value);
                 setLimit(PAGE);
               }}
-              placeholder="Search titles and descriptions"
+              placeholder="Titles and descriptions"
               className="h-12 w-full rounded-full border border-line-strong bg-surface-1 pl-11 pr-4 text-fg-strong placeholder:text-fg-muted"
             />
           </span>
         </label>
         {years.length > 1 && (
-          <label className="block sm:w-44">
+          <label className="block w-28 shrink-0 sm:w-44">
             <span className="mb-1.5 block text-sm font-bold text-fg">Year</span>
             <select
               value={year}
