@@ -225,6 +225,7 @@ export function ListenPlayer() {
                             Next live: {next.day} {formatTime(next.time)} {SITE.timezoneLabel}
                           </span>
                         )}
+                        {online && !loading && <span className="block text-sm leading-snug text-fg">Tap to load the player, then press play inside it.</span>}
                         <span id="listen-poster-note" className="block text-sm leading-snug text-fg">
                           {online
                             ? 'Plays from Waystream, which may use its own cookies and analytics.'
