@@ -4,6 +4,8 @@ import { Hero } from './components/sections/Hero';
 import { MobileActionBar } from './components/layout/MobileActionBar';
 import { NextGathering } from './components/sections/NextGathering';
 import { EventStrip } from './components/sections/EventStrip';
+import { ListenPlayer } from './components/sections/ListenPlayer';
+import { ListenPill } from './components/layout/ListenPill';
 
 // The sections after the hero and the footer are not in the first HTML (scripts/prerender.mjs): it holds only the
 // hero and the next gathering, so a phone paints the hero sooner. They are a chunk of their own, requested as soon
@@ -59,6 +61,8 @@ export default function App() {
         <Hero />
         {/* The featured special gathering (src/data/events.ts), while it is coming up or happening */}
         <EventStrip />
+        {/* Live audio: Waystream's player, mounted once and never re-created, so audio carries on while visitors scroll */}
+        <ListenPlayer />
         <Suspense fallback={<FirstScreen />}>{mounted ? <BelowFold /> : <FirstScreen />}</Suspense>
       </main>
 
@@ -67,6 +71,7 @@ export default function App() {
           <SiteFooter />
         </Suspense>
       )}
+      {mounted && <ListenPill />}
       <MobileActionBar />
     </div>
   );

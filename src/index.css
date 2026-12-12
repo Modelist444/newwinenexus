@@ -1460,6 +1460,84 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 .cursor-light.over-photo {
   opacity: 0 !important;
 }
+/* Listen live (ListenPlayer.tsx): the player's space, reserved in the first HTML so nothing moves when it loads.
+   Portrait: 600px tall, up to 400px wide (Waystream's controls end 580px down at those widths, so their 570px default
+   clips the play button). Landscape from 1000px: Waystream's 900 by 320 (it clips its own artwork much narrower). A player the visitor has used keeps its shape
+   when the screen turns (data-lock), so it is never reloaded. Hidden without JavaScript, which gets the links. */
+.listen-player {
+  position: relative;
+  width: 100%;
+  max-width: 25rem;
+  height: 37.5rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px rgb(243 214 176 / 0.14);
+}
+@media (min-width: 1000px) {
+  .listen-player {
+    max-width: 56.25rem;
+    height: auto;
+    aspect-ratio: 900 / 320;
+  }
+}
+.listen-player[data-lock="portrait"] {
+  max-width: 25rem;
+  height: 37.5rem;
+  aspect-ratio: auto;
+}
+.listen-player[data-lock="landscape"] {
+  max-width: 56.25rem;
+  height: auto;
+  aspect-ratio: 900 / 320;
+}
+.listen-player-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(243 214 176 / 0.45);
+}
+/* While the featured gathering is on, the section continues the announcement above it */
+.listen-summit {
+  border-top: 1px solid rgb(243 214 176 / 0.12);
+}
+/* The floating Listen live (ListenPill.tsx): above the phone's action bar, bottom right on large screens */
+.listen-pill {
+  right: 0.75rem;
+  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.75rem);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    border-color 0.2s;
+}
+.listen-pill[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  .listen-pill {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-pill {
+    transform: none;
+    transition: none;
+  }
+}
+html[data-menu-open] .listen-pill {
+  display: none;
+}
+html:not(.js) .js-only {
+  display: none;
+}
+
 /* "Live now": the dot breathes (opacity only) */
 .live-dot {
   animation: live-breathe 1.6s var(--ease-in-out) infinite alternate;

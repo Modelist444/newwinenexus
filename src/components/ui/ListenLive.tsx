@@ -3,11 +3,12 @@ import { ArrowUpRight, Headphones } from 'lucide-react';
 import { SITE } from '../../data/site';
 import { eventById, eventStatus, featuredEvent } from '../../data/events';
 import { upcoming, useNow } from '../../lib/live';
+import { onAnchorClick } from '../../lib/scroll';
 
 /**
- * Live audio on Waystream (src/data/site.ts, waystreamLiveUrl). Waystream cannot be embedded (its pages send
- * X-Frame-Options: DENY), so every "Listen live" opens the live page in a new tab. Nothing is requested from
- * Waystream until a visitor clicks: these are plain links.
+ * Live audio on Waystream (src/data/site.ts). With the embed settings filled in, Waystream's own player is on the
+ * page (ListenPlayer.tsx, #listen) and every "Listen live" here takes the visitor to it. Without them, every "Listen
+ * live" opens the live page in a new tab.
  *
  * "Live now" only while a weekly meeting is on (Sunday 9:30 AM and Monday 4:30 PM WAT, src/data/site.ts) or while the
  * featured special gathering is happening (src/data/events.ts). Otherwise the label says "Listen on Waystream" and
@@ -24,13 +25,19 @@ export function useListen() {
   return { on: !!SITE.waystreamLiveUrl, live: meetingLive || gatheringLive, title };
 }
 
+/** With the embed set, every Listen live goes to the player on this page (#listen); without it, to Waystream in a new tab */
+const EMBED = !!(SITE.waystreamEmbedPortrait && SITE.waystreamEmbedLandscape);
+const target = EMBED
+  ? ({ href: '#listen', onClick: onAnchorClick } as const)
+  : ({ href: SITE.waystreamLiveUrl, target: '_blank', rel: 'noopener noreferrer' } as const);
+const where = EMBED ? 'go to the audio player' : 'in audio on Waystream (opens in a new tab)';
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 /** "Live now" with a breathing dot, or "Listen on Waystream" */
 export function ListenStatus({ live, className = '' }: { live: boolean; className?: string }) {
   return live ? (
     <span className={`inline-flex items-center gap-2 font-bold uppercase tracking-[0.16em] ${className}`}>
-      <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-wine-500 shadow-[0_0_0_3px_rgb(243_214_176/0.35)]" />
+      <span aria-hidden="true" className="live-dot h-2 w-2 rounded-full bg-champagne-300 shadow-[0_0_0_3px_rgb(243_214_176/0.18)]" />
       Live now
     </span>
   ) : (
@@ -43,10 +50,9 @@ export function ListenButton({ className = 'btn btn-primary', live, title }: { c
   if (!SITE.waystreamLiveUrl) return null;
   return (
     <a
-      href={SITE.waystreamLiveUrl}
-      {...NEW_TAB}
+      {...target}
       className={className}
-      aria-label={`Listen live${title ? `: ${title}` : ''}${live ? ', live now' : ''}, in audio on Waystream (opens in a new tab)`}
+      aria-label={`Listen live${title ? `: ${title}` : ''}${live ? ', live now' : ''}, ${where}`}
     >
       <Headphones className="h-4 w-4" aria-hidden="true" />
       Listen live
@@ -65,10 +71,9 @@ export function ListenLink({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex min-h-11 items-center gap-2.5 text-sm ${className}`}>
       <a
-        href={SITE.waystreamLiveUrl}
-        {...NEW_TAB}
+        {...target}
         className="link-quiet inline-flex min-h-11 items-center gap-2"
-        aria-label={`Listen live${title ? `: ${title}` : ''}${live ? ', live now' : ''}, in audio on Waystream (opens in a new tab)`}
+        aria-label={`Listen live${title ? `: ${title}` : ''}${live ? ', live now' : ''}, ${where}`}
       >
         <Headphones className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
         Listen live
@@ -88,8 +93,8 @@ export function ListenLink({ className = '' }: { className?: string }) {
 }
 
 /**
- * The Listen live card (Gatherings and Watch): the status, the broadcast's title while the summit is on, one clear
- * button, where it opens, the channel, and an honest word about data.
+ * The Listen live card (Watch): the status, the broadcast's title while the summit is on, one clear button to the
+ * player (or to Waystream without the embed), the links out, and an honest word about data.
  */
 export function ListenCard({ id, className = "" }: { id: string; className?: string }) {
   const { on, live, title } = useListen();
@@ -121,7 +126,7 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
             Listen <em>live</em>, wherever you are
           </h3>
           {title ? (
-            <p className="mt-3 max-w-2xl text-step-0 text-fg-strong [text-wrap:pretty]">{title}</p>
+            <p className="mt-3 max-w-2xl text-step-0 text-fg-strong [text-wrap:pretty]">{title.replace(/ - /g, '\u00a0- ')}</p>
           ) : (
             <p className="mt-3 max-w-2xl text-step-0 text-fg [text-wrap:pretty]">
               {sunday.name} on {sunday.day}s and {monday.name.replace(/ \(.*\)$/, '')} on {monday.day}s, in audio as they happen.
@@ -129,6 +134,13 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
           )}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ListenButton live={live} title={title} className="btn btn-primary" />
+            {EMBED && (
+              <a href={SITE.waystreamLiveUrl} {...NEW_TAB} className="link-quiet inline-flex min-h-11 items-center gap-1.5 text-sm">
+                Open in Waystream
+                <ArrowUpRight className="h-4 w-4 text-accent" aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
             {SITE.waystreamChannelUrl && (
               <a href={SITE.waystreamChannelUrl} {...NEW_TAB} className="link-quiet inline-flex min-h-11 items-center gap-1.5 text-sm">
                 Our Waystream channel
@@ -137,7 +149,11 @@ export function ListenCard({ id, className = "" }: { id: string; className?: str
               </a>
             )}
           </div>
-          <p className="mt-4 text-sm text-fg-muted">Opens in Waystream, in a new tab. Audio uses less data than video.</p>
+          <p className="mt-4 text-sm text-fg-muted">
+            {EMBED
+              ? 'The player sits near the top of the page and keeps playing while you browse. Audio uses less data than video.'
+              : 'Opens in Waystream, in a new tab. Audio uses less data than video.'}
+          </p>
         </div>
       </div>
     </aside>

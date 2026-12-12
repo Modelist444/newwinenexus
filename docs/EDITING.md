@@ -24,7 +24,7 @@ If something goes wrong, nothing reaches the live site until you ship, so you ca
 | Email addresses, phone numbers, social links | `src/data/churchData.ts` | `CONTACTS` |
 | WhatsApp number | `src/data/site.ts` | `whatsapp`: international format with no `+` or spaces, e.g. `'2348012345678'`. Empty `''` hides every WhatsApp button |
 | Prayer form sending | `src/data/site.ts` | `forms.web3formsAccessKey`: a free key from web3forms.com. While it is empty, the form opens the visitor's own email app instead of sending |
-| Live audio (Listen live) | `src/data/site.ts` | `waystreamLiveUrl`, `waystreamChannelUrl`, `liveTitle` and `liveTitleEvent` (see "Live audio" below) |
+| Live audio (Listen live) | `src/data/site.ts` | `waystreamEmbedPortrait`, `waystreamEmbedLandscape`, `waystreamLiveUrl`, `waystreamChannelUrl`, `liveTitle` and `liveTitleEvent` (see "Live audio" below) |
 | Videos in the Watch section | `src/data/sermons.ts` | run the import, or `MANUAL_SERMONS` and `HIDDEN_VIDEOS` (see "Videos" below) |
 | Our leadership | `src/data/leadership.ts` | Fill in `title`, `bio` and `photo`. A person appears only once they have a bio or a photo |
 | What we believe | `src/data/beliefs.ts` | Add one entry per belief, in the ministry's approved words. The section appears with the first entry |
@@ -95,27 +95,40 @@ Then:
 
 ### Live audio (Waystream)
 
-The ministry streams in audio on Waystream. Waystream offers no embed, and its pages refuse to appear inside another
-website (they send `X-Frame-Options: DENY` and `frame-ancestors 'none'`, checked on 12 December 2026), so the site
-does not play the audio itself. Every "Listen live" button is a plain link that opens the live page in a new tab.
-Nothing is requested from Waystream until a visitor clicks.
+The ministry streams in audio on Waystream. Waystream's own player sits on the home page in the Listen live section,
+right after the hero and the announcement, ready to play. Visitors press play inside it; the site never starts it,
+never reads it and never controls it.
 
 In `src/data/site.ts`:
 
-- `waystreamLiveUrl`: the live page. Empty `''` removes every Listen live button and card.
-- `waystreamChannelUrl`: the channel page, linked from the Listen live card. Empty hides that link.
-- `liveTitle`: the broadcast's title, exactly as the ministry gives it, shown on the card.
+- `waystreamEmbedPortrait` and `waystreamEmbedLandscape`: Waystream's two official embed addresses, as Waystream
+  gives them. Phones and tablets get the portrait player, screens 1000px and wider the landscape one. Leave either
+  empty and the section shows a "Listen live" button that opens the live page in a new tab instead.
+- `waystreamLiveUrl`: the live page, for "Open in Waystream". Empty `''` removes the whole section, every Listen
+  live button and the floating Listen live.
+- `waystreamChannelUrl`: the channel page, linked beside the player. Empty hides that link.
+- `liveTitle`: the broadcast's title, exactly as the ministry gives it, shown as the section's heading.
 - `liveTitleEvent`: the id of a special gathering in `src/data/events.ts`. The title shows only while that gathering
-  is happening. Empty `''` shows the title at all times. After the gathering the card shows the weekly meetings.
+  is happening; afterwards the heading is "Listen live, wherever you are". Empty `''` shows the title at all times.
 
-Where it appears: the hero's meeting strip, the next-gathering card, Gatherings, Watch, the announcement of a
-featured gathering while it is happening, and the phone's action bar. Visitors without JavaScript get a plain link.
+When the player loads, so it never slows the hero, the headline or the opening: always after the page has loaded and
+the opening has finished. During live times it then loads as soon as the browser is idle; at other times when the
+visitor scrolls near it. Its space is reserved before it loads, so nothing on the page moves. It is mounted once and
+never re-created, so the audio carries on while visitors scroll; a visitor who has used it keeps the same player when
+they turn their phone. Going to another page (privacy, accessibility) stops it.
 
-The label says "Live now" only while a weekly meeting is on (its time in `meetings`, for its `durationMinutes`)
-or while the featured special gathering is happening (its dates in `events.ts`). The rest of the time it says
-"Listen on Waystream" and claims nothing. To change those hours, change the meeting times or the gathering's dates.
+Live times: "Live now" shows only while a weekly meeting is on (its time in `meetings`, for its
+`durationMinutes`) or while the featured special gathering is happening (its dates in `events.ts`). The rest of
+the time the label says "Listen on Waystream" and claims nothing. To change those hours, change the meeting times or
+the gathering's dates.
 
-If Waystream one day offers an official embed, a developer can add a click-to-load player; check the headers again first.
+Elsewhere: "Listen live" in the hero's meeting strip, the next-gathering card, the Watch section and the summit
+announcement all take visitors to the player, and a small floating "Listen live" brings them back to it from anywhere
+on the page once the hero has scrolled away (it steps aside while the player is on screen). Visitors without
+JavaScript get a plain link to the live page.
+
+Privacy: Waystream's player brings its own measurement tools (Google, Meta and Mixpanel, seen on 12 December 2026).
+The privacy page says so; if the embed is ever removed, its wording switches back by itself.
 
 ### Special gatherings
 

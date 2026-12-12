@@ -23,11 +23,18 @@ export function Privacy() {
   const formSends = SITE.forms.web3formsAccessKey !== '';
   const stats = SITE.analyticsEndpoint !== '';
   const email = SITE.emails.primary;
+  const embed = !!(SITE.waystreamEmbedPortrait && SITE.waystreamEmbedLandscape && SITE.waystreamLiveUrl);
   return (
     <InfoPage path={PRIVACY_META.path} eyebrow="Privacy" title="Your privacy on this website" updated={UPDATED}>
       <h2>In short</h2>
       <ul>
-        <li>This website uses no cookies and no advertising, and it does not follow you around the web.</li>
+        <li>This website itself uses no cookies and no advertising, and it does not follow you around the web.</li>
+        {embed && (
+          <li>
+            The live audio player on the home page is Waystream's own, and it brings Waystream's own measurement tools with it (see "Videos, live
+            audio, the map and other sites" below).
+          </li>
+        )}
         <li>We only receive information about you if you choose to send us a message.</li>
         <li>We never sell or share what you send us.</li>
       </ul>
@@ -85,11 +92,20 @@ export function Privacy() {
           Videos come from YouTube. Nothing loads from YouTube until you press play, and the player uses YouTube's privacy-enhanced mode. Once a
           video plays, YouTube's privacy policy applies.
         </li>
-        <li>
-          Live audio is on Waystream. Waystream does not allow its player inside other websites, so this site does not play it: the Listen
-          live buttons are plain links that open Waystream in a new tab. This site loads nothing from Waystream and tells Waystream nothing
-          before you click. Once you are on Waystream, Waystream's own privacy policy applies.
-        </li>
+        {embed ? (
+          <li>
+            Live audio comes from Waystream. Its player is part of the home page, so it is ready when you want to listen: it loads when you scroll
+            near it, or shortly after the page has loaded during our meeting times and special gatherings. When it loads, Waystream receives the
+            usual details any website gets from your browser, such as your internet address, and may collect standard connection data. Its player
+            also loads measurement and advertising tools from Google, Meta (Facebook) and Mixpanel; we saw these when we checked on 12 December
+            2026. Nothing plays until you press play. Waystream's privacy policy applies to the player.
+          </li>
+        ) : (
+          <li>
+            Live audio is on Waystream. The Listen live buttons are plain links that open Waystream in a new tab. This site loads nothing from
+            Waystream and tells Waystream nothing before you click. Once you are on Waystream, Waystream's own privacy policy applies.
+          </li>
+        )}
         <li>
           The map in the Visit section comes from Google Maps. It loads when you scroll near it, and Google receives the usual details any
           website gets from your browser, such as your internet address. Google's privacy policy applies.

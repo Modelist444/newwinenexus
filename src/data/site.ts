@@ -64,11 +64,15 @@ export const SITE = {
   liveUrl: `${CONTACTS.socials.youtube}/live` as string,
 
   /**
-   * Live audio on Waystream (audio only). Waystream offers no embed and its pages refuse to be framed
-   * (X-Frame-Options: DENY), so the site links out: the "Listen live" buttons open waystreamLiveUrl in a new tab.
-   * Nothing is loaded from Waystream until a visitor clicks. Empty waystreamLiveUrl = no Listen live anywhere;
-   * empty waystreamChannelUrl = no channel link.
+   * Live audio on Waystream (audio only), docs/EDITING.md "Live audio".
+   * - waystreamEmbedPortrait / waystreamEmbedLandscape: Waystream's official player, shown on the page in the Listen
+   *   live section after the hero (portrait on narrow screens, landscape on wide ones). Leave either empty and the
+   *   section falls back to a "Listen live" link to the live page.
+   * - waystreamLiveUrl: the live page ("Open in Waystream"). Empty = no Listen live anywhere.
+   * - waystreamChannelUrl: the channel page. Empty = no channel link.
    */
+  waystreamEmbedPortrait: 'https://app.waystream.io/embed/newwinesots?orientation=portrait' as string,
+  waystreamEmbedLandscape: 'https://app.waystream.io/embed/newwinesots?orientation=landscape' as string,
   waystreamChannelUrl: 'https://newwinesots.waystream.io/' as string,
   waystreamLiveUrl: 'https://app.waystream.io/?live=@newwinesots' as string,
   /**
