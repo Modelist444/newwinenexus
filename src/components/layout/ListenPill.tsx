@@ -33,6 +33,11 @@ export function ListenPill() {
     // The Watch card arrives with the sections after the first HTML: watch for it as it appears
     let card: Element | null = null;
     const cardIo = new IntersectionObserver(([e]) => setInView((v) => ({ ...v, card: e.isIntersecting })), { threshold: 0.1 });
+    // The next-gathering card (first HTML) has its own Listen live link: the pill steps aside for it too
+    const next = document.getElementById('next-gathering');
+    const nextIo = new IntersectionObserver(([e]) => setInView((v) => ({ ...v, next: e.isIntersecting })), { threshold: 0.25 });
+    if (next) nextIo.observe(next);
+    ios.push(nextIo);
     const find = () => {
       const c = document.querySelector('.listen-card');
       if (c && c !== card) {

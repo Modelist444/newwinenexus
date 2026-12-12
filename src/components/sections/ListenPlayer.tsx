@@ -62,8 +62,10 @@ export function ListenPlayer() {
   // The poster stays, its button turning, until the player has loaded; then focus moves into the player
   const [frameReady, setFrameReady] = useState(false);
   useEffect(() => {
-    if (frameReady) frame.current?.focus();
-  }, [frameReady]);
+    // Into the player as soon as it is there (the poster's button, now gone or disabled, would leave focus nowhere),
+    // and again once it has loaded if focus has gone back to the page
+    if (loaded && (!frameReady || document.activeElement === document.body)) frame.current?.focus();
+  }, [loaded, frameReady]);
   if (!on) return null;
   const play = () => online && setLoaded(window.matchMedia(WIDE).matches ? 'landscape' : 'portrait');
   const [sunday, monday] = SITE.meetings;
@@ -90,7 +92,15 @@ export function ListenPlayer() {
           {title ? (
             <>
               <em>{theme}</em>
-              {rest.length > 0 && <>{'\u00a0- '}{rest.join(' - ')}</>}
+              {rest.length > 0 && (
+                <>
+                  {'\u00a0-'}
+                  {/* Wide screens: the theme on its own line, the rest under it */}
+                  <br className="hidden min-[1000px]:block" />
+                  <span className="min-[1000px]:hidden"> </span>
+                  {rest.join(' - ')}
+                </>
+              )}
             </>
           ) : (
             <>
@@ -153,7 +163,7 @@ export function ListenPlayer() {
                 <p className="listen-caption">
                   <span className="whitespace-nowrap text-champagne-300">{frameReady ? 'Now playing' : 'Live audio'}</span>
                   <span aria-hidden="true" className="text-fg-muted">·</span>
-                  <span className="min-w-0 truncate">{summitOn && special ? special.name : SITE.name}</span>
+                  <span className="min-w-0 truncate">{frameReady && summitOn && special ? special.name : 'Waystream'}</span>
                 </p>
                 <div className="listen-player">
                   {loaded && (

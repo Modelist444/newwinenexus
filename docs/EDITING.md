@@ -96,10 +96,12 @@ Then:
 ### Live audio (Waystream)
 
 The ministry streams in audio on Waystream. The Listen live section, right after the hero and the announcement, shows
-a poster in the shape of Waystream's player: the broadcast's title, "Live now" at live times, a large Play button and
-the line "Plays from Waystream, which may use its own cookies and analytics." Nothing loads from Waystream until a
-visitor taps it; then Waystream's own player takes the poster's place in the same space, and the visitor presses play
-inside it. The site never starts the player, never reads it and never controls it.
+a poster in the shape of Waystream's player, set in a dark frame with a small caption: the special gathering's flyer
+while it is happening (the logo otherwise), "Live now" at live times, a large Play button (between gatherings, when
+the next one starts) and the line "Plays from Waystream, which may use its own cookies and analytics." Nothing loads
+from Waystream until a visitor taps it; the poster stays, its button turning, until Waystream's own player has loaded
+in the same space, and the visitor presses play inside it. Waystream's player shows the title and cover picture set
+in the ministry's Waystream account ("No title" when none is set). The site never starts the player, never reads it and never controls it.
 
 In `src/data/site.ts`:
 

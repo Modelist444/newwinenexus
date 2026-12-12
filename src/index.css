@@ -1663,8 +1663,8 @@ html.cv-off #main > section:not(#top):not(#gallery):not(#watch) {
 
 /* The summit flyer as the poster's artwork while the summit is on (never tinted) */
 .listen-poster-art.is-flyer {
-  width: 7rem;
-  height: 8.75rem;
+  width: 9.5rem;
+  height: 11.875rem;
   border-radius: 10px;
   overflow: hidden;
   background: #120613;
